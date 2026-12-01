@@ -43,3 +43,10 @@ html { color: var(--mh-ink); background: var(--mh-paper); }
   100% { transform: scaleX(1); }
 }
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* Portal v2 language fonts — Noto Nastaliq Urdu (headings/identity) + Noto Sans Arabic (body) */
+.nastaliq { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.1; }
+html[lang='ur'] body { font-family: 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif; line-height: 1.9; }
+html[lang='ur'] h1, html[lang='ur'] h2, html[lang='ur'] h3 { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2; }
+html[lang='ur'] .nastaliq, html[lang='ur'] .font-semibold, html[lang='ur'] .font-medium { font-family: 'Noto Sans Arabic', sans-serif; }
+html[lang='ur'] h1.nastaliq, html[lang='ur'] h2.nastaliq, html[lang='ur'] .nastaliq.font-semibold { font-family: 'Noto Nastaliq Urdu', serif; }

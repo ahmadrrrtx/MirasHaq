@@ -206,3 +206,17 @@ _Updated: 1 Dec 2026 (night) · ED_
 - **CI lint gate was red at HEAD** — fixed: next-env.d.ts ignored (generated), golden harness
   file-scoped `any` disable. Lint now 0 errors.
 - 243/243 tests + tsc + lint + build (27 pages). Commit bb3c596.
+
+### 014 — 2026-12-01 · full bilingual platform (urdu-first) + visible AI agent + fonts
+- **Language chooser on first open** (after splash, no default, must choose) → whole platform
+  flips EN↔UR incl. RTL (dir/lang on <html>), switchable any time from utility bar + nav.
+- **i18n core**: src/lib/i18n.ts (typed en/ur dict — shell/home/flow/report/rights/sources/
+  about/disclaimer/search/not-found/guides) + LangProvider (mh-lang + mh-lang cookie).
+- **Fonts researched & self-hosted**: Noto Nastaliq Urdu (headings/identity, line-height 2+)
+  + Noto Sans Arabic (body/UI legibility) — 8 woff2 in public/fonts, no CDN dependency
+  (research: Nastaliq = Urdu identity for headings, Naskh wins for small UI text/beginners).
+- **AI agent made visible**: home hero = "Miras Agent" live card (greeting bubble, mic/file/
+  send → /api/parse → confirm gate); flow steps show agent identity row + question bubbles.
+- **Simplified home**: centered hero, 4 short cards, compact sources line, agent as main entry.
+- All content pages bilingual; guides carry introUr/stepsUr/feeNoteUr; 'None' caveat bug fixed.
+- Gates: 243/243 + tsc + lint 0 errors + build 27 pages + 11 routes smoke 200/404.

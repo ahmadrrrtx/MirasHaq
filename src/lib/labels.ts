@@ -34,20 +34,20 @@ export const REL_LABELS: Record<string, { en: string; roman: string; urdu: strin
 export const ASSET_TYPES = ['bank', 'land', 'society', 'vehicle', 'business', 'pension', 'gold', 'other'] as const;
 export type AssetType = (typeof ASSET_TYPES)[number];
 
-export const ASSET_LABELS: Record<AssetType, { en: string; roman: string }> = {
-  bank: { en: 'Bank / savings', roman: 'bank' },
-  land: { en: 'Land / property', roman: 'zameen' },
-  society: { en: 'Society plot', roman: 'society ka plot' },
-  vehicle: { en: 'Vehicle', roman: 'gaari' },
-  business: { en: 'Business', roman: 'karobar' },
-  pension: { en: 'Pension / gratuity', roman: 'pension' },
-  gold: { en: 'Gold / jewellery', roman: 'sona' },
-  other: { en: 'Other', roman: 'doosra' }
+export const ASSET_LABELS: Record<AssetType, { en: string; roman: string; urdu: string }> = {
+  bank: { en: 'Bank / savings', roman: 'bank', urdu: 'بینک / بچت' },
+  land: { en: 'Land / property', roman: 'zameen', urdu: 'زمین / جائیداد' },
+  society: { en: 'Society plot', roman: 'society ka plot', urdu: 'سوسائٹی پلاٹ' },
+  vehicle: { en: 'Vehicle', roman: 'gaari', urdu: 'گاڑی' },
+  business: { en: 'Business', roman: 'karobar', urdu: 'کاروبار' },
+  pension: { en: 'Pension / gratuity', roman: 'pension', urdu: 'پنشن / گریچیوٹی' },
+  gold: { en: 'Gold / jewellery', roman: 'sona', urdu: 'سونا / زیورات' },
+  other: { en: 'Other', roman: 'doosra', urdu: 'دوسری' }
 };
 
 export const JURISDICTIONS = [
-  { id: 'PUNJAB', en: 'Punjab', roman: 'punjab' },
-  { id: 'SINDH', en: 'Sindh', roman: 'sindh' },
-  { id: 'KPK', en: 'Khyber Pakhtunkhwa', roman: 'kpk' },
-  { id: 'ICT', en: 'Islamabad (ICT)', roman: 'islamabad' }
+  { id: 'PUNJAB', en: 'Punjab', roman: 'punjab', ur: 'پنجاب' },
+  { id: 'SINDH', en: 'Sindh', roman: 'sindh', ur: 'سندھ' },
+  { id: 'KPK', en: 'Khyber Pakhtunkhwa', roman: 'kpk', ur: 'خیبر پختونخوا' },
+  { id: 'ICT', en: 'Islamabad (ICT)', roman: 'islamabad', ur: 'اسلام آباد' }
 ] as const;

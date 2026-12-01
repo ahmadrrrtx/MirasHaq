@@ -6,10 +6,13 @@ import { useSearchParams } from 'next/navigation';
 import { Shell, NoticeBar } from '@/components/shell';
 import { GUIDES } from '@/lib/guides';
 import { ALL_SOURCES } from '@/components/source-chip';
+import { useLang } from '@/components/lang';
 
 type Hit = { kind: 'Guide' | 'Source'; title: string; sub: string; href?: string; url?: string };
 
 function SearchResults() {
+  const { t, lang } = useLang();
+  const ur = lang === 'ur';
   const params = useSearchParams();
   const q0 = params.get('q') ?? '';
   const [q, setQ] = useState(q0);
@@ -28,28 +31,28 @@ function SearchResults() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">Search</h1>
+      <h1 className={`text-2xl font-semibold ${ur ? 'nastaliq' : ''}`}>{t.search.title}</h1>
       <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-4">
-        <label htmlFor="q" className="sr-only">Search query</label>
+        <label htmlFor="q" className="sr-only">{t.search.label}</label>
         <input
           id="q" value={q} onChange={(e) => setQ(e.target.value)} autoFocus
-          placeholder="e.g. intiqal, fee, ombudsperson, FRC…"
+          placeholder={t.search.ph}
           className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm"
         />
       </form>
 
       {query.length < 2 && (
-        <p className="mt-4 text-sm text-gray-500">Type at least 2 characters — guides aur sources dono search hote hain.</p>
+        <p className="mt-4 text-sm text-gray-500">{t.search.hint}</p>
       )}
 
       {query.length >= 2 && hits.length === 0 && (
-        <p className="mt-4 text-sm text-gray-500">Kuch nahi mila — “intiqal”, “fee”, “ombudsperson” ya “FRC” try karein.</p>
+        <p className="mt-4 text-sm text-gray-500">{t.search.noHits}</p>
       )}
 
       <ul className="mt-5 space-y-3">
         {hits.map((h) => (
           <li key={`${h.kind}-${h.title}`} className="rounded-xl border border-gray-200 bg-white p-4">
-            <span className="mr-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-600">{h.kind}</span>
+            <span className="me-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-600">{h.kind === 'Guide' ? t.search.kindGuide : t.search.kindSource}</span>
             {h.href ? (
               <Link href={h.href} className="font-medium text-[#0f766e] hover:underline">{h.title}</Link>
             ) : (
@@ -61,11 +64,11 @@ function SearchResults() {
       </ul>
 
       {query.length >= 2 && hits.length > 0 && (
-        <p className="mt-4 text-xs text-gray-500">{hits.length} result(s) · bundled index, last reviewed 1 Dec 2026</p>
+        <p className="mt-4 text-xs text-gray-500">{hits.length} {t.search.results}</p>
       )}
 
       <div className="mt-6">
-        <NoticeBar tone="gray">Search runs entirely in your browser over the bundled guide + source index — nothing is sent to a server.</NoticeBar>
+        <NoticeBar tone="gray">{t.search.notice}</NoticeBar>
       </div>
     </div>
   );
@@ -73,8 +76,8 @@ function SearchResults() {
 
 export default function SearchPage() {
   return (
-    <Shell crumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}>
-      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8 text-sm text-gray-500">Loading search…</div>}>
+    <Shell crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', labelUr: 'تلاش' }]}>
+      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8 text-sm text-gray-500">…</div>}>
         <SearchResults />
       </Suspense>
     </Shell>

@@ -7,15 +7,18 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Shell } from '@/components/shell';
+import { useLang } from '@/components/lang';
 import type { Gender, Heir, HeirGraph, HeirRel } from '@/engine/types';
 import { REL_LIST, REL_LABELS, ASSET_TYPES, ASSET_LABELS, JURISDICTIONS, type AssetType } from '@/lib/labels';
 
 type Step = 0 | 1 | 2 | 3;
 type SavedCase = { id: string; name: string; savedAt: string; graph: HeirGraph };
-const STEP_NAMES = ['Marhum', 'Waris', 'Maal', 'Confirm'];
-
 export default function FlowPage() {
   const router = useRouter();
+  const { t, lang } = useLang();
+  const STEP_NAMES = t.flow.steps;
+  const relLabel = (rel: string) => (lang === 'ur' ? REL_LABELS[rel].urdu : REL_LABELS[rel].en);
+  const assetLabel = (type: AssetType) => (lang === 'ur' ? ASSET_LABELS[type].urdu : ASSET_LABELS[type].en);
   const [step, setStep] = useState<Step>(0);
   const [gender, setGender] = useState<Gender>('M');
   const [heirs, setHeirs] = useState<Heir[]>([]);
@@ -108,12 +111,12 @@ export default function FlowPage() {
   const canNext = step === 1 ? heirs.some((h) => h.alive) : true;
 
   return (
-    <Shell crumbs={[{ label: 'Home', href: '/' }, { label: 'Hisse Calculator' }]}>
+    <Shell crumbs={[{ label: t.shell.home, href: '/' }, { label: t.flow.crumbCalc }]}>
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
       <header className="flex items-center gap-3">
         <Image src="/icon-192.png" alt="" width={36} height={36} />
-        <h1 className="flex-1 text-lg font-semibold">MirasHaq — guided entry</h1>
-        <Link href="/" className="text-sm text-[#0f766e] hover:underline">Home</Link>
+        <h1 className="flex-1 text-lg font-semibold">{t.flow.title}</h1>
+        <Link href="/" className="text-sm text-[#0f766e] hover:underline">{t.flow.homeLink}</Link>
       </header>
 
       {/* progress */}
@@ -134,13 +137,21 @@ export default function FlowPage() {
       </ol>
 
       <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        {/* agent identity row — makes the AI agent visible on every step */}
+        <div className="mb-4 flex items-center gap-2 border-b border-gray-100 pb-3">
+          <Image src="/icon-192.png" alt="" width={28} height={28} className="h-7 w-7 rounded-lg" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#0f766e]">{t.flow.agentBadge}</span>
+          <span className="ms-auto inline-flex h-2.5 w-2.5 rounded-full bg-green-500" aria-hidden="true" />
+        </div>
         {/* STEP 0 — MARHUM */}
         {step === 0 && (
           <div>
-            <h2 className="text-lg font-semibold">Marhum / Marhuma kaun tha? <span className="font-normal text-[#0f766e]">مرحوم</span></h2>
-            <p className="mt-1 text-sm text-gray-500">The person after whom the inheritance opens.</p>
+            <div className="inline-block max-w-full rounded-2xl rounded-ss-sm bg-gray-100 px-4 py-3">
+              <h2 className="text-base font-semibold text-gray-900">{t.flow.marhumTitle}</h2>
+              <p className="mt-0.5 text-sm text-gray-600">{t.flow.marhumSub}</p>
+            </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              {([['M', 'Marhum', 'مرحوم (male)'], ['F', 'Marhuma', 'مرحومہ (female)']] as const).map(([g, en, ur]) => (
+              {([['M', t.flow.male, lang === 'ur' ? 'مرحوم (نر)' : 'مرحوم (male)'], ['F', t.flow.female, lang === 'ur' ? 'مرحومہ (مونث)' : 'مرحومہ (female)']] as const).map(([g, en, ur]) => (
                 <button
                   key={g}
                   onClick={() => { setGender(g); setHeirs((prev) => prev.filter((h) => !(g === 'M' && h.rel === 'husband') && !(g === 'F' && h.rel === 'wife'))); }}
@@ -159,8 +170,10 @@ export default function FlowPage() {
         {/* STEP 1 — WARIS */}
         {step === 1 && (
           <div>
-            <h2 className="text-lg font-semibold">Waris kaun hain? <span className="font-normal text-[#0f766e]">وارث</span></h2>
-            <p className="mt-1 text-sm text-gray-500">Tap to add. Tap again to increase count. Only living heirs count.</p>
+            <div className="inline-block max-w-full rounded-2xl rounded-ss-sm bg-gray-100 px-4 py-3">
+              <h2 className="text-base font-semibold text-gray-900">{t.flow.warisTitle}</h2>
+              <p className="mt-0.5 text-sm text-gray-600">{t.flow.warisSub}</p>
+            </div>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {availableRels.map((rel) => {
                 const sel = heirs.find((h) => h.rel === rel);
@@ -172,8 +185,8 @@ export default function FlowPage() {
                       sel ? 'border-[#0f766e] bg-teal-50' : 'border-gray-200 hover:border-teal-300'
                     }`}
                   >
-                    <span className="block text-sm font-medium">{REL_LABELS[rel].en}</span>
-                    <span className="block text-xs text-gray-500">{REL_LABELS[rel].roman} · {REL_LABELS[rel].urdu}</span>
+                    <span className="block text-sm font-medium">{lang === 'ur' ? REL_LABELS[rel].urdu : REL_LABELS[rel].en}</span>
+                    <span className="block text-xs text-gray-500">{lang === 'ur' ? REL_LABELS[rel].en : `${REL_LABELS[rel].roman} · ${REL_LABELS[rel].urdu}`}</span>
                   </button>
                 );
               })}
@@ -183,7 +196,7 @@ export default function FlowPage() {
               <ul className="mt-4 divide-y divide-gray-100 rounded-xl border border-gray-200">
                 {heirs.map((h) => (
                   <li key={h.rel} className="flex items-center gap-2 px-3 py-2.5 text-sm">
-                    <span className="flex-1 font-medium">{REL_LABELS[h.rel].en}</span>
+                    <span className="flex-1 font-medium">{relLabel(h.rel)}</span>
                     <button onClick={() => setCount(h.rel, h.count - 1)} className="h-8 w-8 rounded-lg border border-gray-200 hover:bg-gray-50" aria-label={`decrease ${h.rel}`}>−</button>
                     <span className="w-6 text-center font-mono">{h.count}</span>
                     <button onClick={() => setCount(h.rel, h.count + 1)} className="h-8 w-8 rounded-lg border border-gray-200 hover:bg-gray-50" aria-label={`increase ${h.rel}`}>+</button>
@@ -191,7 +204,7 @@ export default function FlowPage() {
                       onClick={() => toggleAlive(h.rel)}
                       className={`rounded-full border px-2.5 py-1 text-xs ${h.alive ? 'border-teal-300 bg-teal-50 text-teal-800' : 'border-gray-300 bg-gray-100 text-gray-500 line-through'}`}
                     >
-                      {h.alive ? 'zinda' : 'marhoom'}
+                      {h.alive ? t.flow.alive : t.flow.dead}
                     </button>
                     <button onClick={() => setCount(h.rel, 0)} className="text-xs text-red-500 hover:underline" aria-label={`remove ${h.rel}`}>✕</button>
                   </li>
@@ -204,10 +217,12 @@ export default function FlowPage() {
         {/* STEP 2 — MAAL */}
         {step === 2 && (
           <div>
-            <h2 className="text-lg font-semibold">Maal aur jaayedaad <span className="font-normal text-[#0f766e]">مال</span></h2>
-            <p className="mt-1 text-sm text-gray-500">Optional — add what you know. Jurisdiction picks the legal route.</p>
+            <div className="inline-block max-w-full rounded-2xl rounded-ss-sm bg-gray-100 px-4 py-3">
+              <h2 className="text-base font-semibold text-gray-900">{t.flow.maalTitle}</h2>
+              <p className="mt-0.5 text-sm text-gray-600">{t.flow.maalSub}</p>
+            </div>
 
-            <label className="mt-4 block text-sm font-medium">Jurisdiction / ilaqah</label>
+            <label className="mt-4 block text-sm font-medium">{t.flow.jurisdiction}</label>
             <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {JURISDICTIONS.map((j) => (
                 <button
@@ -215,7 +230,7 @@ export default function FlowPage() {
                   onClick={() => setJurisdiction(j.id)}
                   className={`rounded-xl border-2 px-2 py-2.5 text-sm transition ${jurisdiction === j.id ? 'border-[#0f766e] bg-teal-50 font-medium' : 'border-gray-200 hover:border-teal-300'}`}
                 >
-                  {j.en}
+                  {lang === 'ur' ? j.ur : j.en}
                 </button>
               ))}
             </div>
@@ -229,12 +244,12 @@ export default function FlowPage() {
                     className="rounded-lg border border-gray-200 px-2 py-2 text-sm"
                     aria-label="asset type"
                   >
-                    {ASSET_TYPES.map((t) => <option key={t} value={t}>{ASSET_LABELS[t].en}</option>)}
+                    {ASSET_TYPES.map((at) => <option key={at} value={at}>{assetLabel(at)}</option>)}
                   </select>
                   <input
                     value={a.label}
                     onChange={(e) => setAssets((prev) => prev.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
-                    placeholder="label (e.g. HBL savings)"
+                    placeholder={t.flow.assetPh}
                     className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
                   />
                   <input
@@ -251,17 +266,17 @@ export default function FlowPage() {
                 onClick={() => setAssets((prev) => [...prev, { type: 'bank', label: '', valuePkr: '' }])}
                 className="w-full rounded-xl border-2 border-dashed border-gray-300 py-2.5 text-sm text-gray-600 hover:border-teal-400 hover:text-teal-700"
               >
-                + Asset add karein
+                {t.flow.addAsset}
               </button>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
               <label className="text-sm">
-                <span className="font-medium">Qarz / debts (PKR)</span>
+                <span className="font-medium">{t.flow.debts}</span>
                 <input value={debts} onChange={(e) => setDebts(e.target.value)} inputMode="numeric" placeholder="0" className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
               </label>
               <label className="text-sm">
-                <span className="font-medium">Wasiyyah (max 1/3)</span>
+                <span className="font-medium">{t.flow.wasiyyah}</span>
                 <input value={wasiyyah} onChange={(e) => setWasiyyah(e.target.value)} inputMode="numeric" placeholder="0" className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" />
               </label>
             </div>
@@ -271,27 +286,29 @@ export default function FlowPage() {
         {/* STEP 3 — CONFIRM (design-spec confirmation gate) */}
         {step === 3 && (
           <div>
-            <h2 className="text-lg font-semibold">Confirm karein <span className="font-normal text-[#0f766e]">تصدیق</span></h2>
+            <div className="inline-block rounded-2xl rounded-ss-sm bg-gray-100 px-4 py-3">
+              <h2 className="text-base font-semibold text-gray-900">{t.flow.confirmTitle}</h2>
+            </div>
             <div className="mt-4 rounded-xl bg-gray-50 p-4 text-sm">
-              <p><strong>Marhum{gender === 'F' ? 'a' : ''}:</strong> {gender === 'M' ? 'male' : 'female'} · <strong>Jurisdiction:</strong> {jurisdiction}</p>
-              <p className="mt-1.5"><strong>Waris:</strong> {heirs.filter((h) => h.alive).map((h) => `${REL_LABELS[h.rel].en}${h.count > 1 ? ` ×${h.count}` : ''}${h.alive ? '' : ' (marhoom)'}`).join(', ') || '—'}</p>
-              <p className="mt-1.5"><strong>Maal:</strong> {assets.length ? assets.map((a) => `${a.label || ASSET_LABELS[a.type].en}${a.valuePkr ? ` (PKR ${a.valuePkr})` : ''}`).join(' · ') : 'koi asset nahi — sirf shares'}</p>
+              <p><strong>{t.flow.cMarhum}:</strong> {gender === 'M' ? (lang === 'ur' ? 'نر' : 'male') : (lang === 'ur' ? 'مونث' : 'female')} · <strong>{t.flow.cJur}:</strong> {jurisdiction}</p>
+              <p className="mt-1.5"><strong>{t.flow.cWaris}:</strong> {heirs.filter((h) => h.alive).map((h) => `${relLabel(h.rel)}${h.count > 1 ? ` ×${h.count}` : ''}${h.alive ? '' : ` (${t.flow.dead})`}`).join(', ') || '—'}</p>
+              <p className="mt-1.5"><strong>{t.flow.cMaal}:</strong> {assets.length ? assets.map((a) => `${a.label || assetLabel(a.type)}${a.valuePkr ? ` (PKR ${a.valuePkr})` : ''}`).join(' · ') : t.flow.noAsset}</p>
               {(debts || wasiyyah) && (
-                <p className="mt-1.5"><strong>Debts:</strong> {debts || '0'} · <strong>Wasiyyah:</strong> {wasiyyah || '0'}</p>
+                <p className="mt-1.5"><strong>{t.flow.cDebts}:</strong> {debts || '0'} · <strong>Wasiyyah:</strong> {wasiyyah || '0'}</p>
               )}
             </div>
-            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
-              Educational guidance only — not legal advice. Your data stays on this device until you tap compute.
+            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+              {lang === 'ur' ? t.flow.confirmNoticeUr : 'Educational guidance only — not legal advice. Your data stays on this device until you tap compute.'}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <input
                 value={caseName}
                 onChange={(e) => setCaseName(e.target.value)}
-                placeholder="Case ka naam (optional)"
+                placeholder={t.flow.casePh}
                 className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
               />
               <button onClick={saveCase} className="rounded-lg border border-[#0f766e] px-4 py-2 text-sm font-medium text-[#0f766e] hover:bg-teal-50">
-                💾 Save case
+                {t.flow.save}
               </button>
             </div>
             {savedMsg && (
@@ -307,7 +324,7 @@ export default function FlowPage() {
       <div className="mt-4 flex items-center gap-3">
         {step > 0 && (
           <button onClick={() => setStep((s) => (s - 1) as Step)} className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-medium hover:bg-gray-50">
-            ← Back
+            {t.flow.back}
           </button>
         )}
         <button
@@ -315,11 +332,11 @@ export default function FlowPage() {
           onClick={() => (step === 3 ? compute() : setStep((s) => (s + 1) as Step))}
           className="flex-1 rounded-xl bg-[#0f766e] px-5 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {step === 3 ? 'Report dekhein →' : step === 1 && heirs.length === 0 ? 'Kam az kam 1 waris chahiye' : 'Next →'}
+          {step === 3 ? t.flow.reportCta : step === 1 && heirs.length === 0 ? t.flow.needHeir : t.flow.next}
         </button>
       </div>
       <p className="mt-6 pb-6 text-center text-xs text-gray-400">
-        No CNIC, no document upload — plain facts only. <Link href="/" className="underline">Home</Link>
+        {t.flow.noCnic} <Link href="/" className="underline">{t.flow.homeLink}</Link>
       </p>
     </div>
     </Shell>
