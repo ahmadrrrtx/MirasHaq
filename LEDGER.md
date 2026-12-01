@@ -197,3 +197,12 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Plan delivered → `docs/plan-portal-v2.md`:** institutional shell (UtilityBar/Masthead/MainNav/Breadcrumb/Footer) · report as official document (letterhead + ref no + TOC + numbered sections) · portal IA (/guides/[slug] **SSG auto-generated from knowledge JSON** — zero authoring, legal-gate covers citations · /rights · /sources · /about · /disclaimer) · 13-component system + tokens · **M0 tonight (shell+home+letterhead, submission-critical) → M1 2–3 Dec (guides/rights/search/bilingual) → M2 4 Dec morning (impeccable+a11y+NITB checklist) → M3 post-event** · per-role assignments (DL/FE/CL/LC/QA/SL/PS/ED) · DoD (NITB checklist + no-impersonation grep + 243 tests + 3-click demo) · cut order (search → language wiring → guides polish; never cut shell/letterhead/disclaimers/tests).
 
 **Status:** PRESENTED to client for go-ahead; M0 not started (awaiting approval — freeze discipline: no unapproved scope change).
+
+### 013 — 2026-12-01 · portal v2 batch 1: institutional shell + splash + SSG content pages
+- Splash first-open loading screen; Shell (utility bar not-gov/not-legal · EN/اردو · A-/A/A+
+  · seal masthead+search · sticky nav · breadcrumb · deep-teal footer); home hero/cards/voice;
+  report letterhead (Ref MH-26-*) + TOC + numbered sections; new SSG pages guides(9)/rights/
+  sources/about/disclaimer/search/404 from knowledge pack + shared source-chip/guides lib.
+- **CI lint gate was red at HEAD** — fixed: next-env.d.ts ignored (generated), golden harness
+  file-scoped `any` disable. Lint now 0 errors.
+- 243/243 tests + tsc + lint + build (27 pages). Commit bb3c596.
