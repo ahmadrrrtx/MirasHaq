@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Shell } from '@/components/shell';
 import type { Gender, Heir, HeirGraph, HeirRel } from '@/engine/types';
 import { REL_LIST, REL_LABELS, ASSET_TYPES, ASSET_LABELS, JURISDICTIONS, type AssetType } from '@/lib/labels';
 
@@ -107,7 +108,8 @@ export default function FlowPage() {
   const canNext = step === 1 ? heirs.some((h) => h.alive) : true;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+    <Shell crumbs={[{ label: 'Home', href: '/' }, { label: 'Hisse Calculator' }]}>
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
       <header className="flex items-center gap-3">
         <Image src="/icon-192.png" alt="" width={36} height={36} />
         <h1 className="flex-1 text-lg font-semibold">MirasHaq — guided entry</h1>
@@ -319,6 +321,7 @@ export default function FlowPage() {
       <p className="mt-6 pb-6 text-center text-xs text-gray-400">
         No CNIC, no document upload — plain facts only. <Link href="/" className="underline">Home</Link>
       </p>
-    </main>
+    </div>
+    </Shell>
   );
 }

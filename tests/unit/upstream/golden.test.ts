@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- golden harness over vendored engine results (upstream-style loose typing) */
 /**
  * @fileoverview Golden Test Suite for Islamic Inheritance (Faraidh)
  *

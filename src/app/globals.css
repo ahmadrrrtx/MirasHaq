@@ -28,3 +28,18 @@ html { color: var(--mh-ink); background: var(--mh-paper); }
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* Portal v2 tokens + splash animation (plan-portal-v2 §2/§4) */
+:root {
+  --mh-deep: #0f4c46;
+  --mh-deep-2: #0b3b36;
+}
+@keyframes mh-pop {
+  0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes mh-bar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.tabular { font-variant-numeric: tabular-nums; }

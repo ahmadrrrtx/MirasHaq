@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { HeirGraph, ReportOutput } from '@/engine/types';
 import { DEMO_GRAPH, DEMO_LABEL } from '@/lib/demo';
 import { REL_LABELS } from '@/lib/labels';
+import { Shell } from '@/components/shell';
 import sourcesData from '@k/sources.json';
 import routesData from '@k/plra-intiqal.json';
 import rightsData from '@k/rights-rules.json';
@@ -52,10 +53,11 @@ function SourceChip({ sourceId }: { sourceId: string }) {
   );
 }
 
-function Section({ title, titleUrdu, children }: { title: string; titleUrdu: string; children: React.ReactNode }) {
+function Section({ title, titleUrdu, id, n, children }: { title: string; titleUrdu: string; id?: string; n?: number; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section id={id} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm scroll-mt-20">
       <h2 className="text-lg font-semibold text-[#1a1a1a]">
+        {n !== undefined && <span className="mr-1 text-[#0f4c46] tabular">{n}.</span>}
         {title} <span className="font-normal text-[#0f766e]">{titleUrdu}</span>
       </h2>
       <div className="mt-3">{children}</div>
@@ -71,6 +73,7 @@ export default function ReportPage() {
   const [speaking, setSpeaking] = useState(false);
   const [voiceProbe, setVoiceProbe] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [refNo] = useState(() => `MH-26-${Math.random().toString(36).slice(2, 7).toUpperCase()}`);
 
   useEffect(() => {
     let cancelled = false;
@@ -124,21 +127,43 @@ export default function ReportPage() {
   const awardable = report?.shares.filter((s) => !s.blocked && s.fraction) ?? [];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-center gap-3">
-        <Image src="/icon-192.png" alt="" width={44} height={44} />
-        <div className="flex-1">
-          <h1 className="text-xl font-semibold">MirasHaq Report</h1>
-          <p className="text-sm text-gray-500">{isDemo ? DEMO_LABEL : 'Your case — saved on this device only'}</p>
+    <Shell crumbs={[{ label: 'Home', href: '/' }, { label: isDemo ? 'Demo report' : 'My report' }]}>
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      {/* Letterhead (official-document treatment) */}
+      <header className="rounded-2xl border-2 border-[#0f4c46]/25 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-start gap-4">
+          <Image src="/icon-192.png" alt="" width={56} height={56} className="h-14 w-14" />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0f4c46]">MirasHaq · میراث حق</p>
+            <h1 className="text-xl font-semibold text-[#1a1a1a]">Report of Shares &amp; Succession Route</h1>
+            <p className="text-sm text-gray-500">{isDemo ? DEMO_LABEL : 'Your case — saved on this device only'}</p>
+          </div>
+          <dl className="text-right text-xs text-gray-600 tabular">
+            <div><dt className="inline font-semibold">Ref:</dt> <dd className="inline">{refNo}</dd></div>
+            <div><dt className="inline font-semibold">Date:</dt> <dd className="inline">{new Date().toISOString().slice(0, 10)}</dd></div>
+            <div className="mt-1 flex justify-end gap-1.5">
+              {report && <Chip tone="gray">engine {report.engineVersion}</Chip>}
+            </div>
+          </dl>
         </div>
-        {report && <Chip tone="gray">engine {report.engineVersion}</Chip>}
       </header>
 
       <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
         <strong>Educational guidance only — not legal advice.</strong> Every claim below shows its source and date.
         Official confirmation is required before acting.
       </div>
+
+      {/* Contents (document TOC) */}
+      <nav aria-label="Report contents" className="mt-4 rounded-xl border border-gray-200 bg-white p-4 text-sm shadow-sm">
+        <p className="font-semibold text-[#0f4c46]">Contents</p>
+        <ol className="mt-1.5 grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {([['hisse', '1. Hisse — shares'], ['raasta', '2. Raasta — routes'], ['papers', '3. Papers — documents'], ['haqooq', '4. Haqooq — rights'], ['sources', '5. Sources — citations']] as const).map(([id, label]) => (
+            <li key={id}>
+              <a href={`#${id}`} className="text-gray-700 underline-offset-2 hover:text-[#0f766e] hover:underline">{label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       {error && !report && (
         <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -156,7 +181,7 @@ export default function ReportPage() {
       {report && (
         <div className="mt-5 space-y-5">
           {/* HISSE */}
-          <Section title="Hisse" titleUrdu="ہسّہ — your shares">
+          <Section id="hisse" n={1} title="Hisse" titleUrdu="ہسّہ — your shares">
             {report.flags.aulRadd && (
               <div className="mb-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-800">
                 Special adjustment applied: <strong>{report.flags.aulRadd}</strong> — the engine followed the classical rule for this combination.
@@ -242,7 +267,7 @@ export default function ReportPage() {
           </Section>
 
           {/* RAASTA */}
-          <Section title="Raasta" titleUrdu="راستہ — the road for every asset">
+          <Section id="raasta" n={2} title="Raasta" titleUrdu="راستہ — the road for every asset">
             <div className="space-y-3">
               {graph.assets.map((a) => {
                 const proc = procedures.find((p) => p.id === assetProcedure[a.type]);
@@ -311,7 +336,7 @@ export default function ReportPage() {
           </Section>
 
           {/* PAPERS */}
-          <Section title="Papers" titleUrdu="کاغذات — what to collect">
+          <Section id="papers" n={3} title="Papers" titleUrdu="کاغذات — what to collect">
             <div className="rounded-xl border border-gray-200 p-4">
               <p className="font-medium">{scRoute.name}</p>
               <ul className="mt-2 space-y-1.5">
@@ -346,7 +371,7 @@ export default function ReportPage() {
           </Section>
 
           {/* HAQOOQ */}
-          <Section title="Haqooq" titleUrdu="حقوق — your rights">
+          <Section id="haqooq" n={4} title="Haqooq" titleUrdu="حقوق — your rights">
             <ul className="space-y-3">
               {rights.map((r) => (
                 <li key={r.id} className={`rounded-xl border p-4 text-sm ${r.severity === 'caution' ? 'border-amber-200 bg-amber-50' : 'border-teal-100 bg-teal-50'}`}>
@@ -437,7 +462,7 @@ export default function ReportPage() {
           </div>
 
           {/* SOURCES */}
-          <Section title="Sources" titleUrdu="ماخذ — every citation">
+          <Section id="sources" n={5} title="Sources" titleUrdu="ماخذ — every citation">
             <ul className="space-y-2.5">
               {SOURCES.map((s) => (
                 <li key={s.id} className="text-sm">
@@ -459,6 +484,7 @@ export default function ReportPage() {
           </footer>
         </div>
       )}
-    </main>
+    </div>
+    </Shell>
   );
 }
