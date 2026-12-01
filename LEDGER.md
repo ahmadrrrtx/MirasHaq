@@ -182,3 +182,18 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Ship checklist (`docs/submission-status.md`) opened — 14 rows:** ✅ 8 (registered, LICENSE/NOTICE, 243 tests, credits proof, name/desc, Discord, disclaimers, never-committed keys) · 🟡 4 (repo PUBLIC decision, README shots, Vercel URL, gitleaks CLI) · ⏳ video · re-run morning 4 Dec. **Freeze noon 4 Dec · submit 9:00 PM PKT.**
 
 **Quality:** suite re-run green (docs-only delta) · tsc ✓ · working tree committed.
+
+---
+
+## Entry 012 — Platform v2 plan presented: "government-grade institutional portal" (2026-12-01 night)
+
+**Client ask:** current app "looks messy" → full professional platform styled like an official government website; research + plan + present (no implementation yet).
+
+**Research (team DL/ED):**
+- **NITB Guidelines for Government Websites V1.0** (nitb.gov.pk PDF) — THE Pakistani official standard: common elements on every page (identity, pakistan.gov.pk link, search, contact, home, nav), reusable components, minimal homepage, distinct predictable nav, scannable content, consistent links, no ads → mapped 1:1 in plan §1a.
+- Global benchmarks (Canada.ca/GOV.UK/gov.sg 2026 roundups, digital.gov): performance=trust, WCAG 2.2 AA floor, plain language written-per-language, consistency as the #1 failure mode; palette = navy/white/gray + gold/green accent → our deep-teal (#0f4c46) + paper + gold already brand-adjacent (design-spec tokens extended, logo rules untouched).
+- **Impersonation trap:** National CERT Oct-2026 phishing alert on gov.pk clones → hard red line: institutional STYLE only, permanent "independent · not a government website · not legal advice" notice in every shell, own girih seal only (no national emblems), no .gov.pk domain.
+
+**Plan delivered → `docs/plan-portal-v2.md`:** institutional shell (UtilityBar/Masthead/MainNav/Breadcrumb/Footer) · report as official document (letterhead + ref no + TOC + numbered sections) · portal IA (/guides/[slug] **SSG auto-generated from knowledge JSON** — zero authoring, legal-gate covers citations · /rights · /sources · /about · /disclaimer) · 13-component system + tokens · **M0 tonight (shell+home+letterhead, submission-critical) → M1 2–3 Dec (guides/rights/search/bilingual) → M2 4 Dec morning (impeccable+a11y+NITB checklist) → M3 post-event** · per-role assignments (DL/FE/CL/LC/QA/SL/PS/ED) · DoD (NITB checklist + no-impersonation grep + 243 tests + 3-click demo) · cut order (search → language wiring → guides polish; never cut shell/letterhead/disclaimers/tests).
+
+**Status:** PRESENTED to client for go-ahead; M0 not started (awaiting approval — freeze discipline: no unapproved scope change).
