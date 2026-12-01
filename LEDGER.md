@@ -238,3 +238,21 @@ _Updated: 1 Dec 2026 (night) · ED_
   steps/chips/dispute/rights/ombud/routing/papers maps (SC_UR, PROC_UR, RIGHTS_UR…), en kept.
 - Home simplified (agent strip → /agent), nav Home·Agent·Calculator·…, card0 = Agent.
 - Gates: 243/243 + tsc + lint 0 errors + build 28 pages + 11-route smoke + live parse API ✓.
+
+### 016 — 2026-12-01 · "make it actually great" plan: datasets + agent skills + design (docs/plan-agent-great.md)
+- Team assembled:12 roles → sprint tasks (§1) vs freeze 4 Dec noon / submit 9 PM / judging 6 Dec.
+- Dataset research (free, cited): D1 heyIamUmair family/property acts CSV (CC-BY-4.0, 5.4MB,
+  section-level — RAG core) · D2 AyeshaJadoon 969 laws (ODC-BY, 46.9MB) · D3 Kaggle SC
+  judgments ~1200 (MIT) · D4 Zenodo structured acts (CC-BY-4.0, DOI) · D5 statutory/blindspot
+  probes (Apache-2.0, eval) · D6 QCRI IslamicFaithQA faraid (oracle check) + official sources
+  (pakistancode 943+ laws, ombudsperson.punjab Act X 2021 PDF, pakistancaselaw 1970→).
+- Agent v2 architecture: /api/agent tool loop (statute_lookup BM25 $0 no-key, rights_flow,
+  doc_anatomy, faraid_calc engine, route_guide, source_cite), temp-0 forced citations, amber
+  fallback (legal RAG hallucinates 17-33% — JELS 2025), dataset-as-untrusted (SL fixtures).
+- rights_flow centerpiece: woman property recovery → Act X 2021 s.4/5/9/11 ombudsperson path
+  (official ombudsperson.punjab.gov.pk) + PPC 498-A pointer (LC verifies numbers vs Pakistan
+  Code before ship — press figures unverified) + civil/revenue parallel + helpline 1043 (verify).
+- doc_anatomy skill: legal notice / ombudsperson complaint / succession petition / affidavit /
+  intiqal file blueprints (LC+CL, educational shape-not-draft, disclaimers).
+- Design: impeccable critique+polish+harden on /agent,/ ,/report (client focus), chat v2 citation
+  chips + cards + RTL audit; gates + cut order in plan §5-6.
