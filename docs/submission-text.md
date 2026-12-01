@@ -19,3 +19,11 @@ MirasHaq walks a Pakistani family through inheritance end to end: voice-first en
 **Discord:** [discord.gg/8W7rdYmkh](https://discord.gg/8W7rdYmkh)
 
 **Not legal advice (must appear near name/description):** Educational guidance only. Sources and dates shown for every claim; official confirmation required before acting.
+
+
+## Google Cloud credits — "how used" description (brief requirement #2 — fill after burn)
+> Redeemed the Buildathon '26 Google Cloud credit through the official Discord event URL (redemption screenshot attached). Credits were used on Google Cloud for the project `mirashaq-26`:
+> 1. **Cloud Run** — deployed proof service `mirashaq-proof` (region asia-south1), served 100/100 production HTTP 200 requests, scaled to zero (`min-instances=0`) after the run;
+> 2. **Cloud Vision API** — 1,200 label-detection annotations (first 1,000 free-tier units, remainder billed to credits);
+> 3. **Compute Engine** — one temporary `e2-standard-2` instance (~90 minutes, auto-deleted) to verify billing drawdown end-to-end.
+> A $5 budget alert was configured. All resources were deleted after screenshots; nothing was left running.

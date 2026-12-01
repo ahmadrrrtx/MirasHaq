@@ -150,3 +150,18 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Quality:** 243/243 · tsc ✓ · build ✓ (docs-only changes; suite re-run per discipline).
 
 **Remaining (human/external):** Vision verify + Credits/Reports screenshots · temp VM run+delete · budget alert $5 · Vercel prod deploy · video (60s+offline clip) · gitleaks CLI once · **repo PUBLIC before Fri (checklist vs private — client call)** · LC wording pass · RT rehearsal ×3 (5 Dec).
+
+---
+
+## Entry 010 — Buildathon rules re-read: official redemption flow identified; 3 stacked failure reasons (2026-12-01)
+
+**Official brief re-read (team ED):** credits are **compulsory**: "redeem AND use" — proof = **(1) screenshot of credit redemption + (2) description of how used**. Redemption = **Discord event URL, valid 12 hours** (new link daily). Brief's own Antigravity steps confirm the mechanism: *Claim GDP credits through event URL → verify the NEW Google Cloud billing account → create/link project to that GDP billing account*. `g.dev/ai/usecloudcredits` = use-deck (slides), not the redemption link. Vibe handbook: `g.dev/ai/vibecode-pk` (credit guide slide 3).
+
+**Why NOTHING drew down — three stacked causes (DO+SL analysis of client output):**
+1. **Vision burst never billed** — client's 403: `SERVICE_DISABLED` with `consumer projects/61810470805` (wrong quota project — not mirashaq-26) → all 1,200 calls failed silently (`-o /dev/null` hid it).
+2. **VM ran for seconds** — create + delete were pasted in the SAME block → ~$0.0000x accrual.
+3. **Possible account mismatch** — project is on billing `017E94-C0B547-0786D9`; if the redeemed $5 sits on the NEW GDP account from the Discord link, every usage cent went to the old account while the $5 sits untouched. Client must check WHICH account's Credits page shows $5.
+
+**Fix shipped:** `docs/phase0-burn-verify.sh` v2 — full official sequence: Discord redeem (manual, [SHOT] redemption) → `gcloud billing accounts list` + `billing projects describe` decision tree → conditional `unlink`/`link` relink (**never unlink before $5 visible on new account — billing loss stops Cloud Run**) → quota-project fix (`gcloud auth set-quota-project mirashaq-26`) + visible Vision call → **VM with nohup auto-delete in 90 min** (no more instant-delete) → budget alert → 5-shot proof set. `docs/submission-text.md` gained the paste-ready "how credits were used" description (brief requirement #2).
+
+**Remaining:** client executes v2 script (redeem TODAY — 12h link) · Vercel · video · gitleaks · repo-public decision · LC wording · RT rehearsal ×3.
