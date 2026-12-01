@@ -133,3 +133,20 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Quality:** `vitest` **243/243** · `tsc` ✓ · `build` 12 pages ✓ · live Gemini+Groq smoke still green.
 
 **Phase 3 remaining (human/external):** gitleaks CLI install+run · LC counsel wording pass · RT live rehearsal ×3 (5 Dec) · DO Vercel prod deploy (client account) · video recording · credits proof pack (Vision burst + Billing→Credits shots).
+
+---
+
+## Entry 009 — Vision burst ran (no Credits movement yet → diagnosis + temp-VM burn) + submission hygiene (2026-12-01)
+
+**Client ran the Vision burst (1,200 calls) — Credits tab still $5.00.** Likely causes (ordered): ① **burst printed no output** — calls may have failed silently (API enable race, bad image) → `docs/phase0-burn-verify.sh` STEP 1 runs ONE visible call; ② **cost/credit processing lag up to 24h** (Google docs; the "minutes" claim was Gemini-prepaid-specific) → check Billing → Reports today for the Vision line first, Credits follows; ③ wrong billing account on the Credits tab → `gcloud billing projects describe mirashaq-26`.
+
+**Client asked for a temporary deploy to burn → e2-standard-2 temp VM chosen** (no free tier outside US, per-second billing): **$0.0805/hr in asia-south1** — dual-sourced (codingclave.com Mumbai price table + sparecores $0.0805 Mumbai). Script `docs/phase0-burn-verify.sh`: verify call → billing-account check → Reports check → opt-in create `mirashaq-burn` (asia-south1-a, debian-12) → screenshots → **delete command printed (never leave overnight)**.≈90 min ≈ $0.12–0.16 visible.
+
+**Submission hygiene finished (challenge §6 gaps closed):**
+- **ADR-0003** — device-local storage replaces Firestore for v1 (org forbids API keys/SA; Firebase web key + admin SA both blocked). Checklist deviation documented: claim "save/load works, device-local" — never claim Firestore.
+- **README** — stale Firestore/Cerebras claims fixed → ADR-0003 link · Screenshots pack table · **Credits proof section** · **late-competitor sweep commands** (gh search ×3 + web fallback) · status = 243/243.
+- **`docs/submission-text.md`** — paste-ready name, description, Local-award wording, links, disclaimer.
+
+**Quality:** 243/243 · tsc ✓ · build ✓ (docs-only changes; suite re-run per discipline).
+
+**Remaining (human/external):** Vision verify + Credits/Reports screenshots · temp VM run+delete · budget alert $5 · Vercel prod deploy · video (60s+offline clip) · gitleaks CLI once · **repo PUBLIC before Fri (checklist vs private — client call)** · LC wording pass · RT rehearsal ×3 (5 Dec).

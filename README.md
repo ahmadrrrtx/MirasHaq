@@ -23,7 +23,7 @@ When someone dies, their family faces two problems at once: **how much does each
 
 ## Product facts
 - **Name:** **MirasHaq** (میراث حق) — registry-clean, decided in `docs/adr/0001-product-name.md` (supersedes "Waris"/WarisNama-AI collision).
-- **Tech:** Next.js 15 + React 19 · Firestore (Spark free tier) · Vercel Hobby · deterministic TypeScript engine · LLM chain Gemini → Groq → Cerebras → OpenRouter →free → offline terminal · i18n (en / ur-Nastaliq / Roman-Urdu input) · PII-minimizing.
+- **Tech:** Next.js 15 + React 19 · Vercel Hobby · deterministic TypeScript engine · LLM chain Gemini → Groq → offline terminal (Cerebras/OpenRouter queued) · **case storage = device-local only** ([ADR-0003](docs/adr/0003-device-local-storage.md): org policy forbids API keys/service accounts — no Firestore in v1) · voice: Web Speech + whisper proxy · i18n (en / ur / Roman-Urdu) · PII-masked prompts.
 - **Free tier:** $0/week steady state (validated in `research/03`). $5 GCP credit = deploy-proof only, expires ~5 AM 2 Dec 2026.
 - **Deadline:** register today (1 Dec) · submit Fri 4 Dec 11:59 PM PKT · judging Sun 6 Dec.
 
@@ -66,3 +66,32 @@ npm run test:e2e               # playwright (local)
 ```
 
 *Why this isn't "just a chatbot wrapper":* shares come from a deterministic, vector-tested engine; every claim carries a source; the LLM layer only parses and explains — see `docs/challenge.md` §5.*
+
+---
+
+## Screenshots (submission pack — add files under `docs/assets/`)
+| Shot | Status |
+|---|---|
+| Home + voice entry | pending (4 Dec) |
+| Confirm gate → report share bar | pending (4 Dec) |
+| Raasta route cards with source chips | pending (4 Dec) |
+| Offline mode (airplane mode, report renders) | pending (4 Dec) |
+| **Credits proof:** Cloud Run URL + 100×200 · Billing→Credits drawdown · budget alert | pending (1–2 Dec) |
+
+## Google Cloud credits proof (mandatory — challenge §1)
+- Deploy proof: Cloud Run `mirashaq-proof` (asia-south1) — 100/100 HTTP 200, `min-instances=0` after run (2026-12-01).
+- Usage burn: Vision API burst + temporary e2-standard-2 (see `docs/phase0-burn-verify.sh`) → Billing → Credits / Reports screenshots.
+- Budget alert $5 on the linked billing account.
+
+## Late-competitor sweep (run morning of submission)
+```bash
+# CLI (if gh installed):
+gh search repos "faraid calculator pakistan" --limit 10
+gh search repos "inheritance succession pakistan app" --limit 10
+gh search repos mirasnama OR warisnama OR faraiz --limit 10
+# Web fallback: github.com/search?q=faraid+pakistan&type=repositories
+# Name is locked by ADR-0001 regardless of results — sweep is for awareness only.
+```
+
+## Status
+**243/243 tests green** (36 faraid vectors + 117 upstream + injection/security/legal gates + live Gemini/Groq smoke) · `tsc` clean · production build ✓. Phase gates: G0–G2 signed, G3 automatable gates green (see `docs/phase3-qa-pack.md`).
