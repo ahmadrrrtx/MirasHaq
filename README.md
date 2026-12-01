@@ -76,7 +76,7 @@ npm run test:e2e               # playwright (local)
 | Confirm gate → report share bar | pending (4 Dec) |
 | Raasta route cards with source chips | pending (4 Dec) |
 | Offline mode (airplane mode, report renders) | pending (4 Dec) |
-| **Credits proof:** Cloud Run URL + 100×200 · Billing→Credits drawdown · budget alert | pending (1–2 Dec) |
+| **Credits proof:** redemption ✅ (`docs/credits-proof.md`) · Cloud Run 100×200 ✅ · drawdown + budget shots → morning 2 Dec | partial |
 
 ## Google Cloud credits proof (mandatory — challenge §1)
 - Deploy proof: Cloud Run `mirashaq-proof` (asia-south1) — 100/100 HTTP 200, `min-instances=0` after run (2026-12-01).

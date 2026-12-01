@@ -165,3 +165,20 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Fix shipped:** `docs/phase0-burn-verify.sh` v2 — full official sequence: Discord redeem (manual, [SHOT] redemption) → `gcloud billing accounts list` + `billing projects describe` decision tree → conditional `unlink`/`link` relink (**never unlink before $5 visible on new account — billing loss stops Cloud Run**) → quota-project fix (`gcloud auth set-quota-project mirashaq-26`) + visible Vision call → **VM with nohup auto-delete in 90 min** (no more instant-delete) → budget alert → 5-shot proof set. `docs/submission-text.md` gained the paste-ready "how credits were used" description (brief requirement #2).
 
 **Remaining:** client executes v2 script (redeem TODAY — 12h link) · Vercel · video · gitleaks · repo-public decision · LC wording · RT rehearsal ×3.
+
+---
+
+## Entry 011 — Phase 4 opened: redemption proof archived, competitor sweep, ship checklist (2026-12-01 evening)
+
+**Credits redemption PROOF RECEIVED (client screenshot):** "GDP – Codelab credit", original **$5.00**, One-time, Credit ID `C08158R04Y…`, scope "Any service on this billing account", 100% remaining at shot, expiring in 0 days. Archived → `docs/assets/credits-redemption.png`; assembled `docs/credits-proof.md` (brief's two-part requirement: screenshot ✅ + paste-ready usage description — Cloud Run deploy/100×200 + Vision burst + temp VM, with honesty note to strike lines that didn't actually run; ≤24h drawdown re-shot scheduled a.m. 2 Dec).
+
+**Late-competitor sweep run (1 Dec, brief-mandated):**
+- **Vrasat (وراثت)** — Play Store, **updated 30 Nov 2026**: maslak-aware faraid calc (Hanafi Barelwi/Deobandi, Ahle Hadees, Maliki, Shafi'i, Hanbali, Jafari), WhatsApp image share, scholar review, wasiyat PDF w/ 1/3 check, family view. **Math + wasiyyah — no PK statutory journey.**
+- **Mirath+** — Play Store, updated 6 Oct 2026: Hanafi calculator with per-rule explanations (awl/radd/umariyyatan/mushtaraka/hajb), offline, no-account, one-time unlock, PDF. **Math only — no intiqal/SC routing, no ombudsperson/rights, no source-date layer.**
+- **Faraid Calculator** (Tracxn, 2023) + Faraid app (26 Oct 2026) — generic calculators.
+- **NADRA "ID" chatbot** re-confirmed (Dawn 11 Nov 2026): document checklist only, no share math, no per-asset routing. New fee detail noted (Sindh Rs22k, duplicate Rs5k — propakistani; NOT yet in knowledge pack, backlog, do not churn at freeze without gate re-run).
+- Differentiation row in `docs/challenge.md` updated to name Vrasat/Mirath+ explicitly (judges see the sweep).
+
+**Ship checklist (`docs/submission-status.md`) opened — 14 rows:** ✅ 8 (registered, LICENSE/NOTICE, 243 tests, credits proof, name/desc, Discord, disclaimers, never-committed keys) · 🟡 4 (repo PUBLIC decision, README shots, Vercel URL, gitleaks CLI) · ⏳ video · re-run morning 4 Dec. **Freeze noon 4 Dec · submit 9:00 PM PKT.**
+
+**Quality:** suite re-run green (docs-only delta) · tsc ✓ · working tree committed.

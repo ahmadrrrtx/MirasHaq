@@ -22,7 +22,7 @@
 | Alternative a judge may name | What they do | What we do differently |
 |---|---|---|
 | NADRA "ID" chatbot (11 Nov 2026) | Which papers for a NADRA certificate | Full journey: share engine, intiqal vs society vs bank routing, rights flags, per-province matrix, sourced reports, voice |
-| faraid.net / Play Store calculators | Share math (often non-PK) | PK process + documents + courts + ombudsperson + citations |
+| faraid.net / Play Store calculators (**late sweep 1 Dec: Vrasat — maslak-aware, updated 30 Nov 2026; Mirath+ — Hanafi math, updated 6 Oct 2026**) | Share math only — often non-PK, no statutory journey | PK process + documents + courts + ombudsperson + citations + per-province matrix |
 | QanoonDost | General legal rights explorer | Estate-specific deterministic journey |
 | Overseas-offer checkers (VISA-SCH, ScamShield…) | Different problem (jobs) | — (adjacent event space, not our lane) |
 | A lawyer (status quo) | Paid, opaque, months | Free, transparent sources, minutes — and we *route to* lawyer/ombudsperson when contested |
