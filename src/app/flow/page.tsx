@@ -292,7 +292,11 @@ export default function FlowPage() {
                 💾 Save case
               </button>
             </div>
-            {savedMsg && <p className="mt-1.5 text-xs text-teal-700">{savedMsg}</p>}
+            {savedMsg && (
+              <p role="status" aria-live="polite" className="mt-1.5 text-xs text-teal-700">
+                {savedMsg}
+              </p>
+            )}
           </div>
         )}
       </div>

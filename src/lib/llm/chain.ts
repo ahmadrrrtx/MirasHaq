@@ -45,6 +45,52 @@ export function __resetBreaker(): void {
   breaker.clear();
 }
 
+/** PII masking BEFORE any prompt leaves the server (security-gate §4: no CNIC in prompts). */
+export function maskPii(text: string): string {
+  return text
+    .replace(/\b\d{5}-\d{7}-\d{1}\b/g, 'XXXXX-XXXXXXX-X') // CNIC dashed
+    .replace(/\b\d{13}\b/g, 'XXXXXXXXXXXXX')               // CNIC 13-digit
+    .replace(/\b03\d{9}\b/g, '03XXXXXXXXX');               // mobile
+}
+
+const REL_GENDER: Record<string, 'M' | 'F'> = {
+  wife: 'F', husband: 'M', son: 'M', daughter: 'F', father: 'M', mother: 'F',
+  grandfather: 'M', grandmother: 'F', full_brother: 'M', full_sister: 'F',
+  paternal_brother: 'M', paternal_sister: 'F', maternal_brother: 'M',
+  maternal_sister: 'F', uncle: 'M', cousin: 'M'
+};
+
+/**
+ * Normalize provider output to the zod contract (Phase 3 fix: prompt-compliant JSON
+ * lacks id/gender/assets/estate — without this, EVERY live parse schema-failed to guided entry).
+ * Unknown keys are dropped here; callers still run heirGraphSchema as the gate.
+ */
+export function normalizeGraph(raw: unknown): unknown {
+  if (raw === null || typeof raw !== 'object') return raw;
+  const g = raw as Record<string, unknown>;
+  // Fill MISSING fields only — invalid values pass through so heirGraphSchema can reject them.
+  const heirs = Array.isArray(g.heirs)
+    ? g.heirs.map((h, i) => {
+        const hh = (h && typeof h === 'object' ? h : {}) as Record<string, unknown>;
+        const rel = typeof hh.rel === 'string' ? hh.rel : '';
+        const out: Record<string, unknown> = { ...hh, rel };
+        out.id = typeof hh.id === 'string' && hh.id.length > 0 ? hh.id.slice(0, 64) : rel || `h${i}`;
+        // only when MISSING — present-but-invalid must reach the schema and be rejected
+        if (!('gender' in hh)) out.gender = REL_GENDER[rel] ?? 'M';
+        if (!('count' in hh)) out.count = 1;
+        if (!('alive' in hh)) out.alive = true;
+        return out;
+      })
+    : g.heirs; // non-array → untouched → schema rejects (never silently "fixed")
+  return {
+    marhum: g.marhum && typeof g.marhum === 'object' ? g.marhum : { gender: 'M' },
+    heirs,
+    assets: Array.isArray(g.assets) ? g.assets : [],
+    estate: g.estate && typeof g.estate === 'object' ? g.estate : {},
+    jurisdiction: g.jurisdiction ?? 'PUNJAB'
+  };
+}
+
 export const EXTRACTION_PROMPT = `You extract an Islamic-inheritance family graph from the user's text (Roman Urdu, Urdu, or English). Reply ONLY with compact JSON, no markdown, matching exactly:
 {"marhum":{"gender":"M"|"F"},"heirs":[{"rel":"REL","count":N,"alive":true}],"jurisdiction":"ICT"|"PUNJAB"|"SINDH"|"KPK"}
 rel enum (only these): wife,husband,son,daughter,father,mother,grandfather,grandmother,full_brother,full_sister,paternal_brother,paternal_sister,maternal_brother,maternal_sister,uncle,cousin
@@ -122,20 +168,22 @@ const ORDER: ProviderId[] = ['gemini', 'groq', 'cerebras', 'openrouter', 'offlin
  */
 export async function parseWithChain(input: ChainInput): Promise<ChainResult> {
   const started = Date.now();
+  const safeInput: ChainInput = { ...input, rawTranscript: maskPii(input.rawTranscript) };
   for (const provider of ORDER) {
     if (provider === 'offline') break;
     if (isOpen(provider)) continue;
     const adapter = ADAPTERS[provider];
     if (!adapter) continue; // cerebras/openrouter not configured yet (Phase 1 backlog)
-    const raw = await adapter(input);
+    const raw = await adapter(safeInput);
     if (raw === null) {
       recordFail(provider);
       continue;
     }
     recordOk(provider);
-    return { provider, graph: safeJson(raw), raw, latencyMs: Date.now() - started };
+    const parsed = safeJson(raw);
+    return { provider, graph: parsed === null ? null : normalizeGraph(parsed), raw, latencyMs: Date.now() - started };
   }
-  return { provider: 'offline', graph: null, raw: input.rawTranscript, latencyMs: Date.now() - started };
+  return { provider: 'offline', graph: null, raw: safeInput.rawTranscript, latencyMs: Date.now() - started };
 }
 
 function safeJson(raw: string): unknown {

@@ -141,7 +141,7 @@ export default function ReportPage() {
       </div>
 
       {error && !report && (
-        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error} — <Link className="underline" href="/">go back and try the guided flow</Link>
         </div>
       )}
@@ -429,7 +429,11 @@ export default function ReportPage() {
             >
               {speaking ? '■ Rokein' : '🔊 Report sunao'}
             </button>
-            {voiceProbe && <span className="text-xs text-gray-500">{voiceProbe}</span>}
+            {voiceProbe && (
+              <span role="status" aria-live="polite" className="text-xs text-gray-500">
+                {voiceProbe}
+              </span>
+            )}
           </div>
 
           {/* SOURCES */}

@@ -190,7 +190,11 @@ export default function Home() {
         >
           {busy ? 'Soch raha hai…' : 'Aage barhein → confirm gate'}
         </button>
-        {msg && <p className="mt-2 text-sm text-amber-800">{msg}</p>}
+        {msg && (
+          <p role="status" aria-live="polite" className="mt-2 text-sm text-amber-800">
+            {msg}
+          </p>
+        )}
       </section>
 
       {/* CTAs */}

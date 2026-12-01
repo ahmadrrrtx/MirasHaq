@@ -1,23 +1,10 @@
 // POST /api/transcribe — audio file → Groq whisper-large-v3-turbo (voice entry STT)
 // Rate: 5/min/IP · file cap 4 MB · key server-side only · Web Speech is the in-browser fallback.
 import { NextResponse } from 'next/server';
+import { createRateLimit } from '@/lib/rate-limit';
 
-const WINDOW_MS = 60_000;
-const MAX_REQ = 5;
 const MAX_BYTES = 4_000_000;
-const hits = new Map<string, number[]>();
-
-function rateLimit(ip: string): boolean {
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (list.length >= MAX_REQ) {
-    hits.set(ip, list);
-    return false;
-  }
-  list.push(now);
-  hits.set(ip, list);
-  return true;
-}
+const rateLimit = createRateLimit(5, 60_000); // 5 req/min/IP on STT
 
 export async function POST(req: Request) {
   const ip = (req.headers.get('x-forwarded-for') ?? 'local').split(',')[0].trim();

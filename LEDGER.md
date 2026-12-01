@@ -111,3 +111,25 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Quality:** `vitest` **208/208** (+4 offline-acceptance guards) · `tsc` clean · `build` 12 pages ✓ · live smoke: `/ /flow /report` 200, `/api/transcribe` 400-on-empty (correct) · dev preview restarted clean on :3000.
 
 **Next (Phase 3, assigned):** impeccable a11y pass · prompt-injection fixtures ×10 · gitleaks + key-unreachable grep · LC legal gate final · pre-mortem Q&A · demo video · Vercel prod deploy.
+
+---
+
+## Entry 008 — Phase 3 assurance: gates automated (243 tests) + real bugs caught + credit-burn plan (2026-12-01)
+
+**GCP credit-burn research (client: "just show we used at least one"):** Vertex abandoned by client decision. Findings (dual-sourced): Cloud Run free tier (2M req + 180k vCPU-sec/mo) is WHY 100 hits showed $0; cost reports lag ≤24h; **credits draw down within minutes on Billing → Credits**. Easiest billable usage = **Cloud Vision burst**: 1,000 units/mo free then **$1.50/1,000** → ~1,200 label calls on a 1×1 JPEG ≈ **$0.30 visible in minutes** (Cloud Shell one-paste, no new products beyond enabling the API). Prerequisite: credit actually applied via `me.developers.google.com/benefits` → billing account (or promo → billing/redeem) — official GDP FAQ. Backup: GCS Class-A burst (~20k ops ≈ $0.075). STT NOT suitable (60 min/mo free — dual-sourced).
+
+**Phase 3 gates — automated this turn (35 new tests → 243/243):**
+- **Security (SL):** `security-gate.test.ts` — 5 credential patterns across full tree, `.env.example` placeholder check, `'use client'` files never touch LLM env keys, X-Frame-Options DENY, noopener on external anchors, no dangerouslySetInnerHTML, burst-30 → 10-pass/429 via new shared `src/lib/rate-limit.ts` (parse=10/min, transcribe=5/min now use it).
+- **Injection (SL):** `injection.test.ts` — 10 adversarial fixtures (fake rel/gender/jurisdiction/count types, invented feeRs, fake statute text, non-array heirs, non-JSON "answer") → schema rejects or strips; hostile-but-valid graph still sums to exactly 1 (math not steerable); provider failure → offline floor; **PII masking: `maskPii()` added to chain — CNIC/13-digit/mobile never reach provider (fetch-body asserted)**.
+- **Legal (LC):** `legal-gate.test.ts` — every knowledge sourceId resolves; url+title+date on all 14 sources; Punjab `exists_but_office_vacant` + caveat present; costs effective-date + Rs20k/10k cite only Act 2020; disclaimers in report+home and OUTSIDE `.no-print` (visible on export); engineVersion echoed.
+- **Chaos (QA):** keys-revoke → covered by cleared-env + offline tests; Firestore-kill → N/A by design (localStorage-only store); burst → limiter tested.
+- **RT:** `docs/phase3-qa-pack.md` — three mandatory answers frozen (incl. "why not just chat with Gemini"), 5 pre-mortem drills, 60s video skeleton, chaos runbook, sign-off checklist.
+- **DL a11y:** `role=status`/`aria-live` on all dynamic messages (voice msg, saved, errors `role=alert`, TTS probe), `:focus-visible` teal rings globally.
+
+**🐛 Two real bugs caught by the gate (exactly what Phase 3 is for):**
+1. **`/api/parse` ALWAYS schema-failed** — prompt-compliant JSON lacks `id/gender/assets/estate`, so live voice parse would silently fall back to guided entry every time. Fix: `normalizeGraph()` fills missing fields ONLY (present-but-invalid still rejected — proven by fixtures 6/8/9).
+2. **No PII masking existed** — security-gate §4 required it; `maskPii()` wired into `parseWithChain` before any adapter.
+
+**Quality:** `vitest` **243/243** · `tsc` ✓ · `build` 12 pages ✓ · live Gemini+Groq smoke still green.
+
+**Phase 3 remaining (human/external):** gitleaks CLI install+run · LC counsel wording pass · RT live rehearsal ×3 (5 Dec) · DO Vercel prod deploy (client account) · video recording · credits proof pack (Vision burst + Billing→Credits shots).

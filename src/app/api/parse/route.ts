@@ -3,22 +3,9 @@
 import { NextResponse } from 'next/server';
 import { heirGraphSchema } from '@/lib/schemas';
 import { parseWithChain } from '@/lib/llm/chain';
+import { createRateLimit } from '@/lib/rate-limit';
 
-const WINDOW_MS = 60_000;
-const MAX_REQ = 10;
-const hits = new Map<string, number[]>(); // ip → timestamps (in-memory, single instance)
-
-function rateLimit(ip: string): boolean {
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (list.length >= MAX_REQ) {
-    hits.set(ip, list);
-    return false;
-  }
-  list.push(now);
-  hits.set(ip, list);
-  return true;
-}
+const rateLimit = createRateLimit(10, 60_000); // 10 req/min/IP (docs/TRD)
 
 export async function POST(req: Request) {
   const ip = (req.headers.get('x-forwarded-for') ?? 'local').split(',')[0].trim();
