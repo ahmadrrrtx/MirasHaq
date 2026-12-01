@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "asset-to-route matrix",
+    "verifiedAt": "2026-11-27",
+    "note": "Routing facts verified; per-district office lists are NOT verified (flagged amber in UI)"
+  },
+  "rows": [
+    { "asset": "Bank / savings / locker", "route": "Succession Certificate", "authority": "NADRA (ICT, Punjab, KPK) → Civil Court (Sindh)", "sourceId": "src-land-revenue-act-2020", "confidence": "high" },
+    { "asset": "Land (Punjab)", "route": "Intiqal (mutation)", "authority": "PLRA / Deputy Commissioner", "sourceId": "src-plra-punjab", "confidence": "high" },
+    { "asset": "Society plot", "route": "Society transfer letter (fee, e.g. Rs 150,000 class actions)", "authority": "Society management + registrar per bylaws", "sourceId": "src-nadra-chatbot", "confidence": "medium" },
+    { "asset": "Whole estate (all property)", "route": "Letter of Administration", "authority": "NADRA + court", "sourceId": "src-land-revenue-act-2020", "confidence": "high" },
+    { "asset": "Vehicle", "route": "Transfer via EXCISE & TAXATION + succession docs", "authority": "Provincial EXCISE & TAXATION", "sourceId": "src-nadra-chatbot", "confidence": "medium" },
+    { "asset": "Pension / gratuity", "route": "Employer pension cell + succession certificate", "authority": "Employer + NADRA", "sourceId": "src-nadra-chatbot", "confidence": "medium" },
+    { "asset": "Overseas assets", "route": "Embassy-attested PoA + local succession route", "authority": "Embassy + local courts", "sourceId": "src-dawn-sc-2026", "confidence": "medium" }
+  ]
+}

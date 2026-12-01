@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="MirasHaq — میراث حق">
+  <!-- Horizontal lockup: mark + wordmark + Urdu -->
+  <rect width="920" height="300" rx="36" fill="#faf7f2"/>
+  <g transform="translate(48 58) scale(0.76)" stroke="#0f766e" stroke-width="30" stroke-linecap="round" fill="none">
+    <path d="M256 372V466"/>
+    <path d="M256 372 190 308"/>
+    <path d="M256 372 322 308"/>
+    <path d="M256 372V212"/>
+    <circle cx="148" cy="268" r="58"/>
+    <circle cx="364" cy="268" r="58"/>
+    <circle cx="256" cy="140" r="72"/>
+    <circle cx="256" cy="140" r="40" stroke-width="14"/>
+    <path d="M237 141 250 154 277 122" stroke-width="15" stroke-linejoin="round"/>
+  </g>
+  <circle cx="243" cy="341" r="11.4" fill="#b45309"/>
+  <text x="430" y="150" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="84" font-weight="700" fill="#1a1a1a" letter-spacing="-1">MirasHaq</text>
+  <text x="430" y="232" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="52" fill="#0f766e">میراث حق</text>
+  <text x="430" y="278" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="24" fill="#6b7280" letter-spacing="4">INHERITANCE, SOURCED.</text>
+</svg>

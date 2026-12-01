@@ -1,0 +1,30 @@
+MirasHaq — Third-party notices
+==============================
+
+1) Faraid engine port
+   Derived from islamic-utils (github.com/azkal182/islamic-utils), MIT License.
+   Copyright (c) azkal182. Port and modifications: MirasHaq contributors.
+   Per-vector provenance lives in src/engine/vectorMeta.ts (upstream vector, law-paper
+   citation, or hand-verified). No other upstream code is vendored.
+
+2) Rule verification (no PyPI oracle exists — checked 1 Dec 2026, `inheritance-calc` not published)
+   Verification stack instead: (a) upstream islamic-utils golden suite (52 cases) + calculator/hijab/
+   estate/flags/fraction suites ported under tests/unit/upstream/, (b) MirasHaq seed vectors with
+   per-vector provenance and web-verified sources (faraidhub, legalpk, niyatapp tables, fetched
+   2026-12-01), (c) manual law-paper worked examples added as vectors in Phase 1 (≥30 target).
+
+3) Claude skills (installed under .claude/skills/)
+   - frontend-design, webapp-testing, pdf — from github.com/anthropics/skills
+     (see upstream LICENSE.txt / frontmatter terms per skill).
+   - writing-plans, executing-plans, test-driven-development,
+     verification-before-completion, systematic-debugging — from
+     github.com/obra/superpowers (upstream license applies).
+   - impeccable v4.12.1 — from github.com/pbakaus/impeccable, Apache License 2.0.
+   Skills are development tooling; they are not linked into the shipped app.
+
+4) Legal corpus & statistics
+   Fetched public sources (Dawn, PLRA, NADRA, Pakistan Code, court reports) remain
+   © their publishers; we store citations and excerpts with fetchedAt dates in
+   knowledge/*.json under fair quotation for this educational, not-legal-advice product.
+
+No bundled LLM weights. AI providers are called at runtime per docs/TRD.md §4.

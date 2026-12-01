@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* MirasHaq — RTL-ready base (design-spec §10). ur-PK sets dir via [dir]. */
+:root {
+  --mh-ink: #1a1a1a;
+  --mh-paper: #faf7f2;
+  --mh-accent: #0f766e; /* teal-700 — verified-safe palette; DL refines via impeccable */
+  --mh-amber: #b45309;
+  --mh-border: #e5e7eb;
+}
+
+html { color: var(--mh-ink); background: var(--mh-paper); }
+[dir='rtl'] body { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif; }

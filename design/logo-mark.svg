@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MirasHaq mark">
+  <!-- MirasHaq production mark · design/logo-mark.png (client pick, 1 Dec 2026) traced to vector -->
+  <g stroke="#0f766e" stroke-width="30" stroke-linecap="round" fill="none">
+    <path d="M256 372V466"/>
+    <path d="M256 372 190 308"/>
+    <path d="M256 372 322 308"/>
+    <path d="M256 372V212"/>
+    <circle cx="148" cy="268" r="58"/>
+    <circle cx="364" cy="268" r="58"/>
+    <circle cx="256" cy="140" r="72"/>
+    <circle cx="256" cy="140" r="40" stroke-width="14"/>
+    <path d="M237 141 250 154 277 122" stroke-width="15" stroke-linejoin="round"/>
+  </g>
+  <circle cx="256" cy="372" r="15" fill="#b45309"/>
+</svg>

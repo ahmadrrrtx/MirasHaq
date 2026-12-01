@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "verifiedAt": "2026-12-01",
+    "rules": [
+      "Every source: publisher | title | url | fetchedAt | relevance",
+      "Amber for anything unverified — never invent fees or sections",
+      "Legal text is educational, not legal advice"
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-dawn-sc-2026",
+      "publisher": "Dawn",
+      "title": "Supreme Court rules against artificial delay in succession cases",
+      "url": "https://www.dawn.com/news/2044595",
+      "fetchedAt": "2026-11-27",
+      "relevance": "SC 15 Nov 2026 direction: NADRA/Commissioners cannot delay; rights cannot be withheld"
+    },
+    {
+      "id": "src-nadra-chatbot",
+      "publisher": "Dawn",
+      "title": "NADRA launches AI chatbot for succession-related queries",
+      "url": "https://www.dawn.com/news/2043817",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Fees verified 30 Aug 2026 (FRC ~Rs 1,000) + official chatbot entry point"
+    },
+    {
+      "id": "src-plra-punjab",
+      "publisher": "PLRA / Government of Punjab",
+      "title": "Mutation (Intiqal) process",
+      "url": "https://punjab-zameen.gov.pk/mutationsInfo.php",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Punjab land mutation: route, requirements"
+    },
+    {
+      "id": "src-land-revenue-act-2020",
+      "publisher": "Pakistan Code (reproduced: pakobserver / samaaenglish / qanoonidastak)",
+      "title": "Land Revenue (Amendment) Act, 2020",
+      "url": "https://www.pakobserver.net/sc-orders-end-to-delays-in-succession-cases-in-sindh/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Sec 42 (succession route) + 42-A (designated Commissioners); amended 27 Mar 2020"
+    },
+    {
+      "id": "src-punjab-law-2021",
+      "publisher": "Legum / Courting the Law",
+      "title": "Punjab Land Revenue (Amendment) Act X of 2021",
+      "url": "https://www.courtingthelaw.com/2021/04/08/punjab-passes-the-punjab-land-revenue-amendment-act-2021/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Designated Commissioners route in Punjab — land only; whole estate still NADRA/LoA"
+    }
+  ]
+}
