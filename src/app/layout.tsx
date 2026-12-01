@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import './globals.css';
 import Splash from '@/components/splash';
 import LangChooser from '@/components/lang-chooser';
@@ -12,14 +13,19 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // First-paint language from cookie → no English→Urdu blink on reload (user fix request).
+  const store = await cookies();
+  const lang = store.get('mh-lang')?.value === 'ur' ? 'ur' : 'en';
+  const chosen = store.get('mh-lang')?.value === 'ur' || store.get('mh-lang')?.value === 'en';
+
   return (
-    <html lang="en">
+    <html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
       <head>
         <link rel="stylesheet" href="/fonts/noto.css" />
       </head>
       <body className="antialiased">
-        <LangProvider>
+        <LangProvider initialLang={lang} initialChosen={chosen}>
           {children}
           <Splash />
           <LangChooser />

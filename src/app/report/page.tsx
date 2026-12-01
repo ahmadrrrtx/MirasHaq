@@ -23,8 +23,75 @@ const sourceById = (id: string) => SOURCES.find((s) => s.id === id);
 
 const OBAKE = ['#0072B2', '#009E73', '#E69F00', '#CC79A7', '#56B4E9', '#0f766e']; // Okabe-Ito + brand teal
 
+/* ————— Urdu display maps (report body is data-driven; these translate the data) ————— */
+const SC_UR = {
+  name: 'جاویدانی سرٹیفکیٹ / خطِ مجازت (NADRA)',
+  steps: ['درخواست (ورثہ + مرحوم کی تفصیلات)', 'ورثہ اور اثاثوں کا اعلان', 'عام اعلان (نوٹس)', 'درخواست دہندگان کی بائیو میٹرک تصدیق', 'جاری یا رد (رد → عدالت کا راستہ)'],
+  feeNote: 'آئینی: اثاثے 1 لاکھ یا زیادہ → روپے 20,000؛ اس سے کم → 10,000 (Act 2020)'
+};
+const FRC_UR = {
+  name: 'فیملی رجسٹریشن سرٹیفکیٹ (FRC)',
+  feeNote: 'تقریباً روپے 1,000 (فیس فہرست 30 اگست 2026 — استعمال سے پہلے دوبارہ چیک کریں)',
+  proves: 'ورثہ کی فہرست ثابت کرتا ہے'
+};
+const PROC_UR: Record<string, { name: string; steps: string[]; feeNote?: string; caveat?: string }> = {
+  'punjab-intiqal': {
+    name: 'انتقال — زمین کی منتقلی (پنجاب)',
+    steps: ['وراثتی دستاویزات حاصل کریں (جہاں ضروری SC/LoA)', '5 منتقلی دستاویزیں تیار کریں (PLRA / پکیرہ کے مطابق)', 'تعلقہ محکمہ جائیداد (پٹواری / ای سی) میں درج کریں', 'ضروری تصدیق + اعلان / نوٹس', 'تہsil حکم → حقِ ملکیت ریکارڈ میں منتقلی درج'],
+    caveat: 'ضلع کے دفترروں کی فہرست تصدیق شدہ نہیں — ہمیشہ اپنے تہsil پر تصدیق کریں'
+  },
+  'bank-sc': {
+    name: 'بینک اکاؤنٹ اور لاکر',
+    steps: ['جاویدانی سرٹیفکیٹ حاصل کریں', 'ادارے میں SC + شناختی کارڈ پیش کریں', 'ہدایت کے مطابک رسائی / منتقلی']
+  },
+  'society-transfer': {
+    name: 'سوسائٹی / پلاٹ منتقلی',
+    steps: ['وراثتی دستاویزات + ورثہ کے NOC کے ساتھ درخواست', 'سوسائٹی منتقلی خط جاری کرتی ہے (اپنی فیس فہرست)', 'ضوابط / رجسٹرار کے مطابق منتقلی رجسٹر'],
+    feeNote: 'نگرانی: ایک کیس میں خط کی فیس روپے 1,50,000 — سوسائٹی-خصوصی، اپنی چیک کریں'
+  },
+  'vehicle-transfer': {
+    name: 'گاڑی منتقلی (ایکسائز)',
+    steps: ['وراثتی دستاویزات', 'ایکسائز اینڈ ٹیکسیشن منتقلی تشریعات + فیس']
+  }
+};
+const OVERSEAS_UR = [
+  'سفارت سے تصدیق شدے خاص PoA → MoFA تصدیق → تہsil (نگرانی میں دیکھا گیا راستہ)',
+  'بائیو میٹرک لازمی: Pak ID ایپ / سفارت خانوں سے — SFU راستے میں ہر وارث کا',
+  'FRC لیں — CNIC اور NICOP کی الجھن عام ہے (بیرونِ ملک کا عملی راستہ)'
+];
+const ROUTING_UR: Record<string, { route: string; authority: string }> = {
+  'Bank / savings / locker': { route: 'جاویدانی سرٹیفکیٹ', authority: 'NADRA (ICT, پنجاب, KPK) → عدالت (سندھ)' },
+  'Land (Punjab)': { route: 'انتقال (منتقلی)', authority: 'PLRA / ڈپٹی کمشنر' },
+  'Society plot': { route: 'سوسائٹی منتقلی خط (فیس مثال Rs 1,50,000)', authority: 'سوسائٹی مینجمنٹ + رجسٹرار (ضوابط کے مطابق)' },
+  'Whole estate (all property)': { route: 'خطِ مجازت', authority: 'NADRA + عدالت' },
+  'Vehicle': { route: 'ایکسائز اینڈ ٹیکسیشن + وراثتی دستاویزات', authority: 'صوبائی ایکسائز و ٹیکسیشن' },
+  'Pension / gratuity': { route: 'امپلائر پنشن سیل + جاویدانی سرٹیفکیٹ', authority: 'امپلائر + NADRA' },
+  'Overseas assets': { route: 'سفارت سے تصدیق شدہ PoA + مقامی وراثتی راستہ', authority: 'سفارت + مقامی عدالتیں' }
+};
+const RIGHTS_UR: Record<string, string> = {
+  'sc-non-delay': 'سپریم کورٹ نے 15 نومبر 2026 کو کہا کہ ادارے وراثت کی کارروائی کو مصنوعی طور پر نہیں روک سکتے — قانون جو پہلے سے دیتا ہے ورثے کو انتہائی طور پر منتظر نہیں رکھا جا سکتا۔',
+  'share-waiver-notice': 'اگر کوئی آپ سے اپنا حصّہ چھوڑنے کو کہے: وساطت/چھوڑنے سے پہلے اطلاع پانے اور بات کا حق آپ کو ہے۔ دباؤ میں دستخط نہ کریں — سپریم کورٹ نے ہر وارث کے اطلاع کے حق کی تصدیق کی ہے۔',
+  'minor-guardian': 'کم عمر وارث کا حصّہ ولی/سرپرست کے بغیر جاری نہیں ہو سکتا (Guardians and Wards Act, 1890). بچے کو رقم ملنے سے پہلے عدالت/سرپرست کا مرحلہ متوقع کریں۔',
+  'women-property-ombudsperson': 'جن خواتین سے ان کی وراثت یا جائیداد روکی گئی ہے، وہ صوبائی ombudsperson کے پاس مفت شکایت دائر کر سکتی ہیں — وکیل کی ضرورت نہیں۔ 15 دن میں تحقیق، ترجیحاً 60 دن میں حکم، ضلعی انتظام 7 دن میں پابندی کرے۔',
+  'ombudsperson-despite-suit': 'جب عدالت میں مقدمہ چل رہا ہو تب بھی ombudsperson کارروائی کر سکتا ہے (Lahore High Court, PLD 2023 Lahore 711)۔',
+  'dowry-criminal-pointer': 'جاہری زور یا ظلم سے جڑے الزام جزائی دفعات لگوا سکتے ہیں (PPC 498-A / Criminal Law (Amendment) Act 2016). یہ قانونی مدد کا اشارہ ہے — خود بخود دعویٰ نہیں۔',
+  'market-rent-deprivation': 'اگر آپ کو اپنی جائیداد سے رکھا گیا ہو، ombudsperson محرومی کے دور کا مارکیٹ کرایہ دے سکتا ہے (Punjab Act X of 2021, s.8)۔'
+};
+const OMBUD_UR = {
+  headline: 'پنجاب: مئی 2025 سے خالی · 4,000+ شکایات زیرِ التواء',
+  cadence: 'مفت شکایت، وکیل ضروری نہیں · DC تحقیق 15 دن · حکم ≤60 دن · پابندی 7 دن · محرومی پر مارکیٹ کرایہ',
+  caveat: 'خالی پن کے باوجود قانون باقی ہے — شکایات ابھی دائر ہو سکتی ہیں؛ LHC نے ombudsperson کا اختیار برقرار رکھا ہے'
+};
+const DISPUTE_UR = {
+  head: '🚩 تنازعہ کا اشارہ — بیٹی/بہن کا حصّہ روکا گیا',
+  body: 'کلاسکل قاعدہ: والد زندہ ہو تو والد کی خطے کی چھوٹی بیٹی/بہن کا حصّہ رک سکتا ہے۔ اگر نام غائب ہو یا حصّہ نہ ملے، راستہ ہے:',
+  l1: 'سپریم کورٹ: وراثت کے مقدمات میں مصنوعی تاخیر کے خلاف فیصلہ (15 نومبر 2026)',
+  l2: 'LHC (PLD 2023 Lahore 711): ombudsperson کا اختیار تب بھی ہے جب civil court مقدمہ لے چکا ہو',
+  l3: 'نیچے Haqooq کارڈ میں پنجاب ombudsperson کا راستہ + خالی دفتر کا اشارہ'
+};
+
 function pct(n: number, d: number): string {
-  return `${((n / d) * 100).toFixed(1)}%`;
+  return `${Math.round((n / d) * 100)}%`;
 }
 
 function Chip({ children, tone = 'teal' }: { children: React.ReactNode; tone?: 'teal' | 'amber' | 'gray' | 'red' }) {
@@ -70,6 +137,7 @@ export default function ReportPage() {
   const [report, setReport] = useState<ReportOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { t: tr, lang } = useLang();
+  const ur = lang === 'ur';
   const [graph, setGraph] = useState<HeirGraph>(DEMO_GRAPH);
   const [isDemo, setIsDemo] = useState(true);
   const [speaking, setSpeaking] = useState(false);
@@ -189,7 +257,7 @@ export default function ReportPage() {
           <Section id="hisse" n={1} title={tr.report.sec[0].t} titleUrdu={tr.report.sec[0].u}>
             {report.flags.aulRadd && (
               <div className="mb-3 rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-800">
-                Special adjustment applied: <strong>{report.flags.aulRadd}</strong> — the engine followed the classical rule for this combination.
+                {ur ? <>خصوصی اصلاح لاگو: <strong>{report.flags.aulRadd}</strong> — انجن نے اس کمی کے لیے کلاسکل قاعدہ اپنایا۔</> : <>Special adjustment applied: <strong>{report.flags.aulRadd}</strong> — the engine followed the classical rule for this combination.</>}
               </div>
             )}
             {/* stacked bar */}
@@ -212,16 +280,17 @@ export default function ReportPage() {
                   <li key={s.heirId} className="flex items-center gap-3 py-2.5">
                     <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: OBAKE[i % OBAKE.length] }} />
                     <span className="flex-1">
-                      <span className="font-medium">{lbl.en}{count}</span>{' '}
-                      <span className="text-sm text-gray-500">{lbl.roman}</span>
+                      <span className="font-medium">{lang === 'ur' ? lbl.urdu : lbl.en}{count}</span>{' '}
+                      {lang !== 'ur' && <span className="text-sm text-gray-500">{lbl.roman}</span>}
                     </span>
-                    <span className="font-mono text-sm">
-                      {s.fraction!.n}/{s.fraction!.d} <span className="text-gray-500">({pct(s.fraction!.n, s.fraction!.d)})</span>
+                    <span className="text-end">
+                      <span className="block text-base font-semibold tabular text-[#0f4c46]">{pct(s.fraction!.n, s.fraction!.d)}</span>
+                      <span className="block font-mono text-[11px] text-gray-400">{s.fraction!.n}/{s.fraction!.d}</span>
                     </span>
-                    {(s.notes ?? []).slice(0, 2).map((n) => (
+                    {lang !== 'ur' && (s.notes ?? []).slice(0, 2).map((n) => (
                       <Chip key={n} tone="gray">{n}</Chip>
                     ))}
-                    {s.asaba ? <Chip>asaba · residue</Chip> : <Chip tone="gray">fard</Chip>}
+                    {s.asaba ? <Chip>{ur ? 'بقایا' : 'asaba · residue'}</Chip> : <Chip tone="gray">{ur ? 'فَرْض' : 'fard'}</Chip>}
                   </li>
                 );
               })}
@@ -233,39 +302,39 @@ export default function ReportPage() {
                     <li key={s.heirId} className="flex items-center gap-3 py-2.5 opacity-60">
                       <span className="h-3 w-3 shrink-0 rounded-full bg-gray-300" />
                       <span className="flex-1">
-                        <span className="font-medium line-through">{lbl.en}</span>{' '}
-                        <span className="text-sm text-gray-500">{lbl.roman}</span>
+                        <span className="font-medium line-through">{lang === 'ur' ? lbl.urdu : lbl.en}</span>{' '}
+                        {lang !== 'ur' && <span className="text-sm text-gray-500">{lbl.roman}</span>}
                       </span>
                       <Chip tone="red">
-                        blocked{s.blockReason === 'father_present' ? ' · father alive' : ''}
+                        {ur ? 'روکا گیا' : 'blocked'}{s.blockReason === 'father_present' ? (ur ? ' · والد زندہ' : ' · father alive') : ''}
                       </Chip>
                     </li>
                   );
                 })}
             </ul>
             <p className="mt-3 text-xs text-gray-500">
-              Fractions are exact — no rounding until display. Estate net:{' '}
-              {report.estateNetPkr ? `PKR ${report.estateNetPkr.toLocaleString()}` : 'as declared'}.
+              {ur
+                ? <>حصے بالکل درست ہیں — صرف نمائش میں گول۔ خالص اثاثہ: {report.estateNetPkr ? `PKR ${report.estateNetPkr.toLocaleString()}` : 'جیسا اعلان کیا گیا'}.</>
+                : <>Fractions are exact — no rounding until display. Estate net: {report.estateNetPkr ? `PKR ${report.estateNetPkr.toLocaleString()}` : 'as declared'}.</>}
             </p>
 
             {/* PRD §7.3 — dispute flag when a daughter/sister line is blocked */}
             {report.shares.some((s) => s.blocked && s.blockReason === 'father_present') && (
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
-                <p className="font-medium text-amber-900">🚩 Dispute flag — beti/behen ka hissa roka gaya</p>
-                <p className="mt-1 text-amber-900">
-                  Classical rule: walid zinda ho toh father-line ki choti beti/behen blocked ho sakti hai.
-                  Agar naam gayab ho ya hissa na mile, rasta hai:
+                <p className="font-medium text-amber-900">{ur ? DISPUTE_UR.head : '🚩 Dispute flag — beti/behen ka hissa roka gaya'}</p>
+                <p className="mt-1 leading-relaxed text-amber-900">
+                  {ur ? DISPUTE_UR.body : 'Classical rule: walid zinda ho toh father-line ki choti beti/behen blocked ho sakti hai. Agar naam gayab ho ya hissa na mile, rasta hai:'}
                 </p>
                 <ul className="mt-2 space-y-1.5 text-amber-900">
                   <li>
-                    • Supreme Court: succession cases me <strong>artificial delay ke khilaf</strong> faislā (15 Nov 2026){' '}
+                    • {ur ? DISPUTE_UR.l1 : <>Supreme Court: succession cases me <strong>artificial delay ke khilaf</strong> faislā (15 Nov 2026)</>}{!ur && ' '}{' '}
                     <SourceChip sourceId="src-dawn-sc-2026" />
                   </li>
                   <li>
-                    • LHC (PLD 2023 Lahore 711): ombudsperson jurisdiction <strong>tab bhi hai</strong> jab civil court
-                    case le chuka ho <SourceChip sourceId="src-lhc-pld711" />
+                    • {ur ? DISPUTE_UR.l2 : <>LHC (PLD 2023 Lahore 711): ombudsperson jurisdiction <strong>tab bhi hai</strong> jab civil court case le chuka ho</>}{' '}
+                    <SourceChip sourceId="src-lhc-pld711" />
                   </li>
-                  <li>• Neeche Haqooq card me Punjab ombudsperson route + vacancy caveat</li>
+                  <li>• {ur ? DISPUTE_UR.l3 : 'Neeche Haqooq card me Punjab ombudsperson route + vacancy caveat'}</li>
                 </ul>
               </div>
             )}
@@ -282,19 +351,27 @@ export default function ReportPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{a.label}</span>
                       {a.valuePkr && <Chip tone="gray">PKR {a.valuePkr.toLocaleString()}</Chip>}
-                      {proc.needsSc === true && <Chip tone="amber">needs Succession Certificate</Chip>}
-                      {proc.needsSc === false && <Chip>no SC for this one</Chip>}
+                      {proc.needsSc === true && <Chip tone="amber">{ur ? 'جاویدانی سرٹیفکیٹ چاہیے' : 'needs Succession Certificate'}</Chip>}
+                      {proc.needsSc === false && <Chip>{ur ? 'اس میں SC نہیں' : 'no SC for this one'}</Chip>}
                     </div>
-                    <p className="mt-1.5 text-sm text-gray-700">
-                      <strong>{proc.name}</strong> → {proc.authority}
-                    </p>
-                    <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
-                      {proc.steps.map((st, i) => (
-                        <li key={i}>{st}</li>
-                      ))}
-                    </ol>
-                    {proc.feeNote && <p className="mt-2 text-sm text-amber-800">💰 {proc.feeNote}</p>}
-                    {proc.caveat && <p className="mt-1 text-xs text-amber-700">⚠ {proc.caveat}</p>}
+                    {(() => {
+                      const u = ur ? PROC_UR[proc.id] : undefined;
+                      const steps = u?.steps ?? proc.steps;
+                      return (
+                        <>
+                          <p className="mt-1.5 text-sm text-gray-700">
+                            <strong>{u?.name ?? proc.name}</strong> → {proc.authority}
+                          </p>
+                          <ol className="mt-2 list-decimal space-y-1 ps-5 text-sm leading-relaxed text-gray-600">
+                            {steps.map((st, i) => <li key={i}>{st}</li>)}
+                          </ol>
+                          {(u?.feeNote ?? proc.feeNote) && <p className="mt-2 text-sm leading-relaxed text-amber-800">💰 {u?.feeNote ?? proc.feeNote}</p>}
+                          {(u?.caveat ?? (proc.caveat && proc.caveat !== 'None' ? proc.caveat : undefined)) && (
+                            <p className="mt-1 text-xs leading-relaxed text-amber-700">⚠ {u?.caveat ?? proc.caveat}</p>
+                          )}
+                        </>
+                      );
+                    })()}
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       <SourceChip sourceId={proc.sourceId} />
                     </div>
@@ -326,12 +403,14 @@ export default function ReportPage() {
 
               {/* full asset-routing table (PRD §7 coverage: pension, vehicle, business, gold, whole estate…) */}
               <details className="rounded-xl border border-gray-200 p-4">
-                <summary className="cursor-pointer text-sm font-medium">Baaki assets ka rasta (full routing table)</summary>
+                <summary className="cursor-pointer text-sm font-medium">{ur ? 'بقیہ اثاثوں کا راستہ (مکمل راؤٹنگ ٹیبل)' : 'Baaki assets ka rasta (full routing table)'}</summary>
                 <ul className="mt-3 divide-y divide-gray-100">
                   {(routingData as { rows: { asset: string; route: string; authority: string; sourceId: string; confidence: string }[] }).rows.map((r) => (
                     <li key={r.asset} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 py-2 text-sm">
-                      <span className="w-40 shrink-0 font-medium">{r.asset}</span>
-                      <span className="flex-1 text-gray-700">{r.route} → {r.authority}</span>
+                      <span className="w-44 shrink-0 font-medium">{ur ? ROUTING_UR[r.asset]?.route ? r.asset : r.asset : r.asset}</span>
+                      <span className="flex-1 text-gray-700">
+                        {ur && ROUTING_UR[r.asset] ? `${ROUTING_UR[r.asset].route} → ${ROUTING_UR[r.asset].authority}` : `${r.route} → ${r.authority}`}
+                      </span>
                       <SourceChip sourceId={r.sourceId} />
                     </li>
                   ))}
@@ -343,23 +422,23 @@ export default function ReportPage() {
           {/* PAPERS */}
           <Section id="papers" n={3} title={tr.report.sec[2].t} titleUrdu={tr.report.sec[2].u}>
             <div className="rounded-xl border border-gray-200 p-4">
-              <p className="font-medium">{scRoute.name}</p>
+              <p className="font-medium">{ur ? SC_UR.name : scRoute.name}</p>
               <ul className="mt-2 space-y-1.5">
-                {scRoute.steps.map((st, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
+                {(ur ? SC_UR.steps : scRoute.steps).map((st, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-gray-700">
                     <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#0f766e]" aria-label={st} />
                     {st}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-sm text-gray-700">📄 {scRoute.feeNote}</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">📄 {ur ? SC_UR.feeNote : scRoute.feeNote}</p>
               {scRoute.helpline && (
-                <p className="mt-1 text-sm text-gray-600">📞 NADRA helpline: {scRoute.helpline.join(' · ')}</p>
+                <p className="mt-1 text-sm text-gray-600">📞 {ur ? 'NADRA ہیلپ لائن' : 'NADRA helpline'}: {scRoute.helpline.join(' · ')}</p>
               )}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <SourceChip sourceId={scRoute.sourceId} />
               </div>
-              <p className="mt-3 text-sm text-gray-700">🌳 {frc.feeNote} — {frc.name} (proves the heir list)</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">🌳 {ur ? FRC_UR.feeNote : frc.feeNote} — {ur ? FRC_UR.name : frc.name} ({ur ? FRC_UR.proves : 'proves the heir list'})</p>
               <div className="mt-1.5">
                 <SourceChip sourceId={frc.sourceId} />
               </div>
@@ -372,7 +451,9 @@ export default function ReportPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-xs text-gray-500">Fees effective {costsData._meta.effective} — date-stamped, re-verify before paying.</p>
+            <p className="mt-2 text-xs text-gray-500">
+              {ur ? `فیس ${costsData._meta.effective} سے نافذ — تاریخ کے ساتھ، ادائیگی سے پہلے دوبارہ چیک کریں۔` : `Fees effective ${costsData._meta.effective} — date-stamped, re-verify before paying.`}
+            </p>
           </Section>
 
           {/* HAQOOQ */}
@@ -380,7 +461,7 @@ export default function ReportPage() {
             <ul className="space-y-3">
               {rights.map((r) => (
                 <li key={r.id} className={`rounded-xl border p-4 text-sm ${r.severity === 'caution' ? 'border-amber-200 bg-amber-50' : 'border-teal-100 bg-teal-50'}`}>
-                  <p className="text-gray-800">{r.text}</p>
+                  <p className="leading-relaxed text-gray-800">{ur ? RIGHTS_UR[r.id] ?? r.text : r.text}</p>
                   <div className="mt-2">
                     <SourceChip sourceId={r.sourceId} />
                   </div>
@@ -390,10 +471,10 @@ export default function ReportPage() {
             {punjabOmbud && (
               <div className="mt-4 rounded-xl border border-gray-200 p-4">
                 <p className="font-medium">Ombudsperson — {punjabOmbud.id}</p>
-                <Chip tone={punjabOmbud.status === 'active' ? 'teal' : 'amber'}>{punjabOmbud.status.replace(/_/g, ' ')}</Chip>
-                <p className="mt-2 text-sm text-gray-700">{punjabOmbud.headline}</p>
-                <p className="mt-1 text-sm text-gray-600">{punjabOmbud.cadence}</p>
-                {punjabOmbud.caveat && <p className="mt-1 text-xs text-amber-700">⚠ {punjabOmbud.caveat}</p>}
+                <Chip tone={punjabOmbud.status === 'active' ? 'teal' : 'amber'}>{ur ? (punjabOmbud.status === 'active' ? 'فعال' : 'دفتر خالی') : punjabOmbud.status.replace(/_/g, ' ')}</Chip>
+                <p className="mt-2 text-sm leading-relaxed text-gray-700">{ur ? OMBUD_UR.headline : punjabOmbud.headline}</p>
+                <p className="mt-1 text-sm leading-relaxed text-gray-600">{ur ? OMBUD_UR.cadence : punjabOmbud.cadence}</p>
+                {punjabOmbud.caveat && <p className="mt-1 text-xs leading-relaxed text-amber-700">⚠ {ur ? OMBUD_UR.caveat : punjabOmbud.caveat}</p>}
                 <div className="mt-2">
                   <SourceChip sourceId={punjabOmbud.sourceId} />
                 </div>
@@ -457,7 +538,7 @@ export default function ReportPage() {
               }}
               className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium hover:border-teal-400"
             >
-              {speaking ? '■ Rokein' : '🔊 Report sunao'}
+              {speaking ? (ur ? '■ روکیں' : '■ Rokein') : (ur ? '🔊 رپورٹ سنیں' : '🔊 Report sunao')}
             </button>
             {voiceProbe && (
               <span role="status" aria-live="polite" className="text-xs text-gray-500">
@@ -482,10 +563,11 @@ export default function ReportPage() {
 
           <footer className="pb-10 text-center text-xs text-gray-500">
             <p>
-              MirasHaq · educational guidance only, not legal advice · engine {report.engineVersion} · disclaimer{' '}
-              {report.disclaimerId}
+              {ur
+                ? `MirasHaq · صرف تعلیمی رہنمائی — قانونی مشورہ نہیں · انجن ${report.engineVersion} · ڈسکلیمر ${report.disclaimerId}`
+                : `MirasHaq · educational guidance only, not legal advice · engine ${report.engineVersion} · disclaimer ${report.disclaimerId}`}
             </p>
-            <p className="mt-1">Demo data is fictional. No CNICs, documents, or audio are stored.</p>
+            <p className="mt-1">{ur ? 'ڈیمو ڈیٹا فرضی ہے۔ کوئی سی آی سی، دستاویز یا آواز محفوظ نہیں۔' : 'Demo data is fictional. No CNICs, documents, or audio are stored.'}</p>
           </footer>
         </div>
       )}

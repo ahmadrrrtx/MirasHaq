@@ -1,9 +1,10 @@
 'use client';
-// Language context: whole-platform EN/UR switch with RTL + font swap (plan-portal-v2 §6).
+// Language context: whole-platform EN/UR switch with RTL + font swap.
+// Initial state comes from the server (cookie) so first paint matches — no blink.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DICT, type Dict, type Lang } from '@/lib/i18n';
 
-type Ctx = { lang: Lang; t: Dict; setLang: (l: Lang) => void; chosen: boolean; setChosen: (b: boolean) => void };
+type Ctx = { lang: Lang; t: Dict; setLang: (l: Lang) => void; chosen: boolean };
 const LangCtx = createContext<Ctx | null>(null);
 
 function applyDom(lang: Lang) {
@@ -12,21 +13,36 @@ function applyDom(lang: Lang) {
   el.dir = lang === 'ur' ? 'rtl' : 'ltr';
 }
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
-  const [chosen, setChosenState] = useState(true); // optimistic; corrected after mount
+export function LangProvider({
+  children,
+  initialLang = 'en',
+  initialChosen = true
+}: {
+  children: ReactNode;
+  initialLang?: Lang;
+  initialChosen?: boolean;
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+  const [chosen, setChosenState] = useState(initialChosen);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('mh-lang');
       if (saved === 'ur' || saved === 'en') {
-        setLangState(saved);
+        if (saved !== initialLang) {
+          setLangState(saved);
+          applyDom(saved);
+        }
+        if (!chosen) {
+          setChosenState(true);
+          document.cookie = `mh-lang=${saved};path=/;max-age=31536000;samesite=lax`;
+        }
+      } else if (initialChosen) {
+        // cookie says chosen but localStorage empty (private window) → trust cookie
         setChosenState(true);
-        applyDom(saved);
-      } else {
-        setChosenState(false);
       }
-    } catch { /* storage blocked → default en, chooser still shows */ }
+    } catch { /* storage blocked → keep server state */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setLang = useCallback((l: Lang) => {
@@ -39,7 +55,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     } catch { /* ignore */ }
   }, []);
 
-  const value = useMemo<Ctx>(() => ({ lang, t: DICT[lang], setLang, chosen, setChosen: setChosenState }), [lang, setLang, chosen]);
+  const value = useMemo<Ctx>(() => ({ lang, t: DICT[lang], setLang, chosen }), [lang, setLang, chosen]);
   return <LangCtx.Provider value={value}>{children}</LangCtx.Provider>;
 }
 

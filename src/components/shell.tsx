@@ -9,8 +9,9 @@ import { useLang } from '@/components/lang';
 
 export type Crumb = { label: string; labelUr?: string; href?: string };
 
-const NAV: { href: string; key: 'home' | 'calculator' | 'guides' | 'rights' | 'sources' | 'demo' | 'about' }[] = [
+const NAV: { href: string; key: 'home' | 'agent' | 'calculator' | 'guides' | 'rights' | 'sources' | 'demo' | 'about' }[] = [
   { href: '/', key: 'home' },
+  { href: '/agent', key: 'agent' },
   { href: '/flow', key: 'calculator' },
   { href: '/guides', key: 'guides' },
   { href: '/rights', key: 'rights' },

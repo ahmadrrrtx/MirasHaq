@@ -220,3 +220,21 @@ _Updated: 1 Dec 2026 (night) · ED_
 - **Simplified home**: centered hero, 4 short cards, compact sources line, agent as main entry.
 - All content pages bilingual; guides carry introUr/stepsUr/feeNoteUr; 'None' caveat bug fixed.
 - Gates: 243/243 + tsc + lint 0 errors + build 27 pages + 11 routes smoke 200/404.
+
+### 015 — 2026-12-01 · Miras Agent chat (mature chatbot) + no-blink urdu + report in urdu
+- **/agent**: centered chat — bubbles (agent-left/user-right), typing/reading states, mic,
+  attach chips (image/PDF/txt), drag-drop zone, suggested follow-up chips (fill, never
+  auto-send), session-persisted history, confirm → /flow gate. Research-backed (composer+
+  attachments nearby, slot-filling follow-ups, multimodal drop zone, 2026 chat UX patterns).
+- **Deep file read**: POST /api/parse accepts ≤3 files (png/jpeg/webp/pdf ≤2MB) → Gemini
+  inline_data extraction → facts prepended to transcript; response returns fileRead+extracted;
+  failure degrades to text/guided (never blocks).
+- **Follow-up engine (slot filling)**: nextProbe() walks marhum→spouse→children→parents→
+  siblings on missing keywords; after parse success → summary card (confirm/edit actions);
+  after 4 misses → guided-flow fallback. Context = all prior user turns.
+- **No-bink Urdu**: root layout reads mh-lang cookie server-side → <html lang/dir> correct on
+  FIRST paint (verified: no cookie→en/ltr, ur cookie→ur/rtl); LangProvider takes initialLang.
+- **Report fully Urdu + simpler percentages**: whole-number %, fraction secondary, urdu labels/
+  steps/chips/dispute/rights/ombud/routing/papers maps (SC_UR, PROC_UR, RIGHTS_UR…), en kept.
+- Home simplified (agent strip → /agent), nav Home·Agent·Calculator·…, card0 = Agent.
+- Gates: 243/243 + tsc + lint 0 errors + build 28 pages + 11-route smoke + live parse API ✓.
