@@ -13,6 +13,7 @@ import rightsData from '@k/rights-rules.json';
 import ombudData from '@k/ombudsperson.json';
 import nadraData from '@k/nadra-route.json';
 import costsData from '@k/costs.json';
+import routingData from '@k/asset-routing.json';
 
 type Source = { id: string; publisher: string; title: string; url: string; fetchedAt: string };
 const SOURCES = (sourcesData as { sources: Source[] }).sources;
@@ -67,6 +68,9 @@ export default function ReportPage() {
   const [error, setError] = useState<string | null>(null);
   const [graph, setGraph] = useState<HeirGraph>(DEMO_GRAPH);
   const [isDemo, setIsDemo] = useState(true);
+  const [speaking, setSpeaking] = useState(false);
+  const [voiceProbe, setVoiceProbe] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -184,6 +188,9 @@ export default function ReportPage() {
                     <span className="font-mono text-sm">
                       {s.fraction!.n}/{s.fraction!.d} <span className="text-gray-500">({pct(s.fraction!.n, s.fraction!.d)})</span>
                     </span>
+                    {(s.notes ?? []).slice(0, 2).map((n) => (
+                      <Chip key={n} tone="gray">{n}</Chip>
+                    ))}
                     {s.asaba ? <Chip>asaba · residue</Chip> : <Chip tone="gray">fard</Chip>}
                   </li>
                 );
@@ -210,6 +217,28 @@ export default function ReportPage() {
               Fractions are exact — no rounding until display. Estate net:{' '}
               {report.estateNetPkr ? `PKR ${report.estateNetPkr.toLocaleString()}` : 'as declared'}.
             </p>
+
+            {/* PRD §7.3 — dispute flag when a daughter/sister line is blocked */}
+            {report.shares.some((s) => s.blocked && s.blockReason === 'father_present') && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
+                <p className="font-medium text-amber-900">🚩 Dispute flag — beti/behen ka hissa roka gaya</p>
+                <p className="mt-1 text-amber-900">
+                  Classical rule: walid zinda ho toh father-line ki choti beti/behen blocked ho sakti hai.
+                  Agar naam gayab ho ya hissa na mile, rasta hai:
+                </p>
+                <ul className="mt-2 space-y-1.5 text-amber-900">
+                  <li>
+                    • Supreme Court: succession cases me <strong>artificial delay ke khilaf</strong> faislā (15 Nov 2026){' '}
+                    <SourceChip sourceId="src-dawn-sc-2026" />
+                  </li>
+                  <li>
+                    • LHC (PLD 2023 Lahore 711): ombudsperson jurisdiction <strong>tab bhi hai</strong> jab civil court
+                    case le chuka ho <SourceChip sourceId="src-lhc-pld711" />
+                  </li>
+                  <li>• Neeche Haqooq card me Punjab ombudsperson route + vacancy caveat</li>
+                </ul>
+              </div>
+            )}
           </Section>
 
           {/* RAASTA */}
@@ -242,6 +271,42 @@ export default function ReportPage() {
                   </div>
                 );
               })}
+
+              {/* PRD §7.4 — overseas heir card */}
+              <div className="rounded-xl border border-gray-200 bg-slate-50 p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium">Agar koi waris bahar ho (overseas)</span>
+                  <Chip tone="amber">embassy chain</Chip>
+                </div>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                  <li>
+                    Embassy-attested special PoA → MoFA attestation → tehsil (community-observed route){' '}
+                    <SourceChip sourceId="src-reddit-overseas" />
+                  </li>
+                  <li>
+                    Biometric zaroori: Pak ID app / missions se — SFU route me <strong>har heir</strong> ka biometric{' '}
+                    <SourceChip sourceId="src-act2020-nadra" />
+                  </li>
+                  <li>
+                    FRC lein — CNIC vs NICOP confusion common (overseas workaround observed){' '}
+                    <SourceChip sourceId="src-reddit-frc" />
+                  </li>
+                </ul>
+              </div>
+
+              {/* full asset-routing table (PRD §7 coverage: pension, vehicle, business, gold, whole estate…) */}
+              <details className="rounded-xl border border-gray-200 p-4">
+                <summary className="cursor-pointer text-sm font-medium">Baaki assets ka rasta (full routing table)</summary>
+                <ul className="mt-3 divide-y divide-gray-100">
+                  {(routingData as { rows: { asset: string; route: string; authority: string; sourceId: string; confidence: string }[] }).rows.map((r) => (
+                    <li key={r.asset} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 py-2 text-sm">
+                      <span className="w-40 shrink-0 font-medium">{r.asset}</span>
+                      <span className="flex-1 text-gray-700">{r.route} → {r.authority}</span>
+                      <SourceChip sourceId={r.sourceId} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </Section>
 
@@ -305,6 +370,67 @@ export default function ReportPage() {
               </div>
             )}
           </Section>
+
+          {/* ACTIONS (print/PDF · share · read-aloud) */}
+          <div className="flex flex-wrap items-center gap-2 no-print">
+            <button
+              onClick={() => window.print()}
+              className="rounded-xl bg-[#0f766e] px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
+            >
+              🖨 Print / PDF
+            </button>
+            <button
+              onClick={() => {
+                const lines = [
+                  `MirasHaq report — ${isDemo ? DEMO_LABEL : 'your case'}`,
+                  ...awardable.map((s) => `${REL_LABELS[s.heirId]?.en ?? s.heirId}: ${s.fraction!.n}/${s.fraction!.d}`),
+                  'Educational guidance only — not legal advice.'
+                ];
+                void navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                });
+              }}
+              className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium hover:border-teal-400"
+            >
+              {copied ? '✓ Copied — WhatsApp par bhejein' : '📋 Share as text'}
+            </button>
+            <button
+              onClick={() => {
+                const synth = window.speechSynthesis;
+                if (!synth) return;
+                if (speaking) {
+                  synth.cancel();
+                  setSpeaking(false);
+                  return;
+                }
+                synth.cancel();
+                const voices = synth.getVoices();
+                const ur = voices.find((v) => (v.lang ?? '').toLowerCase().startsWith('ur'));
+                const en = voices.find((v) => (v.lang ?? '').toLowerCase().startsWith('en'));
+                const chosen = ur ?? en ?? null;
+                setVoiceProbe(
+                  ur
+                    ? `ur-PK probe ✓ ${ur.name} (${ur.lang})`
+                    : `ur-PK voice nahi mila — fallback ${chosen ? `${chosen.name} (${chosen.lang})` : 'system default'}`
+                );
+                const text =
+                  awardable
+                    .map((s) => `${REL_LABELS[s.heirId]?.en ?? s.heirId}: ${s.fraction!.n} of ${s.fraction!.d}`)
+                    .join('. ') + '. Educational guidance only, not legal advice.';
+                const u = new SpeechSynthesisUtterance(text);
+                if (chosen) u.lang = chosen.lang;
+                u.onend = () => setSpeaking(false);
+                u.onerror = () => setSpeaking(false);
+                synth.speak(u);
+                setSpeaking(true);
+              }}
+              className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium hover:border-teal-400"
+            >
+              {speaking ? '■ Rokein' : '🔊 Report sunao'}
+            </button>
+            {voiceProbe && <span className="text-xs text-gray-500">{voiceProbe}</span>}
+          </div>
 
           {/* SOURCES */}
           <Section title="Sources" titleUrdu="ماخذ — every citation">

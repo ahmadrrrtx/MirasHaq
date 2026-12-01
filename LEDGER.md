@@ -91,3 +91,23 @@ _Updated: 1 Dec 2026 (night) · ED_
 **CI already present** (`.github/workflows/ci.yml`); llm-live auto-skips without keys ✓ (safe for CI).
 
 **Quality:** 204/204 · tsc ✓ · build ✓ (11 pages incl. /flow).
+
+---
+
+## Entry 007 — Phase 0 Vertex fix (global endpoint) + Phase 2 COMPLETE (voice, save/export, PRD §7 sweep) (2026-12-01)
+
+**GCP Vertex 404 — ROOT CAUSE FOUND & FIXED (client hit it twice):** `gemini-3.8-flash` (and all Gemini 3.x) is served from the **`locations/global`** endpoint — it does NOT exist in `us-central1` (Google error-docs matrix: 3.8-flash works `global`/`us`/`eu`, NOT_FOUND in `us-central1`/`europe-west2`/`asia-southeast1`; host and location must agree). `gemini-2.5-flash` was separately retired 2026-10-20. Correct call (logged in `docs/phase0-cloudshell-burn.sh` STEP 2):
+`POST https://aiplatform.googleapis.com/v1/projects/mirashaq-26/locations/global/publishers/google/models/gemini-3.8-flash:generateContent` + Bearer token. Sources: [Firebase AI error-codes](https://firebase.google.com/docs/ai-logic/error-codes), [quarkiverse#3120](https://github.com/quarkiverse/quarkus-langchain4j/issues/3120).
+
+**Phase 0 remaining (CLIENT-side, checklist):** [SHOT] Billing→Credits (grant visible — draws down in minutes) · Budget $5 · Billing→Reports (≤24h lag, will show $0.00-fractions) · Vertex retry with global URL · Cloud Run Logs. Deploy+100×200+min-instances-0 already captured from client screenshot.
+
+**Phase 2 — ALL plan items now DONE:**
+- **Voice:** `POST /api/transcribe` (Groq whisper-large-v3-turbo, 5/min/IP, 4MB cap, key server-side, 503→fallback) + Home voice card (Web Speech mic ur-PK/en-PK · audio upload · typed · locale chips) → `/api/parse` → `mirashaq:pending` → **confirm gate** at `/flow` step 4 (never skips confirmation).
+- **Save/load:** named cases in localStorage (`mirashaq:cases`, 20 max, device-only) — save on confirm step, list+load+delete on Home.
+- **Export:** Print/PDF button + `@media print` stylesheet (nav/buttons hidden, **source URLs print as visible links**, disclaimer prints) + Share-as-text (clipboard) + **TTS read-back** with **ur-PK voice probe** (falls back en, probe result shown).
+- **PRD §7 acceptance sweep (6/6 demonstrable):** ① demo family → wife 1/8 textbook + rule chips (notes pass-through from engine) ② land+bank+society → 3 sourced rows ③ blocked-daughter **dispute flag** → SC 15 Nov 2026 + LHC PLD 711 + Punjab vacancy caveat (pack status `exists_but_office_vacant`) ④ overseas card → embassy PoA→MoFA→tehsil (new sources `src-reddit-overseas`/`src-reddit-frc`, fetched 2026-12-01, medium) + Pak ID biometric (src-act2020-nadra) ⑤ offline: report route source-guard test (no LLM import) + engine-with-cleared-env test ⑥ SourceChip everywhere + print disclaimer.
+- **Knowledge:** sources.json now **14** (2 Reddit overseas); asset-routing overseas row repointed to real PoA source (was weakly mapped to SC judgment).
+
+**Quality:** `vitest` **208/208** (+4 offline-acceptance guards) · `tsc` clean · `build` 12 pages ✓ · live smoke: `/ /flow /report` 200, `/api/transcribe` 400-on-empty (correct) · dev preview restarted clean on :3000.
+
+**Next (Phase 3, assigned):** impeccable a11y pass · prompt-injection fixtures ×10 · gitleaks + key-unreachable grep · LC legal gate final · pre-mortem Q&A · demo video · Vercel prod deploy.

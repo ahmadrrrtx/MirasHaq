@@ -11,3 +11,12 @@
 
 html { color: var(--mh-ink); background: var(--mh-paper); }
 [dir='rtl'] body { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif; }
+
+
+/* Print / PDF export (Phase 2 export path) — sources stay visible as URLs. */
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; }
+  section { break-inside: avoid; box-shadow: none !important; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9px; color: #444; word-break: break-all; }
+}

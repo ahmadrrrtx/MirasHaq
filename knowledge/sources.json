@@ -105,6 +105,24 @@
       "fetchedAt": "2026-11-27",
       "relevance": "Per-asset routing: bank→SC, land→intiqal, society→transfer, whole estate→LoA; Guardians & Wards Act 1890 amber for minors",
       "note": "URL root — deep link not preserved from research session; treat as medium confidence, re-verify Phase 3"
+    },
+    {
+      "id": "src-reddit-overseas",
+      "publisher": "Reddit r/pakistan (observed)",
+      "title": "How long for property transfer after death? — overseas heir: embassy PoA → MoFA → tehsil",
+      "url": "https://www.reddit.com/r/pakistan/comments/1aqumo5/how_long_does_it_take_for_property_transfer_to/",
+      "fetchedAt": "2026-12-01",
+      "confidence": "medium",
+      "note": "community-observed route, not a statute"
+    },
+    {
+      "id": "src-reddit-frc",
+      "publisher": "Reddit r/pakistan (observed)",
+      "title": "Overseas Pakistani — FRC for inheritance (CNIC vs NICOP, Pak ID app)",
+      "url": "https://www.reddit.com/r/pakistan/comments/1iprofj/help_an_overseas_pakistani_frc_for_inheritance/",
+      "fetchedAt": "2026-12-01",
+      "confidence": "medium",
+      "note": "community-observed workaround"
     }
   ]
 }

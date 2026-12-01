@@ -2,7 +2,7 @@
 // MirasHaq guided 5-step flow (design-spec §2): Home → Marhum → Waris → Maal → Report.
 // Confirmation gate before compute. Graph stored locally (sessionStorage) — never uploaded
 // until the user taps "Report dekhein" (then only the report request leaves the device).
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +10,7 @@ import type { Gender, Heir, HeirGraph, HeirRel } from '@/engine/types';
 import { REL_LIST, REL_LABELS, ASSET_TYPES, ASSET_LABELS, JURISDICTIONS, type AssetType } from '@/lib/labels';
 
 type Step = 0 | 1 | 2 | 3;
+type SavedCase = { id: string; name: string; savedAt: string; graph: HeirGraph };
 const STEP_NAMES = ['Marhum', 'Waris', 'Maal', 'Confirm'];
 
 export default function FlowPage() {
@@ -21,6 +22,27 @@ export default function FlowPage() {
   const [assets, setAssets] = useState<{ type: AssetType; label: string; valuePkr: string }[]>([]);
   const [debts, setDebts] = useState('');
   const [wasiyyah, setWasiyyah] = useState('');
+  const [caseName, setCaseName] = useState('');
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+
+  // hydrate a graph handed over by voice/parse or a saved case
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('mirashaq:pending');
+      if (!raw) return;
+      const g = JSON.parse(raw) as HeirGraph;
+      if (g?.marhum && Array.isArray(g.heirs)) {
+        setGender(g.marhum.gender);
+        setHeirs(g.heirs);
+        setJurisdiction(g.jurisdiction ?? 'PUNJAB');
+        setAssets((g.assets ?? []).map((a) => ({ type: a.type as AssetType, label: a.label, valuePkr: a.valuePkr ? String(a.valuePkr) : '' })));
+        setDebts(g.estate?.debtsPkr ? String(g.estate.debtsPkr) : '');
+        setWasiyyah(g.estate?.wasiyyahPkr ? String(g.estate.wasiyyahPkr) : '');
+        setStep(3);
+      }
+    } catch { /* corrupt → start fresh */ }
+    sessionStorage.removeItem('mirashaq:pending');
+  }, []);
 
   // wife/husband are gender-gated by the marhum
   const availableRels = useMemo(
@@ -42,8 +64,8 @@ export default function FlowPage() {
     setHeirs((prev) => prev.map((h) => (h.rel === rel ? { ...h, alive: !h.alive } : h)));
   }
 
-  function compute() {
-    const graph: HeirGraph = {
+  function buildGraph(): HeirGraph {
+    return {
       marhum: { gender },
       heirs: heirs.map((h) => ({ ...h, id: h.rel })),
       assets: assets.map((a, i) => ({
@@ -58,8 +80,28 @@ export default function FlowPage() {
       },
       jurisdiction
     };
-    sessionStorage.setItem('mirashaq:graph', JSON.stringify(graph));
+  }
+
+  function compute() {
+    sessionStorage.setItem('mirashaq:graph', JSON.stringify(buildGraph()));
+    sessionStorage.removeItem('mirashaq:pending');
     router.push('/report');
+  }
+
+  function saveCase() {
+    try {
+      const list = JSON.parse(localStorage.getItem('mirashaq:cases') ?? '[]') as SavedCase[];
+      const entry: SavedCase = {
+        id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `c${Date.now()}`,
+        name: caseName.trim() || `Case ${new Date().toLocaleDateString()}`,
+        savedAt: new Date().toISOString(),
+        graph: buildGraph()
+      };
+      localStorage.setItem('mirashaq:cases', JSON.stringify([entry, ...list].slice(0, 20)));
+      setSavedMsg('Saved on this device ✓');
+    } catch {
+      setSavedMsg('Save failed (storage full?)');
+    }
   }
 
   const canNext = step === 1 ? heirs.some((h) => h.alive) : true;
@@ -239,6 +281,18 @@ export default function FlowPage() {
             <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
               Educational guidance only — not legal advice. Your data stays on this device until you tap compute.
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <input
+                value={caseName}
+                onChange={(e) => setCaseName(e.target.value)}
+                placeholder="Case ka naam (optional)"
+                className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+              <button onClick={saveCase} className="rounded-lg border border-[#0f766e] px-4 py-2 text-sm font-medium text-[#0f766e] hover:bg-teal-50">
+                💾 Save case
+              </button>
+            </div>
+            {savedMsg && <p className="mt-1.5 text-xs text-teal-700">{savedMsg}</p>}
           </div>
         )}
       </div>

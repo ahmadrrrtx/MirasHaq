@@ -18,10 +18,10 @@ gcloud services enable \
   cloudbuild.googleapis.com artifactregistry.googleapis.com --project="$P"
 echo "[SHOT] 01-apis-enabled.png  (this output)"
 
-echo "== STEP 2: Vertex AI text smoke (proves the $5 grant works) =="
+echo "== STEP 2: Vertex AI text smoke (global endpoint — Gemini 3.x is NOT in us-central1) =="
 TOKEN=$(gcloud auth print-access-token)
 curl -sS -X POST \
-  "https://us-central1-aiplatform.googleapis.com/v1/projects/$P/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent" \
+  "https://aiplatform.googleapis.com/v1/projects/$P/locations/global/publishers/google/models/gemini-3.8-flash:generateContent" \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"contents":[{"parts":[{"text":"In exactly 3 bullets: what documents open a bank succession case in Pakistan?"}]}]}' \
   | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['candidates'][0]['content']['parts'][0]['text'][:600] if 'candidates' in d else json.dumps(d)[:600])"
