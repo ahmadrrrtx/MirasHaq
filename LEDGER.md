@@ -75,3 +75,19 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Gates:** G2 PASS (report + provenance wired) · G3 partial (pack done; NADRA voice + PLD citations next) · G5 PASS (engine green + zero console errors in build).
 
 **Needs from client:** ① run `docs/phase0-cloudshell-burn.sh` in Cloud Shell + 7 screenshots (deadline ~5 AM 2 Dec) ② confirmation to continue Phase 2 UI (guided 5-step wizard, voice, PDF export).
+
+---
+
+## Entry 006 — Guided 5-step flow + preview fix + GCP verification research (2026-12-01)
+
+**Preview:** stale Next server (old pid on :3000) was serving the blank page → killed; live server now on **:3001** (`/`, `/flow`, `/report` all 200; title verified).
+
+**Phase 2 wizard (plan §Phase 2 "5-step flow") DONE:** `/flow` — Marhum (gender gate auto-filters wife/husband) → Waris (16-rel picker, counts, zinda/marhoom toggle, live validation) → Maal (jurisdiction + asset rows + debts/wasiyyah) → **confirmation gate** → sessionStorage → `/report` (reads `mirashaq:graph`; falls back to demo; header switches "Your case — saved on this device only" vs demo label). Home CTAs: primary `Shuru karein → /flow`, secondary demo. Shared copy deck seeded in `src/lib/labels.ts` (16 rels en/ur/roman + 8 asset types + jurisdictions).
+
+**Client's GCP run verified from screenshot:** APIs enable ✓ · Cloud Run deploy ✓ (`mirashaq-proof-22121180717-asia-south1.run.app`) · 100×200 ✓ · min-instances=0 ✓ · **Vertex text 404** → cause: `gemini-2.5-flash` retired 2026-10-20 (Google model-lifecycle docs) → fix: use **`gemini-3.8-flash`**.
+
+**GCP research (Google's own docs + community):** cost reports lag **up to 24h** (ai.google.dev/gemini-api/docs/billing; Cloud Hub docs); usage is fractions of a cent → cost table shows $0.00 anyway; **Credits page draws down within minutes** → the proof shot is **Billing → Credits** (grant + usage), not Cost summary. Hackathon coupon flow: auto-creates/applies billing account — verify at Billing → Cost Optimization → Credits. Budget alert + billing report shots still pending from client.
+
+**CI already present** (`.github/workflows/ci.yml`); llm-live auto-skips without keys ✓ (safe for CI).
+
+**Quality:** 204/204 · tsc ✓ · build ✓ (11 pages incl. /flow).

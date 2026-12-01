@@ -18,12 +18,17 @@ export default function Home() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
-          href="/report"
-          className="rounded-xl bg-[var(--mh-accent)] px-5 py-3 font-medium text-white transition hover:opacity-90"
+          href="/flow"
+          className="rounded-xl bg-[var(--mh-accent)] px-6 py-3 font-semibold text-white transition hover:opacity-90"
         >
-          Demo dekhein → see a full report
+          Shuru karein → 5 steps, 60 seconds
         </Link>
-        <span className="self-center text-sm text-gray-500">(fictional Ch. Rafiq family — 3 clicks)</span>
+        <Link
+          href="/report"
+          className="rounded-xl border border-[var(--mh-border)] px-5 py-3 text-sm font-medium text-[#1a1a1a] transition hover:border-[var(--mh-accent)]"
+        >
+          Demo dekhein (fictional family)
+        </Link>
       </div>
       <div className="mt-6 rounded-lg border border-[var(--mh-border)] bg-white p-4 text-sm">
         <strong>Phase 2 build.</strong> Deterministic faraid engine + sourced report live; guided 5-step

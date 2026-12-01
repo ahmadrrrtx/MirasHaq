@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { HeirGraph, ReportOutput } from '@/engine/types';
 import { DEMO_GRAPH, DEMO_LABEL } from '@/lib/demo';
+import { REL_LABELS } from '@/lib/labels';
 import sourcesData from '@k/sources.json';
 import routesData from '@k/plra-intiqal.json';
 import rightsData from '@k/rights-rules.json';
@@ -16,25 +17,6 @@ import costsData from '@k/costs.json';
 type Source = { id: string; publisher: string; title: string; url: string; fetchedAt: string };
 const SOURCES = (sourcesData as { sources: Source[] }).sources;
 const sourceById = (id: string) => SOURCES.find((s) => s.id === id);
-
-const LABELS: Record<string, { en: string; roman: string }> = {
-  wife: { en: 'Wife', roman: 'biwi' },
-  husband: { en: 'Husband', roman: 'shohar' },
-  son: { en: 'Son', roman: 'beta' },
-  daughter: { en: 'Daughter', roman: 'beti' },
-  father: { en: 'Father', roman: 'walid' },
-  mother: { en: 'Mother', roman: 'walida' },
-  grandfather: { en: 'Grandfather', roman: 'dada' },
-  grandmother: { en: 'Grandmother', roman: 'dadi/nani' },
-  full_brother: { en: 'Brother', roman: 'bhai' },
-  full_sister: { en: 'Sister', roman: 'behen' },
-  paternal_brother: { en: 'Paternal brother', roman: 'abba ka bhai' },
-  paternal_sister: { en: 'Paternal sister', roman: 'abba ki behen' },
-  maternal_brother: { en: 'Maternal brother', roman: 'maa ka bhai' },
-  maternal_sister: { en: 'Maternal sister', roman: 'maa ki behen' },
-  uncle: { en: 'Uncle', roman: 'chacha' },
-  cousin: { en: 'Cousin', roman: 'chacha ka beta' }
-};
 
 const OBAKE = ['#0072B2', '#009E73', '#E69F00', '#CC79A7', '#56B4E9', '#0f766e']; // Okabe-Ito + brand teal
 
@@ -83,15 +65,29 @@ function Section({ title, titleUrdu, children }: { title: string; titleUrdu: str
 export default function ReportPage() {
   const [report, setReport] = useState<ReportOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [graph, setGraph] = useState<HeirGraph>(DEMO_GRAPH);
+  const [isDemo, setIsDemo] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      let payload: HeirGraph = DEMO_GRAPH;
+      try {
+        const stored = sessionStorage.getItem('mirashaq:graph');
+        if (stored) {
+          const parsed = JSON.parse(stored) as HeirGraph;
+          if (parsed && Array.isArray(parsed.heirs) && parsed.marhum) {
+            payload = parsed;
+            setIsDemo(false);
+          }
+        }
+      } catch { /* corrupt storage → demo */ }
+      setGraph(payload);
       try {
         const res = await fetch('/api/report', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(DEMO_GRAPH)
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (cancelled) return;
@@ -106,7 +102,6 @@ export default function ReportPage() {
     };
   }, []);
 
-  const graph: HeirGraph = DEMO_GRAPH;
   const assetProcedure: Record<string, string> = {
     bank: 'bank-sc',
     land: 'punjab-intiqal',
@@ -131,7 +126,7 @@ export default function ReportPage() {
         <Image src="/icon-192.png" alt="" width={44} height={44} />
         <div className="flex-1">
           <h1 className="text-xl font-semibold">MirasHaq Report</h1>
-          <p className="text-sm text-gray-500">{DEMO_LABEL}</p>
+          <p className="text-sm text-gray-500">{isDemo ? DEMO_LABEL : 'Your case — saved on this device only'}</p>
         </div>
         {report && <Chip tone="gray">engine {report.engineVersion}</Chip>}
       </header>
@@ -177,7 +172,7 @@ export default function ReportPage() {
             <ul className="mt-4 divide-y divide-gray-100">
               {awardable.map((s, i) => {
                 const heir = heirById.get(s.heirId);
-                const lbl = LABELS[s.heirId] ?? { en: s.heirId, roman: '' };
+                const lbl = REL_LABELS[s.heirId] ?? { en: s.heirId, roman: '', urdu: '' };
                 const count = heir && heir.count > 1 ? ` ×${heir.count}` : '';
                 return (
                   <li key={s.heirId} className="flex items-center gap-3 py-2.5">
@@ -196,7 +191,7 @@ export default function ReportPage() {
               {report.shares
                 .filter((s) => s.blocked)
                 .map((s) => {
-                  const lbl = LABELS[s.heirId] ?? { en: s.heirId, roman: '' };
+                  const lbl = REL_LABELS[s.heirId] ?? { en: s.heirId, roman: '', urdu: '' };
                   return (
                     <li key={s.heirId} className="flex items-center gap-3 py-2.5 opacity-60">
                       <span className="h-3 w-3 shrink-0 rounded-full bg-gray-300" />
