@@ -14,6 +14,6 @@ export default defineConfig({
     testTimeout: 30_000
   },
   resolve: {
-    alias: { '@': path.resolve(__dirname, 'src') }
+    alias: { '@': path.resolve(__dirname, 'src'), '@k': path.resolve(__dirname, 'knowledge') }
   }
 });

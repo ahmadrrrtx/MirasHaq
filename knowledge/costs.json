@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "fee schedule (date-stamped — fees drift)",
+    "effective": "2026-08-30",
+    "rules": ["Never show a fee without sourceId + effective date", "Amber card if re-verification older than 90 days at render time"]
+  },
+  "fees": [
+    { "id": "sc-ge100k", "label": "Succession Certificate (assets ≥ Rs100k)", "amountPkr": 20000, "sourceId": "src-act2020-nadra" },
+    { "id": "sc-lt100k", "label": "Succession Certificate (assets < Rs100k)", "amountPkr": 10000, "sourceId": "src-act2020-nadra" },
+    { "id": "sindh-sc", "label": "Succession certificate fee (Sindh, reported)", "amountPkr": 22000, "sourceId": "src-nadra-chatbot", "confidence": "medium", "note": "Reported 2021 figure — re-verify" },
+    { "id": "duplicate-sc", "label": "Duplicate certificate", "amountPkr": 5000, "sourceId": "src-nadra-chatbot", "confidence": "medium" },
+    { "id": "frc", "label": "Family Registration Certificate", "amountPkr": 1000, "sourceId": "src-nadra-chatbot" },
+    { "id": "cert-verify", "label": "Certificate verification", "amountPkr": 50, "sourceId": "src-nadra-chatbot", "confidence": "medium" },
+    { "id": "society-transfer", "label": "Housing society transfer letter (observed)", "amountPkr": 150000, "sourceId": "src-pakera-intiqal", "confidence": "low", "note": "Society-specific — observed case, not a statutory fee; always confirm with the society" }
+  ],
+  "disclaimerId": "mirashaq-disclaimer-v1"
+}

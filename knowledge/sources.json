@@ -23,7 +23,15 @@
       "title": "NADRA launches AI chatbot for succession-related queries",
       "url": "https://www.dawn.com/news/2043817",
       "fetchedAt": "2026-11-27",
-      "relevance": "Fees verified 30 Aug 2026 (FRC ~Rs 1,000) + official chatbot entry point"
+      "relevance": "FRC ~Rs 1,000 (fees effective 30 Aug 2026) + official chatbot entry point"
+    },
+    {
+      "id": "src-act2020-nadra",
+      "publisher": "Pakistan Observer (Q&A by Q.A. Minhas)",
+      "title": "Letters of Administration and Succession Certificates Act, 2020",
+      "url": "https://pakobserver.net/letters-of-administration-and-succession-certificates-act-2020-by-q-a-minhas/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "NADRA SC/LoA 5-step flow; statutory fees Rs20,000 (≥Rs100k assets) / Rs10,000 (<Rs100k); helpline 051-111-786-100"
     },
     {
       "id": "src-plra-punjab",
@@ -34,20 +42,69 @@
       "relevance": "Punjab land mutation: route, requirements"
     },
     {
-      "id": "src-land-revenue-act-2020",
-      "publisher": "Pakistan Code (reproduced: pakobserver / samaaenglish / qanoonidastak)",
-      "title": "Land Revenue (Amendment) Act, 2020",
-      "url": "https://www.pakobserver.net/sc-orders-end-to-delays-in-succession-cases-in-sindh/",
+      "id": "src-pakera-intiqal",
+      "publisher": "PakERA",
+      "title": "Inheritance mutation in Punjab (intiqal)",
+      "url": "https://pakera.pk/inheritance-mutation-punjab-intiqal/",
       "fetchedAt": "2026-11-27",
-      "relevance": "Sec 42 (succession route) + 42-A (designated Commissioners); amended 27 Mar 2020"
+      "relevance": "Punjab intiqal practical steps: 5 documents, no Succession Certificate needed for land"
     },
     {
-      "id": "src-punjab-law-2021",
-      "publisher": "Legum / Courting the Law",
-      "title": "Punjab Land Revenue (Amendment) Act X of 2021",
-      "url": "https://www.courtingthelaw.com/2021/04/08/punjab-passes-the-punjab-land-revenue-amendment-act-2021/",
+      "id": "src-punjab-women-property-2021",
+      "publisher": "Courting the Law (commentary) · full text: Legum",
+      "title": "Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
+      "url": "https://courtingthelaw.com/2023/11/18/commentary/punjab-enforcement-of-womens-property-rights-act-2021/",
       "fetchedAt": "2026-11-27",
-      "relevance": "Designated Commissioners route in Punjab — land only; whole estate still NADRA/LoA"
+      "relevance": "Ombudsperson powers; complaint free, no lawyer; DC enquiry 15 days, order ≤60 days, compliance 7 days; office vacant since May 2025 → 4,000+ pending"
+    },
+    {
+      "id": "src-legum-punjab-act",
+      "publisher": "Legum",
+      "title": "Punjab Enforcement of Women's Property Rights Act, 2021 — full text",
+      "url": "https://law.legumlawfirm.co/Punjab-Enforcement-of-Womens-Property-Rights-Act/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Primary statutory text (ss.3–9): ombudsperson, timelines, market rent, police assistance"
+    },
+    {
+      "id": "src-pakera-punjab-ombud",
+      "publisher": "PakERA",
+      "title": "Women's property rights ombudsperson Punjab",
+      "url": "https://pakera.pk/women-property-rights-ombudsperson-punjab/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Punjab ombudsperson procedure + office-vacant status"
+    },
+    {
+      "id": "src-pakera-kp-ombud",
+      "publisher": "PakERA",
+      "title": "Complain about women's property/inheritance share — KP ombudsperson (60 days)",
+      "url": "https://pakera.pk/complain-women-property-inheritance-share-kp-ombudsperson-60-days/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "KP Act 2019 active: Rs4.10B restored, 20,000+ hearings; appeal PHC within 45 days"
+    },
+    {
+      "id": "src-lhc-pld711",
+      "publisher": "Pakistan Kanoon (PLD 2023 Lahore 711)",
+      "title": "LHC: ombudsperson can act even when civil court proceedings pending",
+      "url": "https://pakistankanoon.com/pakistan-law-reporter/plr-2023/plr-2023-lahore/plr-2023-lahore-13/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "W.P. 63956/2021: s.7 proviso; DC + SHO must implement within 7 days"
+    },
+    {
+      "id": "src-qanoon-succession",
+      "publisher": "Qanoon-e-Dastak",
+      "title": "Succession certificate guide",
+      "url": "https://qanoonidastak.com.pk/succession-certificate/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Court-route succession certificate steps (fallback when NADRA route unavailable)"
+    },
+    {
+      "id": "src-lawyer-common-problems",
+      "publisher": "lawyerinpakistan.com (Common problems)",
+      "title": "Asset routing after succession certificate",
+      "url": "https://lawyerinpakistan.com/",
+      "fetchedAt": "2026-11-27",
+      "relevance": "Per-asset routing: bank→SC, land→intiqal, society→transfer, whole estate→LoA; Guardians & Wards Act 1890 amber for minors",
+      "note": "URL root — deep link not preserved from research session; treat as medium confidence, re-verify Phase 3"
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "NADRA / court route for succession documents",
+    "verifiedAt": "2026-11-27",
+    "jurisdictions": ["ICT", "PUNJAB", "KPK", "SINDH"]
+  },
+  "routes": [
+    {
+      "id": "nadra-sc-loa",
+      "name": "Succession Certificate / Letter of Administration via NADRA",
+      "appliesWhen": "Whole estate or movable+immovable mix; ICT, Punjab, KPK",
+      "steps": [
+        "Application (heirs + deceased details)",
+        "Heirs & assets declaration",
+        "Public notice",
+        "Biometric verification of applicants",
+        "Issuance or denial (denial → court route)"
+      ],
+      "fees": { "ge100k": 20000, "lt100k": 10000, "currency": "PKR" },
+      "feeNote": "Statutory: Rs20,000 if assets ≥ Rs100k; Rs10,000 if < Rs100k (Act 2020)",
+      "helpline": ["051-111-786-100", "1777"],
+      "sourceId": "src-act2020-nadra",
+      "confidence": "high"
+    },
+    {
+      "id": "frc",
+      "name": "Family Registration Certificate (FRC)",
+      "appliesWhen": "Proving the family tree / heir list (often required alongside SC)",
+      "steps": ["Apply via NADRA (center or online)", "Biometric/identity verification", "Issue"],
+      "fees": { "frc": 1000, "currency": "PKR" },
+      "feeNote": "≈Rs 1,000 (fee list effective 30 Aug 2026 — re-verify before relying)",
+      "sourceId": "src-nadra-chatbot",
+      "confidence": "high"
+    },
+    {
+      "id": "court-sc",
+      "name": "Succession Certificate via Civil Court",
+      "appliesWhen": "Sindh (no NADRA issuance route yet), denial from NADRA, or complex estates",
+      "steps": [
+        "Advocate files petition (SC s.372 / LoA)",
+        "Court fee on asset value",
+        "Notices + newspaper publication",
+        "Evidence + objections hearing",
+        "Certificate issued (± surety)"
+      ],
+      "feeNote": "Court fee ad valorem on asset value; months-long timeline; objections add months",
+      "sourceId": "src-qanoon-succession",
+      "confidence": "medium",
+      "caveat": "Sindh NADRA law (2021) allows issuance via lawyer route (wakalatnama + search certificate for immovable) — verify per case"
+    },
+    {
+      "id": "sindh-nadra-lawyer",
+      "name": "Sindh: NADRA issuance through lawyer route",
+      "appliesWhen": "Sindh estates",
+      "steps": ["Engage advocate (wakalatnama)", "Search certificate for immovable property", "NADRA issuance process per 2021 law"],
+      "sourceId": "src-qanoon-succession",
+      "confidence": "medium",
+      "caveat": "Amber: specific Sindh procedure re-verify with practitioner — no primary source fetched"
+    }
+  ]
+}

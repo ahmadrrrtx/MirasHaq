@@ -17,8 +17,7 @@ import type {
   InheritanceSummary,
   InheritanceMeta,
   InheritancePolicy,
-  HeirInput,
-} from './types';
+  HeirInput, DerivedFlags } from './types';
 import { HeirType, ShareCategory, DEFAULT_POLICY } from './types';
 import { calculateFlags, getTotalHeirCount, hasAnyHeirs } from './flags';
 import { calculateNetEstate } from './estate';
@@ -324,7 +323,7 @@ export function computeInheritance(
 function applySpecialCaseLogic(
   caseId: string,
   heirs: HeirInput[],
-  flags: any,
+  flags: DerivedFlags,
   policy: InheritancePolicy
 ): { shares: Map<HeirType, Fraction>; trace: InheritanceTraceStep[] } {
   switch (caseId) {
@@ -347,7 +346,7 @@ function applySpecialCaseLogic(
  */
 function calculateStandardShares(
   heirs: HeirInput[],
-  flags: any,
+  flags: DerivedFlags,
   policy: InheritancePolicy
 ): {
   shares: Map<HeirType, Fraction>;

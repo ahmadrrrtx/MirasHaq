@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "Punjab land mutation (intiqal) + society transfer",
+    "verifiedAt": "2026-11-27"
+  },
+  "procedures": [
+    {
+      "id": "punjab-intiqal",
+      "name": "Intiqal (mutation) — Punjab land",
+      "authority": "PLRA / Deputy Commissioner (patwari → Tehsil)",
+      "needsSc": false,
+      "documentCount": 5,
+      "steps": [
+        "Obtain succession documents (SC/LoA where required for other assets)",
+        "Prepare the5 mutation documents (per PLRA/pakera guidance)",
+        "File at the relevant revenue office (patwari/AC)",
+        "Verification + publication/notice as required",
+        "Tehsil order → mutation entered in record of rights"
+      ],
+      "sourceId": "src-pakera-intiqal",
+      "secondarySourceId": "src-plra-punjab",
+      "confidence": "high",
+      "caveat": "Per-district office lists NOT verified — always confirm at your Tehsil"
+    },
+    {
+      "id": "society-transfer",
+      "name": "Housing society transfer letter",
+      "authority": "Society management (+ registrar per bylaws)",
+      "needsSc": false,
+      "steps": [
+        "Apply to society with succession documents + heir NOCs",
+        "Society issues transfer letter (own fee schedule)",
+        "Register transfer per society bylaws / registrar"
+      ],
+      "feeNote": "Observed transfer letter fee Rs150,000 in one society case — society-specific, confirm yours",
+      "sourceId": "src-pakera-intiqal",
+      "confidence": "medium"
+    },
+    {
+      "id": "bank-sc",
+      "name": "Bank accounts / NSC / shares",
+      "authority": "Bank / institution",
+      "needsSc": true,
+      "steps": ["Obtain Succession Certificate", "Present SC + ID to institution", "Account access/transfer as directed"],
+      "sourceId": "src-act2020-nadra",
+      "confidence": "high"
+    },
+    {
+      "id": "whole-estate-loa",
+      "name": "Whole-estate dealings (sale of entire estate)",
+      "authority": "NADRA / court",
+      "needsSc": true,
+      "steps": ["Letter of Administration covering the whole estate", "Use LoA for consolidated disposal"],
+      "sourceId": "src-act2020-nadra",
+      "confidence": "high"
+    },
+    {
+      "id": "vehicle-transfer",
+      "name": "Vehicle transfer",
+      "authority": "EXCISE & TAXATION (provincial)",
+      "needsSc": "often",
+      "steps": ["Succession documents", "EXCISE & TAXATION transfer formalities + fee"],
+      "sourceId": "src-lawyer-common-problems",
+      "confidence": "medium"
+    }
+  ]
+}

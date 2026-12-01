@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "women's property ombudsperson by jurisdiction (status verified 2026-11-27)"
+  },
+  "jurisdictions": [
+    {
+      "id": "PUNJAB",
+      "status": "exists_but_office_vacant",
+      "headline": "Punjab: office vacant since May 2025 → 4,000+ complaints pending",
+      "law": "Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
+      "cadence": "Free complaint, no lawyer · DC enquiry 15 days · order ≤60 days · compliance 7 days · market rent for deprivation",
+      "sourceId": "src-punjab-women-property-2021",
+      "caveat": "Despite vacancy, the law stands — complaints can still be filed; LHC has upheld ombudsperson jurisdiction"
+    },
+    {
+      "id": "KPK",
+      "status": "active",
+      "headline": "KP: active — Rs 4.10 billion restored, 20,000+ hearings (Aug 2026 reports)",
+      "law": "Women's Property Rights Act, 2019",
+      "cadence": "Same 15/60/7-day cadence · appeal to Peshawar High Court within 45 days · secretariat 091-9212308",
+      "sourceId": "src-pakera-kp-ombud"
+    },
+    {
+      "id": "SINDH",
+      "status": "absent",
+      "headline": "Sindh: NO ombudsperson statute — courts have called this a serious exception",
+      "law": null,
+      "cadence": "Route: courts / DC; NADRA issuance via lawyer route (2021 law)",
+      "sourceId": "src-qanoon-succession",
+      "caveat": "Amber: confirm current status with a practitioner before advising action"
+    },
+    {
+      "id": "ICT",
+      "status": "exists",
+      "headline": "Federal/ICT: ombudsperson machinery for federally administered areas",
+      "law": "Enforcement of Women's Property Rights Act, 2021 (federal)",
+      "cadence": "Same complaint framework",
+      "sourceId": "src-qanoon-succession",
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // Scaffold landing — DL/FE replace with design-spec §2 Home (impeccable shape pass first).
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -15,10 +16,18 @@ export default function Home() {
         Answer in Roman Urdu or English — get your shares, the route for every asset, the papers
         you need, and the source for every claim.
       </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href="/report"
+          className="rounded-xl bg-[var(--mh-accent)] px-5 py-3 font-medium text-white transition hover:opacity-90"
+        >
+          Demo dekhein → see a full report
+        </Link>
+        <span className="self-center text-sm text-gray-500">(fictional Ch. Rafiq family — 3 clicks)</span>
+      </div>
       <div className="mt-6 rounded-lg border border-[var(--mh-border)] bg-white p-4 text-sm">
-        <strong>Scaffold build.</strong> The 5-step flow (Home → Marhum → Waris → Maal → Report)
-        lands in Phase 2 — see <code>IMPLEMENTATION_PLAN.md</code>. Engine version:{' '}
-        <code>0.0.1-scaffold</code>.
+        <strong>Phase 2 build.</strong> Deterministic faraid engine + sourced report live; guided 5-step
+        intake and voice arriving next — see <code>IMPLEMENTATION_PLAN.md</code>.
       </div>
       <footer className="mt-10 border-t pt-4 text-xs opacity-70">
         Educational tool — not legal advice · Sources shown on every claim · No CNICs, no documents,

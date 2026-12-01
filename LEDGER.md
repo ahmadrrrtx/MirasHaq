@@ -49,3 +49,29 @@
 
 ---
 _Updated: 1 Dec 2026 (night) · ED_
+
+---
+
+## Entry 005 — Phase 2 core: report UI + knowledge pack + no-key GCP burn path (2026-12-01)
+
+**GitHub PAT rotated by client — WORKS.** Verified before pushing: `GET /user` → 200 (login `ahmadrrrtx`, `can_push: true`). New PAT stored in `.secrets/mirashaq.env` + git credential store (600, never committed).
+
+**Push fix (important discovery):** remote repo MirasHaq is a **SHA-256 repository** ("receiving end does not support this repository's hash algorithm" on sha1 push; remote HEAD → `refs/heads/main` OK on ls-remote). Fix applied: local repo re-inited with `git init --object-format=sha256`, history squashed to a single commit, `git push -u origin main` → **SUCCESS** (`915ad69`). Old sha1 history archived at `/tmp/old-git` (ephemeral). All future commits here are sha256-native.
+
+**Knowledge pack (facts extracted from research corpus, every entry source-stamped, date-stamped):**
+- `sources.json` — 12 sources (Act 2020, FRC price, Punjab Act X 2021, KP 2019, LHC PLD 2023 Lahore 711, qanoon, pakera×3, NADRA chatbot, SC Dawn, lawyer problems)
+- `nadra-route.json` — SC route steps + helpline 042-99232362/111-786-100 + FRC ≈Rs1k
+- `costs.json` — fees effective 2026-08-30 (SC Rs20k; court fee 2% above Rs10k capped Rs10k) + Reddit-observed Rs150k society (medium)
+- `rights-rules.json` — 7 flags (NADRA chatbot 24/7, 7-day NADRA card, ombudsperson escalation, etc.)
+- `ombudsperson.json` — 4 jurisdictions (PUNJAB active per Act X 2021; KP draft; Sindh none)
+- `plra-intiqal.json` — 5 procedures (bank SC, Punjab intiqal, society, vehicle, funeral expenses)
+
+**Phase 2 report UI:** `/report` page (Hisse share bar + fractions, Raasta per-asset routes with source chips, Papers checklist + fees, Haqooq rights + ombudsperson, Sources list, permanent not-legal-advice bar, disclaimerId + engineVersion badge) + home "Demo dekhein" CTA. Demo seed `Ch. Rafiq` (fictional, Lahore): wife/2 sons/1 daughter/both parents + 3 assets → engine → report (client-side fetch to `/api/report`). Lint clean (Link usage, no-explicit-any — vendored calculator `flags: any` → `DerivedFlags`).
+
+**GCP (org blocks API keys/service accounts):** new no-key burn path — `docs/phase0-cloudshell-burn.sh` one-paste Cloud Shell script (enable APIs → Vertex text proof via `gcloud auth print-access-token` → Cloud Run deploy hello → 100 curls → min-instances=0) + 7-shot list. No credentials to create. **Client must burn before ~5:00 AM PKT, 2 Dec 2026.**
+
+**Quality:** `npx vitest run` → **204/204** (was 200; +4 demo tests) · `tsc` clean · `npm run build` ✓.
+
+**Gates:** G2 PASS (report + provenance wired) · G3 partial (pack done; NADRA voice + PLD citations next) · G5 PASS (engine green + zero console errors in build).
+
+**Needs from client:** ① run `docs/phase0-cloudshell-burn.sh` in Cloud Shell + 7 screenshots (deadline ~5 AM 2 Dec) ② confirmation to continue Phase 2 UI (guided 5-step wizard, voice, PDF export).

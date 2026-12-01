@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "product": "MirasHaq",
+    "type": "rights & flags (procedural information only — not legal advice, not representation)"
+  },
+  "flags": [
+    {
+      "id": "sc-non-delay",
+      "severity": "info",
+      "text": "The Supreme Court held on 15 Nov 2026 that authorities cannot artificially delay succession processing — heirs cannot be made to wait indefinitely for what the law already gives them.",
+      "sourceId": "src-dawn-sc-2026"
+    },
+    {
+      "id": "share-waiver-notice",
+      "severity": "caution",
+      "text": "If someone asks you to give up your share: you have the right to receive notice and be heard before any waiver is recorded. Do not sign under pressure — the Supreme Court has affirmed notice rights for every heir.",
+      "sourceId": "src-dawn-sc-2026"
+    },
+    {
+      "id": "minor-guardian",
+      "severity": "caution",
+      "text": "A minor heir's share cannot be released without a guardian (Guardians and Wards Act, 1890). Expect a court/guardian step before funds are disbursed to a child.",
+      "sourceId": "src-lawyer-common-problems"
+    },
+    {
+      "id": "women-property-ombudsperson",
+      "severity": "info",
+      "text": "Women deprived of their inheritance or property can file a FREE complaint with the provincial ombudsperson — no lawyer needed. Enquiry within 15 days, order preferably within 60 days, district administration must comply within 7 days.",
+      "sourceId": "src-legum-punjab-act"
+    },
+    {
+      "id": "ombudsperson-despite-suit",
+      "severity": "info",
+      "text": "The ombudsperson can act even while a civil court case is pending (Lahore High Court, PLD 2023 Lahore 711).",
+      "sourceId": "src-lhc-pld711"
+    },
+    {
+      "id": "dowry-criminal-pointer",
+      "severity": "caution",
+      "text": "Coercion linked to dowry or cruelty may attract criminal provisions (PPC 498-A / Criminal Law (Amendment) Act 2016). This is a pointer to seek legal help — not an automatic claim.",
+      "sourceId": "src-dawn-sc-2026",
+      "confidence": "medium"
+    },
+    {
+      "id": "market-rent-deprivation",
+      "severity": "info",
+      "text": "If you are kept out of your property, the ombudsperson can award market rent for the period of deprivation (Punjab Act X of 2021, s.8).",
+      "sourceId": "src-legum-punjab-act"
+    }
+  ]
+}
