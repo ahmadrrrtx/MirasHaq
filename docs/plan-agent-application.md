@@ -2,6 +2,8 @@
 
 _Research-first plan (user: "research plan and then implement with team"). Written 2026-12-02 after live web research. LC bar: act NAMES and helplines ship with fetched sources; section numbers only from D1 corpus or already-sourced knowledge; 498 figures stay banned until official text._
 
+**Status: DONE — shipped as Ledger 019 (drafts live, legal-aid brain, fresh chat, chooser fixed, gates 282/282).**
+
 ## 1. Research findings (fetched this sprint, citations → sources.json)
 
 | # | Finding | Source |
