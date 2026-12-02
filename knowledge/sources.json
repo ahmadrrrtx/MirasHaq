@@ -1,176 +1,272 @@
 {
-  "_meta": {
-    "product": "MirasHaq",
-    "verifiedAt": "2026-12-01",
-    "rules": [
-      "Every source: publisher | title | url | fetchedAt | relevance",
-      "Amber for anything unverified — never invent fees or sections",
-      "Legal text is educational, not legal advice"
-    ]
-  },
-  "sources": [
-    {
-      "id": "src-dawn-sc-2026",
-      "publisher": "Dawn",
-      "title": "Supreme Court rules against artificial delay in succession cases",
-      "url": "https://www.dawn.com/news/2044595",
-      "fetchedAt": "2026-11-27",
-      "relevance": "SC 15 Nov 2026 direction: NADRA/Commissioners cannot delay; rights cannot be withheld"
-    },
-    {
-      "id": "src-nadra-chatbot",
-      "publisher": "Dawn",
-      "title": "NADRA launches AI chatbot for succession-related queries",
-      "url": "https://www.dawn.com/news/2043817",
-      "fetchedAt": "2026-11-27",
-      "relevance": "FRC ~Rs 1,000 (fees effective 30 Aug 2026) + official chatbot entry point"
-    },
-    {
-      "id": "src-act2020-nadra",
-      "publisher": "Pakistan Observer (Q&A by Q.A. Minhas)",
-      "title": "Letters of Administration and Succession Certificates Act, 2020",
-      "url": "https://pakobserver.net/letters-of-administration-and-succession-certificates-act-2020-by-q-a-minhas/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "NADRA SC/LoA 5-step flow; statutory fees Rs20,000 (≥Rs100k assets) / Rs10,000 (<Rs100k); helpline 051-111-786-100"
-    },
-    {
-      "id": "src-plra-punjab",
-      "publisher": "PLRA / Government of Punjab",
-      "title": "Mutation (Intiqal) process",
-      "url": "https://punjab-zameen.gov.pk/mutationsInfo.php",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Punjab land mutation: route, requirements"
-    },
-    {
-      "id": "src-pakera-intiqal",
-      "publisher": "PakERA",
-      "title": "Inheritance mutation in Punjab (intiqal)",
-      "url": "https://pakera.pk/inheritance-mutation-punjab-intiqal/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Punjab intiqal practical steps: 5 documents, no Succession Certificate needed for land"
-    },
-    {
-      "id": "src-punjab-women-property-2021",
-      "publisher": "Courting the Law (commentary) · full text: Legum",
-      "title": "Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
-      "url": "https://courtingthelaw.com/2023/11/18/commentary/punjab-enforcement-of-womens-property-rights-act-2021/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Ombudsperson powers; complaint free, no lawyer; DC enquiry 15 days, order ≤60 days, compliance 7 days; office vacant since May 2025 → 4,000+ pending"
-    },
-    {
-      "id": "src-legum-punjab-act",
-      "publisher": "Legum",
-      "title": "Punjab Enforcement of Women's Property Rights Act, 2021 — full text",
-      "url": "https://law.legumlawfirm.co/Punjab-Enforcement-of-Womens-Property-Rights-Act/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Primary statutory text (ss.3–9): ombudsperson, timelines, market rent, police assistance"
-    },
-    {
-      "id": "src-pakera-punjab-ombud",
-      "publisher": "PakERA",
-      "title": "Women's property rights ombudsperson Punjab",
-      "url": "https://pakera.pk/women-property-rights-ombudsperson-punjab/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Punjab ombudsperson procedure + office-vacant status"
-    },
-    {
-      "id": "src-pakera-kp-ombud",
-      "publisher": "PakERA",
-      "title": "Complain about women's property/inheritance share — KP ombudsperson (60 days)",
-      "url": "https://pakera.pk/complain-women-property-inheritance-share-kp-ombudsperson-60-days/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "KP Act 2019 active: Rs4.10B restored, 20,000+ hearings; appeal PHC within 45 days"
-    },
-    {
-      "id": "src-lhc-pld711",
-      "publisher": "Pakistan Kanoon (PLD 2023 Lahore 711)",
-      "title": "LHC: ombudsperson can act even when civil court proceedings pending",
-      "url": "https://pakistankanoon.com/pakistan-law-reporter/plr-2023/plr-2023-lahore/plr-2023-lahore-13/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "W.P. 63956/2021: s.7 proviso; DC + SHO must implement within 7 days"
-    },
-    {
-      "id": "src-qanoon-succession",
-      "publisher": "Qanoon-e-Dastak",
-      "title": "Succession certificate guide",
-      "url": "https://qanoonidastak.com.pk/succession-certificate/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Court-route succession certificate steps (fallback when NADRA route unavailable)"
-    },
-    {
-      "id": "src-lawyer-common-problems",
-      "publisher": "lawyerinpakistan.com (Common problems)",
-      "title": "Asset routing after succession certificate",
-      "url": "https://lawyerinpakistan.com/",
-      "fetchedAt": "2026-11-27",
-      "relevance": "Per-asset routing: bank→SC, land→intiqal, society→transfer, whole estate→LoA; Guardians & Wards Act 1890 amber for minors",
-      "note": "URL root — deep link not preserved from research session; treat as medium confidence, re-verify Phase 3"
-    },
-    {
-      "id": "src-reddit-overseas",
-      "publisher": "Reddit r/pakistan (observed)",
-      "title": "How long for property transfer after death? — overseas heir: embassy PoA → MoFA → tehsil",
-      "url": "https://www.reddit.com/r/pakistan/comments/1aqumo5/how_long_does_it_take_for_property_transfer_to/",
-      "fetchedAt": "2026-12-01",
-      "confidence": "medium",
-      "note": "community-observed route, not a statute"
-    },
-    {
-      "id": "src-reddit-frc",
-      "publisher": "Reddit r/pakistan (observed)",
-      "title": "Overseas Pakistani — FRC for inheritance (CNIC vs NICOP, Pak ID app)",
-      "url": "https://www.reddit.com/r/pakistan/comments/1iprofj/help_an_overseas_pakistani_frc_for_inheritance/",
-      "fetchedAt": "2026-12-01",
-      "confidence": "medium",
-      "note": "community-observed workaround"
-    },
-    {
-      "id": "src-dataset-paklaw",
-      "publisher": "Hugging Face · heyIamUmair (CC-BY-4.0)",
-      "title": "Pakistani Law Dataset — structured family/property acts (MFLO 1961, Transfer of Property, Limitation, PPC)",
-      "url": "https://huggingface.co/datasets/heyIamUmair/pakistani-law-family-criminal-property",
-      "fetchedAt": "2026-12-01",
-      "confidence": "high"
-    },
-    {
-      "id": "src-ombudsmanpunjab-how",
-      "publisher": "Punjab Ombudsperson (official)",
-      "title": "How We Do — plain-paper complaint, CNIC copy, affidavit, no court fee",
-      "url": "https://ombudsmanpunjab.gov.pk/how_we_do",
-      "fetchedAt": "2026-12-02",
-      "confidence": "high"
-    },
-    {
-      "id": "src-pakera-fospah",
-      "publisher": "Pakera (guide, cites Pakistan Code Act XII of 2020)",
-      "title": "Women’s Property Rights Complaint in Islamabad: FOSPAH — portal, phone, 60-day process",
-      "url": "https://pakera.pk/women-property-rights-complaint-islamabad-fospah-ombudsperson/",
-      "fetchedAt": "2026-12-02",
-      "confidence": "medium"
-    },
-    {
-      "id": "src-qanoon-women-inheritance",
-      "publisher": "Qanoon-i-Dastak",
-      "title": "Women Inheritance Rights: laws, helplines 1043/1099, where a woman can complain",
-      "url": "https://qanoonidastak.com.pk/women-inheritance-rights/",
-      "fetchedAt": "2026-12-02",
-      "confidence": "medium"
-    },
-    {
-      "id": "src-aghs-legal-aid",
-      "publisher": "Stop Harassment Now",
-      "title": "Widows & inheritance disputes — AGHS Legal Aid Cell 0800-00123, free legal help for women",
-      "url": "https://stopharassmentnow.org/widows-harassment-inheritance-pakistan/",
-      "fetchedAt": "2026-12-02",
-      "confidence": "medium"
-    },
-    {
-      "id": "src-sc-inheritance-jul2026",
-      "publisher": "Life in Pakistan",
-      "title": "SC restores women’s inheritance rights (1 Jul 2026) — pre-1955 rulings overturned, aid offers",
-      "url": "https://lifeinpakistan.net/sc-restores-womens-inheritance-rights-july-1-2026/",
-      "fetchedAt": "2026-12-02",
-      "confidence": "medium"
-    }
+ "_meta": {
+  "product": "MirasHaq",
+  "verifiedAt": "2026-12-01",
+  "rules": [
+   "Every source: publisher | title | url | fetchedAt | relevance",
+   "Amber for anything unverified — never invent fees or sections",
+   "Legal text is educational, not legal advice"
   ]
+ },
+ "sources": [
+  {
+   "id": "src-dawn-sc-2026",
+   "publisher": "Dawn",
+   "title": "Supreme Court rules against artificial delay in succession cases",
+   "url": "https://www.dawn.com/news/2044595",
+   "fetchedAt": "2026-11-27",
+   "relevance": "SC 15 Nov 2026 direction: NADRA/Commissioners cannot delay; rights cannot be withheld"
+  },
+  {
+   "id": "src-nadra-chatbot",
+   "publisher": "Dawn",
+   "title": "NADRA launches AI chatbot for succession-related queries",
+   "url": "https://www.dawn.com/news/2043817",
+   "fetchedAt": "2026-11-27",
+   "relevance": "FRC ~Rs 1,000 (fees effective 30 Aug 2026) + official chatbot entry point"
+  },
+  {
+   "id": "src-act2020-nadra",
+   "publisher": "Pakistan Observer (Q&A by Q.A. Minhas)",
+   "title": "Letters of Administration and Succession Certificates Act, 2020",
+   "url": "https://pakobserver.net/letters-of-administration-and-succession-certificates-act-2020-by-q-a-minhas/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "NADRA SC/LoA 5-step flow; statutory fees Rs20,000 (≥Rs100k assets) / Rs10,000 (<Rs100k); helpline 051-111-786-100"
+  },
+  {
+   "id": "src-plra-punjab",
+   "publisher": "PLRA / Government of Punjab",
+   "title": "Mutation (Intiqal) process",
+   "url": "https://punjab-zameen.gov.pk/mutationsInfo.php",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Punjab land mutation: route, requirements"
+  },
+  {
+   "id": "src-pakera-intiqal",
+   "publisher": "PakERA",
+   "title": "Inheritance mutation in Punjab (intiqal)",
+   "url": "https://pakera.pk/inheritance-mutation-punjab-intiqal/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Punjab intiqal practical steps: 5 documents, no Succession Certificate needed for land"
+  },
+  {
+   "id": "src-punjab-women-property-2021",
+   "publisher": "Courting the Law (commentary) · full text: Legum",
+   "title": "Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
+   "url": "https://courtingthelaw.com/2023/11/18/commentary/punjab-enforcement-of-womens-property-rights-act-2021/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Ombudsperson powers; complaint free, no lawyer; DC enquiry 15 days, order ≤60 days, compliance 7 days; office vacant since May 2025 → 4,000+ pending"
+  },
+  {
+   "id": "src-legum-punjab-act",
+   "publisher": "Legum",
+   "title": "Punjab Enforcement of Women's Property Rights Act, 2021 — full text",
+   "url": "https://law.legumlawfirm.co/Punjab-Enforcement-of-Womens-Property-Rights-Act/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Primary statutory text (ss.3–9): ombudsperson, timelines, market rent, police assistance"
+  },
+  {
+   "id": "src-pakera-punjab-ombud",
+   "publisher": "PakERA",
+   "title": "Women's property rights ombudsperson Punjab",
+   "url": "https://pakera.pk/women-property-rights-ombudsperson-punjab/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Punjab ombudsperson procedure + office-vacant status"
+  },
+  {
+   "id": "src-pakera-kp-ombud",
+   "publisher": "PakERA",
+   "title": "Complain about women's property/inheritance share — KP ombudsperson (60 days)",
+   "url": "https://pakera.pk/complain-women-property-inheritance-share-kp-ombudsperson-60-days/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "KP Act 2019 active: Rs4.10B restored, 20,000+ hearings; appeal PHC within 45 days"
+  },
+  {
+   "id": "src-lhc-pld711",
+   "publisher": "Pakistan Kanoon (PLD 2023 Lahore 711)",
+   "title": "LHC: ombudsperson can act even when civil court proceedings pending",
+   "url": "https://pakistankanoon.com/pakistan-law-reporter/plr-2023/plr-2023-lahore/plr-2023-lahore-13/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "W.P. 63956/2021: s.7 proviso; DC + SHO must implement within 7 days"
+  },
+  {
+   "id": "src-qanoon-succession",
+   "publisher": "Qanoon-e-Dastak",
+   "title": "Succession certificate guide",
+   "url": "https://qanoonidastak.com.pk/succession-certificate/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Court-route succession certificate steps (fallback when NADRA route unavailable)"
+  },
+  {
+   "id": "src-lawyer-common-problems",
+   "publisher": "lawyerinpakistan.com (Common problems)",
+   "title": "Asset routing after succession certificate",
+   "url": "https://lawyerinpakistan.com/",
+   "fetchedAt": "2026-11-27",
+   "relevance": "Per-asset routing: bank→SC, land→intiqal, society→transfer, whole estate→LoA; Guardians & Wards Act 1890 amber for minors",
+   "note": "URL root — deep link not preserved from research session; treat as medium confidence, re-verify Phase 3"
+  },
+  {
+   "id": "src-reddit-overseas",
+   "publisher": "Reddit r/pakistan (observed)",
+   "title": "How long for property transfer after death? — overseas heir: embassy PoA → MoFA → tehsil",
+   "url": "https://www.reddit.com/r/pakistan/comments/1aqumo5/how_long_does_it_take_for_property_transfer_to/",
+   "fetchedAt": "2026-12-01",
+   "confidence": "medium",
+   "note": "community-observed route, not a statute"
+  },
+  {
+   "id": "src-reddit-frc",
+   "publisher": "Reddit r/pakistan (observed)",
+   "title": "Overseas Pakistani — FRC for inheritance (CNIC vs NICOP, Pak ID app)",
+   "url": "https://www.reddit.com/r/pakistan/comments/1iprofj/help_an_overseas_pakistani_frc_for_inheritance/",
+   "fetchedAt": "2026-12-01",
+   "confidence": "medium",
+   "note": "community-observed workaround"
+  },
+  {
+   "id": "src-dataset-paklaw",
+   "publisher": "Hugging Face · heyIamUmair (CC-BY-4.0)",
+   "title": "Pakistani Law Dataset — structured family/property acts (MFLO 1961, Transfer of Property, Limitation, PPC)",
+   "url": "https://huggingface.co/datasets/heyIamUmair/pakistani-law-family-criminal-property",
+   "fetchedAt": "2026-12-01",
+   "confidence": "high"
+  },
+  {
+   "id": "src-ombudsmanpunjab-how",
+   "publisher": "Punjab Ombudsperson (official)",
+   "title": "How We Do — plain-paper complaint, CNIC copy, affidavit, no court fee",
+   "url": "https://ombudsmanpunjab.gov.pk/how_we_do",
+   "fetchedAt": "2026-12-02",
+   "confidence": "high"
+  },
+  {
+   "id": "src-pakera-fospah",
+   "publisher": "Pakera (guide, cites Pakistan Code Act XII of 2020)",
+   "title": "Women’s Property Rights Complaint in Islamabad: FOSPAH — portal, phone, 60-day process",
+   "url": "https://pakera.pk/women-property-rights-complaint-islamabad-fospah-ombudsperson/",
+   "fetchedAt": "2026-12-02",
+   "confidence": "medium"
+  },
+  {
+   "id": "src-qanoon-women-inheritance",
+   "publisher": "Qanoon-i-Dastak",
+   "title": "Women Inheritance Rights: laws, helplines 1043/1099, where a woman can complain",
+   "url": "https://qanoonidastak.com.pk/women-inheritance-rights/",
+   "fetchedAt": "2026-12-02",
+   "confidence": "medium"
+  },
+  {
+   "id": "src-aghs-legal-aid",
+   "publisher": "Stop Harassment Now",
+   "title": "Widows & inheritance disputes — AGHS Legal Aid Cell 0800-00123, free legal help for women",
+   "url": "https://stopharassmentnow.org/widows-harassment-inheritance-pakistan/",
+   "fetchedAt": "2026-12-02",
+   "confidence": "medium"
+  },
+  {
+   "id": "src-sc-inheritance-jul2026",
+   "publisher": "Life in Pakistan",
+   "title": "SC restores women’s inheritance rights (1 Jul 2026) — pre-1955 rulings overturned, aid offers",
+   "url": "https://lifeinpakistan.net/sc-restores-womens-inheritance-rights-july-1-2026/",
+   "fetchedAt": "2026-12-02",
+   "confidence": "medium"
+  },
+  {
+   "id": "src-nadra-succession",
+   "publisher": "NADRA (official)",
+   "title": "Succession Certificate / Letter of Administration",
+   "url": "https://www.nadra.gov.pk/identityDocument/certificates/succession?tab=succession",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Official5-step SFU process; docs (death cert, CNIC cancellation, FRC, heir list, Schedule-I authorisation); fees Rs10k/Rs20k;14-day processing after publication"
+  },
+  {
+   "id": "src-pakera-succession",
+   "publisher": "PakERA",
+   "title": "Succession Certificate Punjab: NADRA Fee, Papers,14 Days",
+   "url": "https://pakera.pk/succession-certificate-punjab-nadra-fee-civil-court/",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Punjab Act IX/2021 +2025 amendment (two routes),14-day objection window, decline→court, document checklist, fee table"
+  },
+  {
+   "id": "src-legallawfirm-succession",
+   "publisher": "Legal Law Firm",
+   "title": "Succession Certificate in Pakistan2026: NADRA & Court Process",
+   "url": "https://legallawfirm.pk/succession-certificate-in-pakistan-nadra-and-court-process-2026/",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Succession Act1925 court route: s.371 jurisdiction, s.372 petition contents, s.373 notice/hearing, s.375 security, s.379 court fee, s.384 appeal to High Court"
+  },
+  {
+   "id": "src-lexform-succession",
+   "publisher": "LexForm",
+   "title": "Succession Certificates and Letters of Administration in Pakistan",
+   "url": "https://lex-form.com/blog/succession-certificate-letters-administration-pakistan.html",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Court petition particulars + newspaper notice practice; NADRA application ingredients (use for structure only; fee figures from NADRA/pakera)"
+  },
+  {
+   "id": "src-qanoon-property-recovery",
+   "publisher": "Qanoon Group",
+   "title": "Inherited Property in Pakistan: Mutation and Partition",
+   "url": "https://www.qanoongroup.com/resolve-property-inheritance-issues-through-property-lawyers",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Remedy table (notice→partition suit, declaratory suit, cancellation), staged partition process, mutation vs title, sale-by-one-heir rule"
+  },
+  {
+   "id": "src-azamch-remedies",
+   "publisher": "Azam Ch Advocate (Okara)",
+   "title": "Protecting Women's Inheritance Rights in Pakistan: Legal Framework & Remedies",
+   "url": "https://www.azamchadv.com/civil-law/protecting-womens-inheritance-rights-in-pakistan-legal-framework-remedies/",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Step-by-step recovery: FRC→fard/intiqal→legal notice→suit (declaration+partition+possession)→injunction Order39 R1-2 CPC→evidence→decree→execution; constructive possession doctrine"
+  },
+  {
+   "id": "src-frasat-disputes",
+   "publisher": "Frasat & Partners (Lahore)",
+   "title": "Inheritance Disputes & Partition Suits in Pakistan",
+   "url": "https://www.frasatpartners.com/articles/inheritance-disputes-partition-suits-pakistan-expert-lawyers-lahore",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Urgent temporary injunction practice, legal notice15-30 days, jurisdiction where property lies, realistic litigation timelines (attributed)"
+  },
+  {
+   "id": "src-hassan-women-property",
+   "publisher": "Hassan Legal Practice",
+   "title": "Property & Inheritance Rights of Women in Pakistan",
+   "url": "https://www.advocatehassan.com/legal-guides/women-rights/women-property-inheritance-rights",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Staged approach: document review→written demand→notice→suit; challenge sales ignoring an heir's share; evidence gathering checklist"
+  },
+  {
+   "id": "src-mahlegal-disputes",
+   "publisher": "Mah Legal",
+   "title": "Resolving Land Disputes in Pakistan, Legal Remedies & Options",
+   "url": "https://mahlegal.org/land-dispute-lawyer-pakistan/",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Recovery/possession suit vs partition suit definitions; pre-suit document gathering; timeline ranges (injunction weeks, district suit years) — attribute, never promise"
+  },
+  {
+   "id": "src-mdn-speech",
+   "publisher": "MDN Web Docs",
+   "title": "Using the Web Speech API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API",
+   "fetchedAt": "2026-12-02",
+   "relevance": "SpeechRecognition requirements: explicit BCP-47 lang, user gesture, secure context, error handling, on-device processLocally packs, browser quirks"
+  },
+  {
+   "id": "src-mdn-speech-errors",
+   "publisher": "MDN Web Docs",
+   "title": "SpeechRecognitionErrorEvent: error property",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionErrorEvent/error",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Error codes for mic UX: not-allowed, language-not-supported, service-not-allowed, no-speech, network, audio-capture — drives i18n error map"
+  },
+  {
+   "id": "src-speech-support-matrix",
+   "publisher": "TextIntoAudio",
+   "title": "SpeechRecognition Browser Support (2026)",
+   "url": "https://textintoaudio.com/speech-recognition-browser-support",
+   "fetchedAt": "2026-12-02",
+   "relevance": "Support matrix: Chrome/Edge/Safari yes, Firefox no; iOS14.5+ webkit; no official language list → en-PK/ur-PK fallback chain justified"
+  }
+ ]
 }
