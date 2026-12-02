@@ -1,0 +1,357 @@
+{
+ "_meta": {
+  "builtAt": "2026-12-02",
+  "generatedBy": "groq qwen/qwen3.8-27b, temperature 0 (one-shot + number-preservation fix pass, LC-checked)",
+  "sourceId": "src-dataset-paklaw",
+  "basedOn": "knowledge/statutes-index.json",
+  "note": "Plain-language study notes — NOT an official translation and NOT legal advice. Original English statute text is authoritative.",
+  "disclaimer": "Educational guidance only — not legal advice. Confirm officially before acting.",
+  "count": 43
+ },
+ "entries": [
+  {
+   "key": "lim|12",
+   "heading_roman": "Exclusion of time in proceedings",
+   "heading_ur": "مقدمے میں وقت کی مستثنی",
+   "summary_en": "The day the limitation period starts is excluded. For appeals, the day judgment was pronounced and time to get copies of orders are also excluded from calculation.",
+   "summary_roman": "Limitation period shuru hone ka din exclude hota hai. Appeal ke liye judgment ka din aur copy lene ka time bhi exclude hota hai.",
+   "summary_ur": "میعادِ مطلقہ شروع ہونے کا دن مستثنی ہوتا ہے۔ اپیل کے لیے فیصلے کا دن اور کاپی لینے کا وقت بھی مستثنی ہوتا ہے۔"
+  },
+  {
+   "key": "lim|13",
+   "heading_roman": "Defendant absence from Pakistan",
+   "heading_ur": "مقدمے کے دوران پاکستان سے غیر موجودگی",
+   "summary_en": "When calculating the limitation period for a suit, any time the defendant has been absent from Pakistan and certain other territories is excluded from the count.",
+   "summary_roman": "Suit ke liye limitation period calculate karte waqt, agar defendant Pakistan se absent ho, to woh time exclude ho jata hai.",
+   "summary_ur": "کیس کے لیے میعادِ مطلقہ کا حساب لگاتے وقت، اگر مدعیِ علیہ پاکستان سے غیر موجود ہو، تو وہ وقت مستثنی ہو جاتا ہے۔"
+  },
+  {
+   "key": "lim|15",
+   "heading_roman": "Exclusion of suspended time",
+   "heading_ur": "تعلیق کے دوران وقت کی مستثنی",
+   "summary_en": "Time during which a suit or execution is stayed by injunction or order is excluded. Also, the period of notice required by law is excluded from the limitation calculation.",
+   "summary_roman": "Agar suit ya execution par injunction ho, to woh time exclude hota hai. Qanooni notice ka period bhi limitation se exclude hota hai.",
+   "summary_ur": "اگر کیس یا اجراء پر انجکشن ہو، تو وہ وقت مستثنی ہوتا ہے۔ قانونی نوٹس کی مدت بھی میعادِ مطلقہ سے مستثنی ہوتی ہے۔"
+  },
+  {
+   "key": "lim|16",
+   "heading_roman": "Exclusion of time for setting aside sale",
+   "heading_ur": "فروخت کو رد کرنے کے لیے وقت کی مستثنی",
+   "summary_en": "When calculating the limitation period for a purchaser's possession suit, time spent on proceedings to set aside the execution sale is excluded from the count.",
+   "summary_roman": "Kharidar ke liye possession suit ki limitation period calculate karte waqt, sale ko set aside karne ke liye chalti hui proceedings ka waqt hisaab se chhoot jata hai.",
+   "summary_ur": "خریدار کے لیے پوزیشن سوٹ کی لیٹیمیشن پیریڈ کیلکولیٹ کرتے وقت، سیل کو سیٹ آسائیڈ کرنے کے لیے چلتی ہوئی پروسیڈنگز کا وقت حساب سے چھوٹ جاتا ہے۔"
+  },
+  {
+   "key": "lim|4",
+   "heading_roman": "Court Closed on Expiry",
+   "heading_ur": "عدالت بند ہونے پر",
+   "summary_en": "If the limitation period ends on a day the court is closed, the suit, appeal, or application can be filed on the next day the court reopens.",
+   "summary_roman": "Agar limitation period us din khatam ho jaye jab court band ho, to suit, appeal ya application us din file ki ja sakti hai jab court dobara khule.",
+   "summary_ur": "اگر limitation period اس دن ختم ہو جائے جب عدالت بند ہو، تو دعوی، اپیل یا درخواست اس دن فائل کی جا سکتی ہے جب عدالت دوبارہ کھلے۔"
+  },
+  {
+   "key": "lim|5",
+   "heading_roman": "Extension of Limitation",
+   "heading_ur": "میعاد کی توسیع",
+   "summary_en": "Appeals or applications may be admitted after the limitation period if the applicant shows sufficient cause for delay. Being misled by a High Court order regarding the period is considered sufficient cause.",
+   "summary_roman": "Agar applicant delay ka kafi waja dikhaye, to limitation period ke baad bhi appeal ya application accept ho sakti hai. High Court ke order se ghalat fahmi hona bhi kafi waja maana jata hai.",
+   "summary_ur": "اگر درخواست دہندہ تاخیر کی کافی وجہ دکھائے، تو limitation period کے بعد بھی اپیل یا درخواست قبول ہو سکتی ہے۔ ہائی کورٹ کے حکم سے غلط فہمی ہونا بھی کافی وجہ مانا جاتا ہے۔"
+  },
+  {
+   "key": "lim|6",
+   "heading_roman": "Legal disability",
+   "heading_ur": "قانونی عجز",
+   "summary_en": "If a person is a minor, insane, or an idiot when the limitation period starts, they can file suit or application within the same period after the disability ends.",
+   "summary_roman": "Agar shakhs qanooni ajiz ho, to woh ajiz hone ke baad wahi muddat mein case ya application kar sakta hai.",
+   "summary_ur": "اگر شخص قانونی عجز میں ہو، تو وہ عجز ختم ہونے کے بعد اسی مدت میں کیس یا درخواست کر سکتا ہے۔"
+  },
+  {
+   "key": "lim|7",
+   "heading_roman": "Disability of one of several plaintiffs",
+   "heading_ur": "کئی مدعیوں میں سے ایک کی عارضی عجز",
+   "summary_en": "If one of several joint plaintiffs is disabled, time runs against all if a discharge can be given without their concurrence. Otherwise, time does not run until one becomes capable or the disability ceases.",
+   "summary_roman": "Agar kisi mulazim mein se ek aqalmand na ho, to waqt sab ke khilaf chalta hai agar discharge bina uske ijazat ke de saka jaye. Warna waqt tab tak nahi chalta jab tak koi aqalmand na ho ya aqalmandi wapis na aaye.",
+   "summary_ur": "اگر کئی مدعیوں میں سے ایک عارضی عجز میں ہو، تو وقت سب کے خلاف چلتا ہے اگر ڈسچارج اس کی رضامندی کے بغیر دیا جا سکتا ہے۔ ورنہ وقت تب تک نہیں چلتا جب تک کوئی شخص اہل نہ ہو جائے یا عارضی عجز ختم نہ ہو جائے۔"
+  },
+  {
+   "key": "mflo|1",
+   "heading_roman": "Short title, extent, application and commencement",
+   "heading_ur": "مختصر عنوان، دائرہ کار، اطلاق اور آغاز",
+   "summary_en": "This section names the Ordinance, states it applies to all Muslim citizens of Pakistan, and allows the Federal Government to set the start date via Gazette notification.",
+   "summary_roman": "Is section Ordinance ka naam batata hai, keh ta hai ke ye Pakistan ke tamam Muslim shahano par lagoo hai, aur Federal Government Gazette notification se shuru ki tareekh tay kar sakti hai.",
+   "summary_ur": "اس سیکشن آرڈیننس کا نام بتاتا ہے، کہتا ہے کہ یہ پاکستان کے تمام مسلم شہریوں پر لاگو ہے، اور وفاقی حکومت گزٹ نوٹیفکیشن سے شروع کی تاریخ طے کر سکتی ہے۔"
+  },
+  {
+   "key": "mflo|10",
+   "heading_roman": "Dower",
+   "heading_ur": "مہر",
+   "summary_en": "If the marriage contract does not specify how the dower will be paid, the entire amount is presumed to be payable immediately upon demand.",
+   "summary_roman": "Agar nikahnama mein mehri ke payment ka tareeqa likha na ho, to poora mehri fori maangne par dena hoga.",
+   "summary_ur": "اگر نکاح نامے میں مہر کے ادائیگی کا طریقہ لکھا نہ ہو، تو پورا مہر فوری مانگنے پر دینا ہوگا۔"
+  },
+  {
+   "key": "mflo|11",
+   "heading_roman": "Power to make rules",
+   "heading_ur": "قواعد بنانے کی طاقت",
+   "summary_en": "The Government may make rules to implement the Ordinance. Breach of rules is punishable with simple imprisonment up to one month, fine up to two hundred rupees, or both. Rules are published in the Gazette.",
+   "summary_roman": "Sarkar Ordinance ko amal karne ke liye qawaid bana sakti hai. Qawaid ka khalaf karna ek mahine tak sadde qaid, do sau rupay tak jurmana, ya dono se saza hai. Qawaid Gazette mein shayar hoti hain.",
+   "summary_ur": "سرکار آرڈیننس کو عمل میں لانے کے لیے قواعد بنا سکتی ہے۔ قواعد کی خلاف ورزی پر ایک مہینے تک سادہ قید، دو سو روپے تک جرمانہ، یا دونوں سے سزا دی جا سکتی ہے۔ قواعد گزٹ میں شائع ہوتی ہیں۔"
+  },
+  {
+   "key": "mflo|2",
+   "heading_roman": "Definition",
+   "heading_ur": "تعریف",
+   "summary_en": "Defines 'Arbitration Council' as a body with a Chairman and party representatives, and 'Chairman' as the Union Council Chairman or a government-appointed person.",
+   "summary_roman": "Is section 'Arbitration Council' ko Chairman aur parties ke representatives ki body ke tor par, aur 'Chairman' ko Union Council Chairman ya government appointed shakhs ke tor par define karta hai.",
+   "summary_ur": "اس سیکشن 'Arbitration Council' کو چیئرمین اور پارٹیز کے نمائندوں کی باڈی کے طور پر، اور 'Chairman' کو یونین کونسل چیئرمین یا حکومتی مقررہ شخص کے طور پر تعریف کرتا ہے۔"
+  },
+  {
+   "key": "mflo|3",
+   "heading_roman": "Ordinance to override other laws",
+   "heading_ur": "آرڈیننس دیگر قوانین پر غالب",
+   "summary_en": "States this Ordinance overrides other laws, customs, or usages. It clarifies that the Arbitration Act, 1940, and Code of Civil Procedure do not apply to Arbitration Councils.",
+   "summary_roman": "Ye section batata hai ke ye Ordinance doosre qanoon, aadat ya usage par qaboo rakhta hai. Ye saaf karta hai ke Arbitration Act 1940 aur Code of Civil Procedure Arbitration Councils par nahi lagoo hain.",
+   "summary_ur": "یہ سیکشن بتاتا ہے کہ یہ آرڈیننس دیگر قوانین، عادت یا یوزج پر قبضہ رکھتا ہے۔ یہ واضح کرتا ہے کہ آربٹریشن ایکٹ 1940 اور کوڈ آف سول پراسیجر آربٹریشن کونسلز پر لاگو نہیں ہیں۔"
+  },
+  {
+   "key": "mflo|4",
+   "heading_roman": "Succession",
+   "heading_ur": "ورثہ",
+   "summary_en": "If a son or daughter dies before succession opens, their living children receive the share that the deceased parent would have received, per stripes.",
+   "summary_roman": "Agar koi beta ya beti succession shuru hone se pehle mar jaye, to unke zinda bachay us hissay ko lenge jo mara hua walid ya walida leta, per stripes.",
+   "summary_ur": "اگر کوئی بیٹا یا بیٹی سیکسیشن شروع ہونے سے پہلے مر جائے، تو ان کے زندہ بچے اس حصے کو لیں گے جو مارا ہوا والد یا والدہ لیتا، پیر اسٹریپس۔"
+  },
+  {
+   "key": "mflo|5",
+   "heading_roman": "Registration of marriage",
+   "heading_ur": "نکاح کی رجسٹریشن",
+   "summary_en": "Requires registration of all Muslim marriages. Union Councils license Nikah Registrars. Marriages not solemnized by a Registrar must be reported to him, with penalties for non-compliance.",
+   "summary_roman": "Ye section tamam Muslim nikahon ki registration wajib karta hai. Union Councils Nikah Registrars ko license deti hain. Agar nikah Registrar ke zariye na ho, to usay report karna hoga, warna saza hogi.",
+   "summary_ur": "یہ سیکشن تمام مسلم نکاحوں کی رجسٹریشن واجب کرتا ہے۔ یونین کونسلز نکاح رجسٹرارز کو لائسنس دیتی ہیں۔ اگر نکاح رجسٹرار کے ذریعے نہ ہو، تو اسے رپورٹ کرنا ہوگا، ورنہ سزا ہوگی۔"
+  },
+  {
+   "key": "mflo|6",
+   "heading_roman": "Polygamy",
+   "heading_ur": "بہوہوٹی",
+   "summary_en": "A man needs written permission from the Arbitration Council to marry again while married. Applications must state reasons and existing wives' consent. The Chairman facilitates the process by asking parties to nominate representatives.",
+   "summary_roman": "Shadi ke dauran doosri shadi ke liye Arbitration Council ki likh hui ijazat zaroori hai. Application mein wajuhaat aur maujooda biwi ki ijazat likhni hogi. Chairman har taraf se wakil tay karwata hai.",
+   "summary_ur": "شادی کے دوران دوسری شادی کے لیے عدالتِ تحکیم کی تحریری اجازت ضروری ہے۔ درخواست میں وجوہات اور موجودہ بیوی کی اجازت لکھنی ہوگی۔ چیئرمین ہر طرف سے وکیل مقرر کرواتا ہے۔"
+  },
+  {
+   "key": "mflo|7",
+   "heading_roman": "Talaq",
+   "heading_ur": "طلاق",
+   "summary_en": "A man must notify the Chairman and wife in writing after pronouncing talaq. Talaq is not effective until ninety days expire. Contravention is punishable with imprisonment up to one year or fine up to five thousand rupees.",
+   "summary_roman": "Mard ko talaq ke baad Chairman aur biwi ko likh kar batana hoga. Talaq naseeb tab tak nahi hoti jab tak naseeb din guzar na jayein. Khalaf karna ek saal tak qaid ya panch hazaar rupay tak jurmana hai.",
+   "summary_ur": "مرد کو طلاق کے بعد چیئرمین اور بیوی کو تحریری طور پر مطلع کرنا ہوگا۔ طلاق نافذ نہیں ہوگی جب تک نوے دن گزر نہ جائیں۔ خلاف ورزی پر ایک سال تک قید یا پانچ ہزار روپے تک جرمانہ ہوگا۔"
+  },
+  {
+   "key": "mflo|8",
+   "heading_roman": "Dissolution otherwise than by talaq",
+   "heading_ur": "طلاق کے علاوہ نکاح کا خاتمہ",
+   "summary_en": "If a wife has the delegated right to divorce, or if parties wish to dissolve marriage otherwise than by talaq, the procedures of section 7 apply with necessary modifications.",
+   "summary_roman": "Agar biwi ko talaq ka haq diya gaya hai, ya nikah khatam karne ka koi aur tareeqa hai, to section 7 ke qawaid lazuq hain.",
+   "summary_ur": "اگر بیوی کو طلاق کا حق دیا گیا ہے، یا نکاح ختم کرنے کا کوئی اور طریقہ ہے، تو سیکشن 7 کے قواعد لاگو ہیں۔"
+  },
+  {
+   "key": "mflo|9",
+   "heading_roman": "Maintenance",
+   "heading_ur": "نفس",
+   "summary_en": "If a husband fails to maintain his wife adequately or equitably, the wife can apply to the Chairman. An Arbitration Council will determine the maintenance amount. Either party can apply to the Collector for revision of the certificate.",
+   "summary_roman": "Agar shohar biwi ka khayal na rakhe, to biwi Chairman se application kar sakti hai. Arbitration Council nafas ki raqam tay karegi. Collector se certificate ka faisla badla ja sakta hai.",
+   "summary_ur": "اگر شوہر بیوی کا خیال نہ رکھے، تو بیوی چیئرمین سے درخواست کر سکتی ہے۔ عدالتِ تحکیم نفاس کی رقم طے کرے گی۔ کالکٹر سے سرٹیفکیٹ کا فیصلہ بدلا جا سکتا ہے۔"
+  },
+  {
+   "key": "ppc|349",
+   "heading_roman": "Definition of Force",
+   "heading_ur": "زور کی تعریف",
+   "summary_en": "Defines using force as causing motion, change of motion, or cessation of motion to another person or substance, resulting in contact affecting the person's sense of feeling.",
+   "summary_roman": "Zor istemal karna iska matlab hai ke kisi shakhs ya cheez ko hilaana, uski halat badalna, ya rukana, jis se us shakhs ke jism ya mehsoos par asar ho.",
+   "summary_ur": "زور استعمال کرنا اس کا مطلب ہے کہ کسی شخص یا چیز کو ہلانا، اس کی حالت بدلنا، یا روکنا، جس سے اس شخص کے جسم یا محسوس پر اثر ہو۔"
+  },
+  {
+   "key": "ppc|354",
+   "heading_roman": "Assault or criminal force to woman",
+   "heading_ur": "خاتون پر حملہ یا مجرمانہ زور",
+   "summary_en": "Assaulting or using criminal force on a woman to outrage her modesty is punishable with imprisonment up to two years, fine, or both. Stripping her clothes and exposing her publicly is punishable with death or life imprisonment and fine.",
+   "summary_roman": "Xatun par hamla ya majrmani zor lagana do saal tak qaid, jurmana, ya dono se saza hai. Kapde utaar kar aam nazar mein dikhana maut ya muhlat-e-hayat ki qaid aur jurmana hai.",
+   "summary_ur": "خاتون پر حملہ یا مجرمانہ زور لگانا دو سال تک قید، جرمانہ، یا دونوں سے سزا ہے۔ کپڑے اتار کر عام نظر میں دکھانا موت یا عمر قید اور جرمانہ ہے۔"
+  },
+  {
+   "key": "ppc|406",
+   "heading_roman": "Punishment for criminal breach of trust",
+   "heading_ur": "مجرمانہ اعتماد کی خلاف ورزی کی سزا",
+   "summary_en": "Committing criminal breach of trust is punishable with imprisonment of either description for a term which may extend to seven years, or with fine, or with both.",
+   "summary_roman": "Majrmani aitemad ki khalaf karna saat saal tak qaid, jurmana, ya dono se saza hai.",
+   "summary_ur": "مجرمانہ اعتماد کی خلاف ورزی پر سات سال تک قید، جرمانہ، یا دونوں سے سزا دی جا سکتی ہے۔"
+  },
+  {
+   "key": "ppc|420",
+   "heading_roman": "Cheating and inducing delivery of property",
+   "heading_ur": "دھوکہ دہی اور املاک کی منتقلی",
+   "summary_en": "Punishes cheating that dishonestly induces delivery of property or alteration of valuable securities, with imprisonment up to seven years and fine.",
+   "summary_roman": "Jis ne dhoke se kisi ko mal ya qeemti kagazat dene ya badalne par majboor kiya, usay saat saal tak qaid aur jurmana ho sakta hai.",
+   "summary_ur": "جس نے دھوکے سے کسی کو مال یا قیمتی کاغذات دینے یا بدلنے پر مجبور کیا، اسے سات سال تک قید اور جرمانہ ہو سکتا ہے۔"
+  },
+  {
+   "key": "ppc|447",
+   "heading_roman": "Punishment for criminal trespass",
+   "heading_ur": "جرمی داخلہ کی سزا",
+   "summary_en": "Punishes criminal trespass with imprisonment up to three months, fine up to one thousand five hundred rupees, or both.",
+   "summary_roman": "Jis ne jirmi dakhil kiya, usay teen mahine tak qaid, ek hazaar paanch sau rupay tak jurmana, ya dono saza ho sakti hai.",
+   "summary_ur": "جس نے جرمی داخلہ کیا، اسے تین مہینے تک قید، ایک ہزار پانچ سو روپے تک جرمانہ، یا دونوں سزا ہو سکتی ہے۔"
+  },
+  {
+   "key": "ppc|448",
+   "heading_roman": "Punishment for house-trespass",
+   "heading_ur": "گھر میں داخلے کی سزا",
+   "summary_en": "Punishes house-trespass with imprisonment up to one year, fine up to three thousand rupees, or both.",
+   "summary_roman": "Jis ne ghar mein jirmi dakhil kiya, usay ek saal tak qaid, teen hazaar rupay tak jurmana, ya dono saza ho sakti hai.",
+   "summary_ur": "جس نے گھر میں جرمی داخلہ کیا، اسے ایک سال تک قید، تین ہزار روپے تک جرمانہ، یا دونوں سزا ہو سکتی ہے۔"
+  },
+  {
+   "key": "ppc|454",
+   "heading_roman": "Lurking house-trespass to commit offence",
+   "heading_ur": "چھپ کر گھر میں داخلہ",
+   "summary_en": "Punishes lurking house-trespass to commit an imprisonable offence with up to three years imprisonment and fine; up to ten years if theft is intended.",
+   "summary_roman": "Jis ne chup kar ghar mein dakhil kar koi jirmi kaam karne ki niyat ki, usay teen saal tak qaid aur jurmana; agar chori ki niyat ho toh das saal tak qaid.",
+   "summary_ur": "جس نے چھپ کر گھر میں داخل ہو کر کوئی جرمی کام کرنے کی نیت کی، اسے تین سال تک قید اور جرمانہ؛ اگر چوری کی نیت ہو تو دس سال تک قید۔"
+  },
+  {
+   "key": "ppc|493",
+   "heading_roman": "Deceitful cohabitation under false marriage belief",
+   "heading_ur": "دھوکے سے شادی کا جھوٹا یقین",
+   "summary_en": "Punishes a man who deceitfully induces a woman to believe they are lawfully married and cohabit, with rigorous imprisonment up to twenty-five years and fine.",
+   "summary_roman": "Jis mard ne dhoke se kisi aurat ko yeh yakeen dilaya ke woh uski biwi hai aur uske saath rehne par majboor kiya, usay panchis saal tak sakht qaid aur jurmana.",
+   "summary_ur": "جس مرد نے دھوکے سے کسی عورت کو یہ یقین دلایا کہ وہ اس کی بیوی ہے اور اس کے ساتھ رہنے پر مجبور کیا، اسے پچیس سال تک سخت قید اور جرمانہ۔"
+  },
+  {
+   "key": "ppc|494",
+   "heading_roman": "Marrying again during lifetime of spouse",
+   "heading_ur": "زوج یا بیوی کے زندہ ہونے پر دوبارہ شادی",
+   "summary_en": "Marrying while a spouse is alive is punishable by imprisonment up to seven years and fine, unless the marriage was declared void or the spouse was absent for seven years.",
+   "summary_roman": "Zauja ya bewi zinda honay par shadi karne par saat saal tak qaid aur jurmana ho sakta hai, agar shadi batil nahi thi ya zauja saat saal se ghayab nahi tha.",
+   "summary_ur": "زوج یا بیوی زندہ ہونے پر شادی کرنے پر سات سال تک قید اور جرمانہ ہو سکتا ہے، اگر شادی باطل نہ تھی یا زوج سات سال سے غائب نہ تھا۔"
+  },
+  {
+   "key": "ppc|495",
+   "heading_roman": "Concealing former marriage",
+   "heading_ur": "پچھلی شادی چھپانا",
+   "summary_en": "Punishes anyone who commits bigamy while hiding the fact of a previous marriage from the person they are currently marrying.",
+   "summary_roman": "Jis shakhs ne pehli shadi ka haqeeqat chhupa kar doosri shadi ki, usay saza di jayegi.",
+   "summary_ur": "جس شخص نے پہلی شادی کا حقیقت چھپا کر دوسری شادی کی، اسے سزا دی جائے گی۔"
+  },
+  {
+   "key": "ppc|496",
+   "heading_roman": "Fraudulent marriage ceremony",
+   "heading_ur": "دھوکہ دہی سے شادی کی رسم",
+   "summary_en": "Punishes anyone who dishonestly goes through a marriage ceremony while knowing it is not a lawful marriage.",
+   "summary_roman": "Jis shakhs ne jaan boojh kar beqanooni shadi ki rasam nibhayi, usay saza di jayegi.",
+   "summary_ur": "جس شخص نے جان بوجھ کر بے قانونی شادی کی رسم نبرائی، اسے سزا دی جائے گی۔"
+  },
+  {
+   "key": "ppc|509",
+   "heading_roman": "Insulting woman's modesty",
+   "heading_ur": "خاتون کی عزت کو نقصان",
+   "summary_en": "Punishes anyone who uses words, gestures, or objects to insult a woman's modesty or intrudes upon her privacy.",
+   "summary_roman": "Jis shakhs ne kisi aurat ki izzat ko nuqsan pahunchane ke liye lafz ya ishara kiya, usay saza di jayegi.",
+   "summary_ur": "جس شخص نے کسی عورت کی عزت کو نقصان پہنچانے کے لیے لفظ یا اشارہ کیا، اسے سزا دی جائے گی۔"
+  },
+  {
+   "key": "tpa|1",
+   "heading_roman": "Short Title and Commencement",
+   "heading_ur": "مختصر عنوان اور آغاز",
+   "summary_en": "This section names the law as the Transfer of Property Act, 1882, and states it came into force on July 1, 1882. It allows provincial governments to extend or exempt parts of the Act via official notification.",
+   "summary_roman": "Is section ka naam Transfer of Property Act, 1882 hai aur yeh 1 July 1882 ko qaim hua. Yeh provincial governments ko notification ke zariye Act ko extend ya exempt karne ki ijazat deta hai.",
+   "summary_ur": "اس سیکشن کا نام ٹرانسفر آف پروپرٹی ایکٹ، 1882 ہے اور یہ 1 جولائی 1882 کو نافذ ہوا۔ یہ صوبائی حکومتوں کو نوٹیفکیشن کے ذریعے ایکٹ کو پھیلا یا مستثنیٰ کرنے کی اجازت دیتا ہے۔"
+  },
+  {
+   "key": "tpa|17",
+   "heading_roman": "Direction for accumulation",
+   "heading_ur": "جمع کرنے کی ہدایت",
+   "summary_en": "Accumulating income for longer than the transferor's life or eighteen years is void beyond that limit, and property must be disposed of as if the period had elapsed.",
+   "summary_roman": "Transferor ki zindagi ya asra saal se zyada waqt tak income jama karna batil hai, aur property us waqt khatam hone par hi dispose hogi.",
+   "summary_ur": "ٹرانسفرر کی زندگی یا اٹھارہ سال سے زیادہ وقت تک انکم جمع کرنا باطل ہے، اور پراپرٹی اس وقت ختم ہونے پر ہی ڈسپوز ہوگی۔"
+  },
+  {
+   "key": "tpa|18",
+   "heading_roman": "Public benefit transfer",
+   "heading_ur": "عوامی فائدے کے لیے منتقلی",
+   "summary_en": "Exempts transfers made for public benefit in religion, knowledge, commerce, health, or safety from the restrictions found in sections 14, 16, and 17.",
+   "summary_roman": "Jo property transfer dyan, ilm, tijarat, sehat ya security ke liye kare, us par sections 14, 16 aur 17 ki qaiden nahi lagti. Yeh transfer aam logon ke faide ke liye hai.",
+   "summary_ur": "جو پراپرٹی ٹرانسفر دین، علم، تجارت، صحت یا سیکیورٹی کے لیے کرے، اس پر سیکشنز 14، 16 اور 17 کی قیدیں نہیں لگتی۔ یہ ٹرانسفر عام لوگوں کے فائدے کے لیے ہے۔"
+  },
+  {
+   "key": "tpa|2",
+   "heading_roman": "Repeal and savings",
+   "heading_ur": "منسوخیت اور تحفظات",
+   "summary_en": "This section repeals specific enactments listed in the Schedule. It saves existing contracts, rights, and liabilities that are consistent with the Act or arose before it came into force, ensuring they remain valid.",
+   "summary_roman": "Yeh section Schedule mein zikr kiye gaye kanoon ko mansookh karta hai. Yeh un ahdaas, huqooq aur zimmedariyon ko mehfooz rakhta hai jo is Act se mutabiq hain ya is se pehle banaye gaye the.",
+   "summary_ur": "یہ سیکشن شیڈول میں ذکر کیے گئے قوانین کو منسوخ کرتا ہے۔ یہ ان معاہدوں، حقوق اور ذمہ داریوں کو محفوظ رکھتا ہے جو اس ایکٹ سے مطابقت رکھتے ہیں یا اس سے پہلے بنائے گئے تھے۔"
+  },
+  {
+   "key": "tpa|3",
+   "heading_roman": "Interpretation clause",
+   "heading_ur": "تشریحی دفعہ",
+   "summary_en": "Defines 'immovable property' excluding crops, and 'attested' as signed by two or more witnesses who saw the executant sign or acknowledge the signature.",
+   "summary_roman": "Is section 'immovable property' aur 'attested' ki tafseel deta hai, jismein do ya zyada gawahon ki shart hai jo sign dekh kar ya tasdeeq kar ke sign karte hain.",
+   "summary_ur": "اس سیکشن 'اموو ایبل پراپرٹی' اور 'اتیسٹڈ' کی تفصیل دیتا ہے، جس میں دو یا زیادہ گواہوں کی شرط ہے جو سائن دیکھ کر یا تصدیق کر کے سائن کرتے ہیں۔"
+  },
+  {
+   "key": "tpa|4",
+   "heading_roman": "Relation to other Acts",
+   "heading_ur": "دیگر ایکٹس سے تعلق",
+   "summary_en": "Chapters relating to contracts in this Act are part of the Contract Act, 1872. Specific sections are read as supplemental to the Registration Act, 1908, linking property transfers to contract and registration laws.",
+   "summary_roman": "Is Act ke contract se mutaliq chapters Contract Act, 1872 ka hissa hain. Kuch sections Registration Act, 1908 ke tamam karne wale hisse ke tor par parhe jayenge, jo property transfer ko contract aur registration laws se jorta hai.",
+   "summary_ur": "اس ایکٹ کے معاہدوں سے متعلق ابواب کنٹریکٹ ایکٹ، 1872 کا حصہ ہیں۔ کچھ دفعات رجسٹریشن ایکٹ، 1908 کے مكمّل کرنے والے حصے کے طور پر پڑھی جائیں گی، جو املاک کی منتقلی کو معاہدے اور رجسٹریشن قوانین سے جوڑتا ہے۔"
+  },
+  {
+   "key": "tpa|5",
+   "heading_roman": "Transfer of property definition",
+   "heading_ur": "ملک منتقل کرنے کی تعریف",
+   "summary_en": "Defines 'transfer of property' as an act by a living person conveying property to themselves or others. 'Living person' includes companies and associations, subject to existing laws.",
+   "summary_roman": "Is section mein 'property transfer' ki tafseel di gayi hai. Yeh kisi zinda shakhs ka amal hai jo apni ya doosron ko property deta hai. 'Zinda shakhs' mein companies aur associations bhi shamil hain.",
+   "summary_ur": "اس سیکشن میں 'پراپرٹی ٹرانسفر' کی تفصیل دی گئی ہے۔ یہ کسی زندہ شخص کا عمل ہے جو اپنی یا دوسروں کو پراپرٹی دیتا ہے۔ 'زندہ شخص' میں کمپنیاں اور ایسوسی ایشنز بھی شامل ہیں۔"
+  },
+  {
+   "key": "tpa|52",
+   "heading_roman": "Transfer during pending suit",
+   "heading_ur": "قائم مقدمے میں منتقلی",
+   "summary_en": "Prohibits transferring immovable property during a pending court suit involving that property, unless authorized by the court. This prevents parties from affecting other parties' rights under a decree.",
+   "summary_roman": "Jab kisi court mein property se mutaliq koi case chala ho, tab us property ko transfer nahi kiya ja sakta, jab tak court ijazat na de. Is se doosri taraf ke huqooq par asar nahi padta.",
+   "summary_ur": "جب کسی کورٹ میں پراپرٹی سے متعلق کوئی کیس چلا ہو، تب اس پراپرٹی کو ٹرانسفر نہیں کیا جا سکتا، جب تک کورٹ اجازت نہ دے۔ اس سے دوسری طرف کے حقوق پر اثر نہیں پڑتا۔"
+  },
+  {
+   "key": "tpa|53",
+   "heading_roman": "Fraudulent transfer",
+   "heading_ur": "غیر قانونی منتقلی",
+   "summary_en": "Declarations transfers made to defeat or delay creditors as voidable at the creditor's option. It protects good-faith transferees and does not affect insolvency laws. Suits must benefit all creditors.",
+   "summary_roman": "Agar koi property transfer karke apne qarzdaaron ko dhoka de ya unka intezar barhaye, toh woh transfer voidable hai. Qarzdaar isay cancel kar sakta hai. Achay niyat wale transferee ke huqooq mehfooz hain.",
+   "summary_ur": "اگر کوئی پراپرٹی ٹرانسفر کرکے اپنے قرضداروں کو دھوکا دے یا ان کا انتظار بڑھائے، تو وہ ٹرانسفر وائڈ ایبل ہے۔ قرضدار اسے کینسل کر سکتا ہے۔ اچھی نیت والے ٹرانسفری کے حقوق محفوظ ہیں۔"
+  },
+  {
+   "key": "tpa|54",
+   "heading_roman": "Sale Definition",
+   "heading_ur": "فروخت کی تعریف",
+   "summary_en": "Defines sale as transferring ownership for a price. Tangible property worth 100 rupees or more requires a registered instrument. Cheaper property can be sold via registration or delivery, where the seller gives possession to the buyer.",
+   "summary_roman": "Frookht ka matlab hai keemati badle mein malikana haq transfer karna. 100 rupay ya zyada qeemat ka maal registered instrument se hi becha ja sakta hai. Kam qeemat ka maal registration ya delivery se becha ja sakta hai, jahan seller buyer ko possession deta hai.",
+   "summary_ur": "فروخت کا مطلب ہے قیمت کے بدلے میں ملکیت کا انتقال۔ سو روپے یا اس سے زیادہ قیمت کا مال صرف رجسٹرڈ دستاویز سے ہی فروخت کیا جا سکتا ہے۔ کم قیمت کا مال رجسٹریشن یا ڈیلیوری سے فروخت کیا جا سکتا ہے، جہاں فروخت کنندہ خریدار کو قبضہ دیتا ہے۔"
+  },
+  {
+   "key": "tpa|59",
+   "heading_roman": "Mortgage when to be by assurance",
+   "heading_ur": "مورٹیج کیسے ہو",
+   "summary_en": "Mortgages securing one hundred rupees or more require a registered instrument signed by the mortgagor and attested by at least two witnesses.",
+   "summary_roman": "Ek sau rupay ya zyada ke liye mortgage registered instrument se hoga, jo mortgagor sign kare aur kam az kam do gawah attest karein.",
+   "summary_ur": "ایک سو روپے یا زیادہ کے لیے مورٹیج رجسٹرڈ انسٹرومنٹ سے ہوگا، جو مورٹیگیور سائن کرے اور کم از کم دو گواہ ایٹسٹ کریں۔"
+  },
+  {
+   "key": "tpa|60",
+   "heading_roman": "Right of mortgagor to redeem",
+   "heading_ur": "مورٹیگیور کا فدیہ دینے کا حق",
+   "summary_en": "After principal money is due, the mortgagor can redeem the mortgage by paying the mortgagee-money and requiring delivery of deeds, possession, or re-transfer of property.",
+   "summary_roman": "Principal money due hone ke baad, mortgagor mortgagee-money de kar mortgage redeem kar sakta hai, aur deeds, possession ya property wapas mangwa sakta hai.",
+   "summary_ur": "پرنسپل منی ڈیو ہونے کے بعد، مورٹیگیور مورٹیگی منی دے کر مورٹیج ریڈیم کر سکتا ہے، اور ڈیڈز، پوزیشن یا پراپرٹی واپس منگوا سکتا ہے۔"
+  }
+ ]
+}

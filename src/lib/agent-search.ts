@@ -93,3 +93,121 @@ export function looksLikeFacts(q: string): boolean {
   ];
   return kws.some((k) => t.includes(k));
 }
+
+/* ————— Laws section: trilingual browse/search over the statute index ————— */
+import lawsPkg from '@k/laws-trilingual.json';
+
+export type ThinkMode = 'quick' | 'deep' | 'research';
+export type LawLang = 'en' | 'roman' | 'ur';
+
+type LawEntry = {
+  key: string;
+  heading_roman: string;
+  heading_ur: string;
+  summary_en: string;
+  summary_roman: string;
+  summary_ur: string;
+};
+const LAW_ENTRIES = new Map<string, LawEntry>(
+  (lawsPkg as { entries: LawEntry[] }).entries.map((e) => [e.key, e])
+);
+
+export type LawHit = {
+  key: string;
+  slug: string;
+  act: string;
+  section: string;
+  heading: string;
+  text: string;
+  headingLocalized: string;
+  summaryLocalized: string;
+  hasTranslation: boolean;
+};
+
+export const ACT_SLUGS = ['mflo', 'tpa', 'lim', 'ppc'] as const;
+export type ActSlug = (typeof ACT_SLUGS)[number];
+
+export function slugOfAct(act: string): ActSlug {
+  if (act.startsWith('Muslim')) return 'mflo';
+  if (act.startsWith('Transfer')) return 'tpa';
+  if (act.startsWith('Limitation')) return 'lim';
+  return 'ppc';
+}
+
+function localized(e: LawEntry | undefined, lang: LawLang, kind: 'heading' | 'summary'): string {
+  if (!e) return '';
+  if (lang === 'ur') return kind === 'heading' ? e.heading_ur : e.summary_ur;
+  if (lang === 'roman') return kind === 'heading' ? e.heading_roman : e.summary_roman;
+  return kind === 'heading' ? '' : e.summary_en; // en heading falls back to source heading
+}
+
+/** Browse (empty q) or search the statute corpus. act = slug filter. */
+export function searchLaws(
+  q: string,
+  opts: { act?: string; lang?: LawLang; limit?: number } = {}
+): { total: number; results: LawHit[] } {
+  const lang = opts.lang ?? 'en';
+  const limit = Math.min(Math.max(opts.limit ?? 20, 1), 60);
+  const slugFilter = ACT_SLUGS.includes(opts.act as ActSlug) ? (opts.act as ActSlug) : null;
+  const tokens = tokenize(q);
+
+  let rows = SECTIONS.filter((s) => !slugFilter || slugOfAct(s.act) === slugFilter);
+  if (tokens.length > 0) {
+    const scored: { s: (typeof rows)[number]; score: number }[] = [];
+    for (const s of rows) {
+      const head = s.heading.toLowerCase();
+      const text = s.text.toLowerCase();
+      const act = s.act.toLowerCase();
+      let score = 0;
+      for (const t of tokens) {
+        if (head.includes(t)) score += 3;
+        if (text.includes(t)) score += 1;
+        if (act.includes(t)) score += 1;
+        if (s.section.toLowerCase() === t) score += 5;
+      }
+      if (score > 0) scored.push({ s, score });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    rows = scored.slice(0, limit).map((x) => x.s);
+  } else {
+    // browse: stable act order then section number
+    const order = (a: string) => (a.startsWith('Muslim') ? 0 : a.startsWith('Transfer') ? 1 : a.startsWith('Limitation') ? 2 : 3);
+    rows = [...rows].sort((a, b) => order(a.act) - order(b.act) || num(a.section) - num(b.section)).slice(0, limit);
+  }
+
+  const results: LawHit[] = rows.map((s) => {
+    const key = `${slugOfAct(s.act)}|${s.section}`;
+    const entry = LAW_ENTRIES.get(key);
+    return {
+      key,
+      slug: slugOfAct(s.act),
+      act: s.act,
+      section: s.section,
+      heading: s.heading,
+      text: s.text,
+      headingLocalized: localized(entry, lang, 'heading') || s.heading,
+      summaryLocalized: localized(entry, lang, 'summary'),
+      hasTranslation: Boolean(entry)
+    };
+  });
+  const total = slugFilter
+    ? SECTIONS.filter((s) => slugOfAct(s.act) === slugFilter).length
+    : SECTIONS.length;
+  return { total, results };
+}
+
+function num(section: string): number {
+  const n = parseInt(section, 10);
+  return Number.isNaN(n) ? 9_999 : n;
+}
+
+/* ————— Thinking modes (user chooses how the agent thinks) ————— */
+export const MODE_CONFIG: Record<ThinkMode, { k: number; excerpt: number; tokens: number }> = {
+  quick: { k: 1, excerpt: 600, tokens: 450 },
+  deep: { k: 3, excerpt: 900, tokens: 950 },
+  research: { k: 5, excerpt: 1300, tokens: 1300 }
+};
+
+export function normalizeMode(x: unknown): ThinkMode {
+  return x === 'quick' || x === 'research' ? x : 'deep';
+}

@@ -23,3 +23,5 @@ coverage/
 
 # raw dataset downloads (hashes + rows documented in docs/datasets-verified.md)
 research/datasets/
+__pycache__/
+*.pyc

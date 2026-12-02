@@ -1,98 +1,96 @@
 'use client';
-// Miras Agent — centered mature-chat UI: bubbles, attachments (deep file read), mic,
-// follow-up questions (slot-filling), suggested chips, confirm → guided gate.
-// Patterns researched: composer+attachments nearby, bot-left/user-right bubbles,
-// typing state, follow-up chips (fill, don't auto-send), multimodal drop zone.
-import { useCallback, useEffect, useRef, useState } from 'react';
+
+// Miras Agent — ChatGPT-grade chat on our theme:
+//   welcome screen · visible streamed THINKING · user-chosen thinking mode ·
+//   attachments (deep read) · source chips · follow-up chips · graph confirm → /flow.
+// Streaming contract: POST /api/agent {stream:true} → SSE status/thinking/answer/done.
+
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Shell, NoticeBar } from '@/components/shell';
+import { Shell } from '@/components/shell';
 import { useLang } from '@/components/lang';
-import type { HeirGraph } from '@/engine/types';
 import { REL_LABELS } from '@/lib/labels';
+import type { HeirGraph } from '@/engine/types';
 
 type Msg = {
   role: 'agent' | 'user';
   text: string;
   files?: string[];
   kind?: 'summary' | 'error' | 'reply';
+  thinking?: string;
   sources?: { id: string; title: string; url: string }[];
   followUps?: string[];
 };
 type PendingFile = { name: string; mime: string; b64: string };
+type ThinkMode = 'quick' | 'deep' | 'research';
+type Live = { phase: string; found: number; flow: string | null; thinking: string; answer: string };
 
 const CHAT_KEY = 'mirashaq:agent-chat';
-
-/* ————— slot-filling follow-ups (research: natural questions, not forms) ————— */
-type ProbeKey = 'gender' | 'spouse' | 'children' | 'parents' | 'siblings';
-const PROBE_ORDER: ProbeKey[] = ['gender', 'spouse', 'children', 'parents', 'siblings'];
-
-function nextProbe(text: string): ProbeKey | null {
-  const t = text.toLowerCase();
-  const has = (kws: string[]) => kws.some((k) => t.includes(k));
-  if (!has(['مرحوم', 'marhum', 'marhuma', 'wafat', 'فوت', 'died', 'deceased', 'passed'])) return 'gender';
-  if (!has(['بیوی', 'biwi', 'wife', 'شہر', 'husband', 'shohar'])) return 'spouse';
-  if (!has(['بیٹا', 'beta', 'son', 'بیٹی', 'beti', 'daughter', 'بچے', 'bachay', 'children', 'kids'])) return 'children';
-  if (!has(['والد', 'walid', 'father', 'والدہ', 'walida', 'mother'])) return 'parents';
-  if (!has(['بھائی', 'bhai', 'brother', 'بہن', 'behen', 'sister'])) return 'siblings';
-  return null;
-}
-
-const PROBES: Record<ProbeKey, { en: string; ur: string }> = {
-  gender: {
-    en: 'One more thing — was the marhum male or female? And were the parents alive?',
-    ur: 'ایک اور بات — مرحوم مرد تھے یا عورت؟ اور والد والدہ زندہ تھے یا نہیں؟'
-  },
-  spouse: {
-    en: 'Was there a wife or husband? (biwi / shohar)',
-    ur: 'کیا بیوی یا شہر تھا/تھی؟'
-  },
-  children: {
-    en: 'How many sons and daughters? (kitne betay, kitni betiyan)',
-    ur: 'کتنے بیٹے اور کتنی بیٹیاں تھیں؟'
-  },
-  parents: {
-    en: 'Were the father and mother alive at the time?',
-    ur: 'والد اور والدہ اس وقت زندہ تھے؟'
-  },
-  siblings: {
-    en: 'Any brothers or sisters too? (bhai / behen)',
-    ur: 'کوئی بھائی یا بہن بھی تھے؟'
-  }
-};
+const MODE_KEY = 'mirashaq:think-mode';
 
 function relName(rel: string, ur: boolean): string {
-  const l = REL_LABELS[rel];
+  const l = REL_LABELS[rel as keyof typeof REL_LABELS];
   if (!l) return rel;
   return ur ? l.urdu : l.en;
+}
+
+/* tiny markdown: paragraphs + **bold** — no deps */
+function renderMd(text: string): ReactNode[] {
+  return text.split('\n').map((line, i) => {
+    if (!line.trim()) return <br key={i} />;
+    const parts = line.split(/(\*\*[^*]+\*\*)/g).filter((p) => p !== '');
+    return (
+      <p key={i} className={/^\s*(\d+\.|[-•])\s/.test(line) ? 'ps-4 -indent-4' : ''}>
+        {parts.map((p, j) =>
+          p.startsWith('**') && p.endsWith('**') ? (
+            <strong key={j}>{p.slice(2, -2)}</strong>
+          ) : (
+            <span key={j}>{p}</span>
+          )
+        )}
+      </p>
+    );
+  });
 }
 
 export default function AgentPage() {
   const router = useRouter();
   const { t, lang } = useLang();
   const ur = lang === 'ur';
+
   const [msgs, setMsgs] = useState<Msg[]>(() => [{ role: 'agent', text: t.agent.greeting }]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState<PendingFile[]>([]);
-  const [busy, setBusy] = useState<null | 'thinking' | 'reading'>(null);
+  const [busy, setBusy] = useState(false);
+  const [live, setLive] = useState<Live | null>(null);
+  const [mode, setMode] = useState<ThinkMode>('deep');
   const [drag, setDrag] = useState(false);
   const [lastGraph, setLastGraph] = useState<HeirGraph | null>(null);
-  const probesAsked = useRef(0);
+  const [listening, setListening] = useState(false);
+  const [notice, setNotice] = useState('');
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<{ start(): void; stop(): void; onresult: unknown; onerror: unknown; onend: unknown } | null>(null);
-  const [listening, setListening] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
-  // restore conversation
+  const showWelcome = msgs.length <= 1 && !busy && !live;
+
+  /* restore conversation + think mode */
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem(MODE_KEY);
+      if (saved === 'quick' || saved === 'deep' || saved === 'research') setMode(saved);
+    } catch { /* default deep */ }
     try {
       const raw = sessionStorage.getItem(CHAT_KEY);
       if (raw) {
-        const data = JSON.parse(raw) as { msgs: Msg[]; probes: number };
-        if (Array.isArray(data.msgs) && data.msgs.length) {
-          setMsgs(data.msgs);
-          probesAsked.current = data.probes ?? 0;
+        const data = JSON.parse(raw) as { msgs?: Msg[] } | Msg[];
+        const list = Array.isArray(data) ? data : data.msgs;
+        if (Array.isArray(list) && list.length) {
+          setMsgs(list);
           return;
         }
       }
@@ -102,13 +100,18 @@ export default function AgentPage() {
   }, []);
 
   useEffect(() => {
-    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify({ msgs, probes: probesAsked.current })); } catch { /* ignore */ }
+    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-20))); } catch { /* quota */ }
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [msgs, busy]);
+  }, [msgs, busy, live]);
 
   const addMsg = useCallback((m: Msg) => setMsgs((prev) => [...prev, m]), []);
 
-  /* ————— file helpers ————— */
+  function pickMode(m: ThinkMode) {
+    setMode(m);
+    try { localStorage.setItem(MODE_KEY, m); } catch { /* private mode */ }
+  }
+
+  /* ————— files ————— */
   function fileToPending(f: File): Promise<PendingFile | null> {
     return new Promise((resolve) => {
       const okTypes = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'];
@@ -121,14 +124,11 @@ export default function AgentPage() {
         fr.onerror = () => resolve(null);
         fr.readAsDataURL(f);
       } else if (['text/plain', 'text/csv', 'text/markdown'].includes(f.type)) {
-        // plain text → read inline, becomes part of the message
         const fr = new FileReader();
-        fr.onload = () => { resolve({ name: f.name, mime: 'text/inlined', b64: String(fr.result) }); };
+        fr.onload = () => resolve({ name: f.name, mime: 'text/inlined', b64: String(fr.result) });
         fr.onerror = () => resolve(null);
         fr.readAsText(f);
-      } else {
-        resolve(null); // too big / unsupported — caller shows hint
-      }
+      } else resolve(null);
     });
   }
 
@@ -138,124 +138,56 @@ export default function AgentPage() {
       const p = await fileToPending(f);
       if (p) out.push(p);
     }
-    if (out.length) setPending((prev) => [...prev, ...out].slice(0, 3));
+    if (!out.length) { setNotice(ur ? 'Sirf image/PDF/txt (≤2MB) chalein.' : 'Only image/PDF/txt up to 2MB.'); return; }
+    setNotice('');
+    setPending((prev) => [...prev, ...out].slice(0, 3));
+  }
+
+  function onFile(e: ChangeEvent<HTMLInputElement>) {
+    if (e.target.files) void addFiles(e.target.files);
+    e.target.value = '';
+  }
+
+  function onDrop(e: DragEvent) {
+    e.preventDefault();
+    setDrag(false);
+    if (e.dataTransfer.files?.length) void addFiles(e.dataTransfer.files);
   }
 
   /* ————— mic ————— */
   function toggleMic() {
-    if (listening) { recRef.current?.stop(); setListening(false); return; }
+    if (typeof window === 'undefined') return;
     const w = window as unknown as { SpeechRecognition?: new () => never; webkitSpeechRecognition?: new () => never };
     const Ctor = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as
-      | (new () => {
-          lang: string; interimResults: boolean; continuous: boolean;
-          start(): void; stop(): void;
-          onresult: ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
-          onerror: (() => void) | null; onend: (() => void) | null;
-        })
+      | (new () => { lang: string; interimResults: boolean; continuous: boolean; onresult: (e: { results: { 0: { 0: { transcript: string } } } }) => void; onerror: () => void; onend: () => void; start(): void; stop(): void })
       | undefined;
-    if (!Ctor) { addMsg({ role: 'agent', text: t.home.micFail, kind: 'error' }); return; }
+    if (!Ctor) { setNotice(t.home.micHear); return; }
+    if (listening) { recRef.current?.stop(); return; }
     const rec = new Ctor();
     rec.lang = ur ? 'ur-PK' : 'en-PK';
     rec.interimResults = false;
     rec.continuous = false;
     rec.onresult = (e) => {
-      const x = e.results[0]?.[0]?.transcript ?? '';
+      const x = e.results?.[0]?.[0]?.transcript ?? '';
       if (x) setInput((prev) => (prev ? `${prev} ${x}` : x));
     };
-    rec.onerror = () => { setListening(false); addMsg({ role: 'agent', text: t.home.micHear, kind: 'error' }); };
+    rec.onerror = () => { setListening(false); setNotice(t.home.micHear); };
     rec.onend = () => setListening(false);
     rec.start();
     setListening(true);
     recRef.current = rec;
   }
 
-  /* ————— send → parse → follow-up / summary ————— */
-  async function send() {
-    const text = input.trim();
-    const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
-    const files = pending.filter((p) => p.mime !== 'text/inlined');
-    if (!text && !inlined && files.length === 0) return;
-
-    const display = [text, inlined ? `[${pending.find((p) => p.mime === 'text/inlined')?.name ?? 'file'}]` : '']
-      .filter(Boolean).join('\n');
-    const fileNames = pending.map((p) => p.name);
-    addMsg({ role: 'user', text: display, files: fileNames.length ? fileNames : undefined });
-    setInput('');
-    setPending([]);
-    setBusy(files.length > 0 ? 'reading' : 'thinking');
-
-    // conversation text = all user turns (context retention — research pattern)
-    const convo = [...msgs.filter((m) => m.role === 'user').map((m) => m.text), display].join('\n').slice(0, 3500);
-
-    try {
-      const res = await fetch('/api/agent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: [
-            ...msgs.filter((m) => m.role === 'user').map((m) => ({ role: m.role, text: m.text })),
-            { role: 'user', text: display }
-          ],
-          locale: ur ? 'ur' : 'en',
-          files: files.map((f) => ({ mime: f.mime, name: f.name, b64: f.b64 }))
-        })
-      });
-      const data = (await res.json()) as {
-        kind?: string;
-        reply?: string;
-        followUps?: string[];
-        sources?: { id: string; title: string; url: string }[];
-        graph?: HeirGraph | null; fileRead?: 'none' | 'ok' | 'failed'; extracted?: string;
-      };
-      setBusy(null);
-
-      if (data.fileRead === 'failed') {
-        addMsg({ role: 'agent', text: t.agent.fileFail, kind: 'error' });
-      } else if (data.fileRead === 'ok' && data.extracted) {
-        addMsg({ role: 'agent', text: `${t.agent.fileOk}\n\n${data.extracted.slice(0, 600)}` });
-      }
-
-      if (data.kind === 'reply' && typeof data.reply === 'string' && data.reply) {
-        addMsg({
-          role: 'agent',
-          kind: 'reply',
-          text: data.reply,
-          sources: data.sources,
-          followUps: data.followUps
-        });
-        return;
-      }
-
-      const g = data.graph;
-      if (g && Array.isArray(g.heirs) && g.heirs.filter((h) => h.alive).length > 0) {
-        setLastGraph(g);
-        const heirLine = g.heirs
-          .filter((h) => h.alive)
-          .map((h) => `${relName(h.rel, ur)}${h.count > 1 ? ` ×${h.count}` : ''}`)
-          .join(', ');
-        const genderLine = ur
-          ? (g.marhum.gender === 'M' ? 'مرحوم (مرد)' : 'مرحومہ (عورت)')
-          : (g.marhum.gender === 'M' ? 'Marhum (male)' : 'Marhuma (female)');
-        addMsg({
-          role: 'agent',
-          kind: 'summary',
-          text: `${t.agent.summaryHead}\n• ${genderLine}\n• ${ur ? 'ورثہ' : 'Heirs'}: ${heirLine || '—'}\n• ${ur ? 'علاقہ' : 'Area'}: ${g.jurisdiction}`
-        });
-        probesAsked.current = 0;
-      } else {
-        // follow-up loop (slot filling)
-        const probe = nextProbe(convo);
-        probesAsked.current += 1;
-        if (probe && probesAsked.current <= 4) {
-          addMsg({ role: 'agent', text: PROBES[probe][ur ? 'ur' : 'en'] });
-        } else {
-          addMsg({ role: 'agent', text: t.agent.fallbackGuided, kind: 'error' });
-        }
-      }
-    } catch {
-      setBusy(null);
-      addMsg({ role: 'agent', text: t.agent.fallbackGuided, kind: 'error' });
-    }
+  /* ————— graph summary card ————— */
+  function summaryFor(g: HeirGraph): string {
+    const heirLine = g.heirs
+      .filter((h) => h.alive)
+      .map((h) => `${relName(h.rel, ur)}${h.count > 1 ? ` ×${h.count}` : ''}`)
+      .join(', ');
+    const genderLine = ur
+      ? (g.marhum.gender === 'M' ? 'مرحوم (مرد)' : 'مرحومہ (عورت)')
+      : (g.marhum.gender === 'M' ? 'Marhum (male)' : 'Marhuma (female)');
+    return `${t.agent.summaryHead}\n• ${genderLine}\n• ${ur ? 'ورثہ' : 'Heirs'}: ${heirLine || '—'}\n• ${ur ? 'علاقہ' : 'Area'}: ${g.jurisdiction}`;
   }
 
   function confirmGraph() {
@@ -265,176 +197,489 @@ export default function AgentPage() {
   }
 
   function newChat() {
+    abortRef.current?.abort();
     setMsgs([{ role: 'agent', text: t.agent.greeting }]);
     setLastGraph(null);
-    probesAsked.current = 0;
+    setLive(null);
+    setBusy(false);
+    setPending([]);
+    setNotice('');
     try { sessionStorage.removeItem(CHAT_KEY); } catch { /* ignore */ }
   }
 
+  /* ————— send (streaming) ————— */
+  async function send(custom?: string) {
+    const text = (custom ?? input).trim();
+    const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
+    const files = pending.filter((p) => p.mime !== 'text/inlined');
+    if (!text && !inlined && files.length === 0) return;
+
+    const display = [text, inlined ? `[${pending.find((p) => p.mime === 'text/inlined')?.name ?? 'file'}]` : '']
+      .filter(Boolean).join('\n');
+    addMsg({ role: 'user', text: display, files: files.length || inlined ? pending.map((p) => p.name) : undefined });
+    setInput('');
+    setPending([]);
+    setNotice('');
+    setBusy(true);
+    setLive({ phase: 'retrieving', found: 0, flow: null, thinking: '', answer: '' });
+
+    const history = [...msgs, { role: 'user' as const, text: display }]
+      .filter((m) => m.role === 'user')
+      .slice(-12)
+      .map((m) => ({ role: m.role, text: m.text }));
+
+    let payload: PendingFile[] = [];
+    if (files.length) {
+      try {
+        payload = await Promise.all(files.slice(0, 3).map(async (f) => ({
+          name: f.name, mime: f.mime, b64: f.b64
+        })));
+      } catch { /* continue as text */ }
+    }
+
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+
+    const finish = () => {
+      setBusy(false);
+      setLive(null);
+      abortRef.current = null;
+    };
+
+    try {
+      const res = await fetch('/api/agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history, locale: ur ? 'ur' : 'en', mode, files: payload, stream: true }),
+        signal: ctrl.signal
+      });
+
+      if (res.status === 429) {
+        addMsg({ role: 'agent', kind: 'error', text: ur ? 'Bohat sawal — 1 minute ruk kar dobara bhejein.' : 'Too many messages — wait a minute and send again.' });
+        finish();
+        return;
+      }
+      if (!res.ok || !res.body) {
+        addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
+        finish();
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      let finalMsg: Msg | null = null;
+      let sawError = false;
+
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const parts = buf.split('\n\n');
+        buf = parts.pop() ?? '';
+        for (const part of parts) {
+          const line = part.split('\n').find((l) => l.startsWith('data: '));
+          if (!line) continue;
+          let ev: Record<string, unknown>;
+          try { ev = JSON.parse(line.slice(6)) as Record<string, unknown>; } catch { continue; }
+
+          if (ev.type === 'status') {
+            setLive((L) => L && {
+              ...L,
+              phase: String(ev.phase ?? L.phase),
+              found: typeof ev.found === 'number' ? ev.found : L.found,
+              flow: (ev.flow as string | null) ?? L.flow
+            });
+          } else if (ev.type === 'thinking') {
+            setLive((L) => L && { ...L, thinking: L.thinking + String(ev.delta ?? '') });
+          } else if (ev.type === 'answer') {
+            setLive((L) => L && { ...L, answer: L.answer + String(ev.delta ?? '') });
+          } else if (ev.type === 'error') {
+            sawError = true;
+          } else if (ev.type === 'done') {
+            const kind = String(ev.kind ?? 'reply');
+            const fileRead = ev.fileRead as 'none' | 'ok' | 'failed' | undefined;
+            const extracted = ev.extracted as string | undefined;
+            if (fileRead === 'failed') addMsg({ role: 'agent', kind: 'error', text: t.agent.fileFail });
+            else if (fileRead === 'ok' && extracted) addMsg({ role: 'agent', text: `${t.agent.fileOk}\n\n${extracted.slice(0, 600)}` });
+
+            if (kind === 'graph' && ev.graph) {
+              const g = ev.graph as HeirGraph;
+              setLastGraph(g);
+              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g) };
+            } else {
+              setLive((L) => {
+                const answer = (L?.answer || '').trim();
+                finalMsg = {
+                  role: 'agent',
+                  kind: 'reply',
+                  text: answer || (ev.reply as string) || t.agent.fallbackGuided,
+                  thinking: (L?.thinking || '').trim() || undefined,
+                  sources: ev.sources as Msg['sources'],
+                  followUps: ev.followUps as string[] | undefined
+                };
+                return L;
+              });
+            }
+          }
+        }
+      }
+
+      if (finalMsg) addMsg(finalMsg);
+      else if (sawError) addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
+      else {
+        // stream ended without done — keep whatever streamed
+        setLive((L) => {
+          if (L?.answer?.trim()) {
+            addMsg({ role: 'agent', kind: 'reply', text: L.answer, thinking: L.thinking || undefined });
+          } else {
+            addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
+          }
+          return L;
+        });
+      }
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') {
+        setLive((L) => {
+          if (L?.answer?.trim()) addMsg({ role: 'agent', kind: 'reply', text: L.answer, thinking: L.thinking || undefined });
+          return L;
+        });
+      } else {
+        addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
+      }
+    } finally {
+      finish();
+    }
+  }
+
+  const modeBtn = (m: ThinkMode, label: string, tip: string) => (
+    <button
+      key={m}
+      type="button"
+      onClick={() => pickMode(m)}
+      title={tip}
+      aria-pressed={mode === m}
+      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+        mode === m
+          ? 'bg-[#0f4c46] text-white'
+          : 'border border-[color:var(--line)] bg-white text-[color:var(--brand-navy)] hover:border-[#0f4c46]'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  const modeLabel = mode === 'quick' ? t.agent.modeQuick : mode === 'research' ? t.agent.modeResearch : t.agent.modeDeep;
+  const modeTip = mode === 'quick' ? t.agent.modeQuickTip : mode === 'research' ? t.agent.modeResearchTip : t.agent.modeDeepTip;
+
   return (
-    <Shell crumbs={[{ label: t.shell.home, href: '/' }, { label: t.shell.agent }]}>
+    <Shell>
       <div
-        className="relative mx-auto flex h-[calc(100vh-13rem)] max-w-2xl flex-col px-4 pt-4"
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
-        onDrop={(e) => { e.preventDefault(); setDrag(false); if (e.dataTransfer.files?.length) void addFiles(e.dataTransfer.files); }}
+        onDrop={onDrop}
+        className="relative mx-auto flex h-[calc(100dvh-7.5rem)] max-w-3xl flex-col"
       >
         {drag && (
-          <div className="pointer-events-none absolute inset-2 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#0f766e] bg-teal-50/90 text-sm font-medium text-[#0f4c46]">
-            📎 {t.agent.dropHint}
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#0f4c46] bg-[#0f4c46]/10 backdrop-blur-[1px]">
+            <span className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow">{t.agent.dropHint}</span>
           </div>
         )}
 
         {/* header */}
-        <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
-          <span className="relative">
-            <Image src="/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
-            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-green-500" aria-hidden="true" />
-          </span>
-          <div className="flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#0f766e]">{t.agent.kicker}</p>
-            <h1 className="text-sm font-semibold leading-tight">{t.agent.title}</h1>
+        <header className="flex items-center justify-between gap-3 border-b border-[color:var(--line)] bg-white/80 px-4 py-3 backdrop-blur sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Image src="/icon-192.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg shadow-sm" />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-[color:var(--brand-navy)]">{t.agent.title}</p>
+              <p className="truncate text-[11px] text-[color:var(--ink-3)]">
+                <span className="me-1 inline-flex items-center gap-1 rounded-full bg-[#0f4c46]/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0f766e]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#14b8a6]" aria-hidden />
+                  {modeLabel}
+                </span>
+                {t.agent.kicker}
+              </p>
+            </div>
           </div>
-          <button onClick={newChat} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-400 hover:text-teal-700">
+          <button
+            type="button"
+            onClick={newChat}
+            className="shrink-0 rounded-full border border-[color:var(--line)] bg-white px-3 py-1.5 text-xs font-semibold text-[color:var(--brand-navy)] transition hover:border-[#0f4c46]"
+          >
             ↻ {t.agent.newChat}
           </button>
-        </div>
+        </header>
 
-        {/* messages */}
-        <div ref={scrollRef} className="mt-3 flex-1 space-y-3 overflow-y-auto pb-2">
-          {msgs.map((m, i) => (
-            <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`flex max-w-[85%] items-start gap-2 sm:max-w-[75%] ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                {m.role === 'agent' && (
-                  <Image src="/icon-192.png" alt="" width={28} height={28} className="mt-0.5 h-7 w-7 shrink-0 rounded-lg" />
-                )}
-                <div
-                  className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                    m.role === 'user'
-                      ? 'rounded-es-sm bg-[#0f4c46] text-white'
-                      : m.kind === 'error'
-                        ? 'rounded-ss-sm border border-amber-200 bg-amber-50 text-amber-900'
-                        : m.kind === 'summary'
-                          ? 'rounded-ss-sm border-2 border-[#0f4c46]/30 bg-teal-50 text-gray-900'
-                          : 'rounded-ss-sm bg-gray-100 text-gray-800'
-                  }`}
-                >
-                  {m.files && m.files.length > 0 && (
-                    <p className="mb-1 text-xs opacity-80">📎 {m.files.join(', ')}</p>
-                  )}
-                  {m.text}
-                  {m.role === 'agent' && !!m.sources?.length && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {m.sources.map((s) => (
-                        <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer"
-                          title={`${s.title} — ${s.url}`}
-                          className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#0f4c46]/25 bg-white px-2 py-0.5 text-[10px] font-medium text-[#0f4c46] hover:border-[#0f4c46]">
-                          <span className="truncate">{s.title.slice(0, 46)}{s.title.length > 46 ? '…' : ''}</span>
-                          <span aria-hidden>↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  {m.role === 'agent' && !!m.followUps?.length && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {m.followUps.map((q) => (
-                        <button key={q} type="button" onClick={() => setInput(q)}
-                          className="rounded-full border border-[#0f4c46]/40 bg-teal-50 px-2.5 py-1 text-[11px] font-medium text-[#0f4c46] hover:bg-teal-100">
-                          {q}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {m.kind === 'summary' && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <button onClick={confirmGraph} className="rounded-lg bg-[#0f4c46] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0b3b36]">
-                        {t.agent.confirmCta}
-                      </button>
-                      <Link href="/flow" className="rounded-lg border border-[#0f4c46]/40 px-3 py-2 text-xs font-medium text-[#0f4c46] hover:bg-white">
-                        {t.agent.editCta}
-                      </Link>
-                    </div>
-                  )}
-                </div>
+        {/* messages / welcome */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+          {showWelcome ? (
+            <div className="mx-auto flex max-w-xl flex-col items-center pt-6 text-center sm:pt-12">
+              <Image src="/icon-192.png" alt="" width={72} height={72} className="h-16 w-16 rounded-2xl shadow-lg" />
+              <h1 className="mt-4 text-2xl font-bold tracking-tight text-[color:var(--brand-navy)] sm:text-3xl">{t.agent.title}</h1>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--ink-2)]">{t.agent.welcomeTag}</p>
+
+              <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
+                {t.agent.examples.map((ex) => (
+                  <button
+                    key={ex}
+                    type="button"
+                    onClick={() => { if (!busy) void send(ex); }}
+                    className="rounded-2xl border border-[color:var(--line)] bg-white px-3.5 py-3 text-start text-[13px] leading-snug text-[color:var(--ink)] shadow-sm transition hover:border-[#0f4c46] hover:shadow"
+                  >
+                    {ex}
+                  </button>
+                ))}
               </div>
+
+              <Link
+                href="/laws"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
+              >
+                📚 {t.agent.browseLaws}
+              </Link>
+
+              <p className="mt-6 text-[11px] text-[color:var(--ink-3)]">
+                {t.agent.localeNote} · {t.agent.disclaimer}
+              </p>
             </div>
-          ))}
+          ) : (
+            <div className="space-y-4">
+              {msgs.map((m, i) => (
+                <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`flex max-w-[92%] items-start gap-2 sm:max-w-[85%] ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
+                    {m.role === 'agent' && (
+                      <Image src="/icon-192.png" alt="" width={28} height={28} className="mt-1 h-7 w-7 shrink-0 rounded-lg" />
+                    )}
+                    <div
+                      className={`w-fit whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                        m.role === 'user'
+                          ? 'rounded-es-sm bg-[#0f4c46] text-white'
+                          : m.kind === 'error'
+                            ? 'rounded-ss-sm border border-amber-200 bg-amber-50 text-amber-900'
+                            : m.kind === 'summary'
+                              ? 'rounded-ss-sm border-2 border-[#0f4c46]/30 bg-teal-50 text-gray-900'
+                              : 'rounded-ss-sm border border-[color:var(--line)] bg-white text-gray-800'
+                      }`}
+                    >
+                      {m.files && m.files.length > 0 && (
+                        <p className="mb-1 text-xs opacity-70">📎 {m.files.join(', ')}</p>
+                      )}
 
-          {busy && (
-            <div className="flex justify-start">
-              <div className="flex items-center gap-2 rounded-2xl rounded-ss-sm bg-gray-100 px-4 py-3">
-                <Image src="/icon-192.png" alt="" width={24} height={24} className="h-6 w-6 rounded-md" />
-                <span className="text-xs text-gray-500">{busy === 'reading' ? t.agent.reading : t.agent.thinking}</span>
-                <span className="flex gap-1">
-                  {[0, 1, 2].map((d) => (
-                    <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-gray-400" style={{ animationDelay: `${d * 0.2}s` }} />
-                  ))}
-                </span>
-              </div>
+                      {m.thinking && (
+                        <details className="mb-2 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-2.5 py-1.5 text-[12px] text-[color:var(--ink-2)]">
+                          <summary className="cursor-pointer select-none text-[11px] font-semibold text-[#0f766e]">
+                            ✦ {t.agent.thinking}
+                          </summary>
+                          <p className="mt-1 leading-relaxed">{m.thinking}</p>
+                        </details>
+                      )}
+
+                      {m.kind === 'reply' ? <div className="space-y-1">{renderMd(m.text)}</div> : m.text}
+
+                      {m.role === 'agent' && !!m.sources?.length && (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {m.sources.map((s) => (
+                            <a
+                              key={s.id}
+                              href={s.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`${s.title} — ${s.url}`}
+                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#0f4c46]/25 bg-[#0f4c46]/5 px-2 py-0.5 text-[10px] font-medium text-[#0f4c46] hover:border-[#0f4c46]"
+                            >
+                              <span className="truncate">{s.title.slice(0, 46)}{s.title.length > 46 ? '…' : ''}</span>
+                              <span aria-hidden>↗</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      {m.role === 'agent' && !!m.followUps?.length && (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {m.followUps.map((q) => (
+                            <button
+                              key={q}
+                              type="button"
+                              onClick={() => setInput(q)}
+                              className="rounded-full border border-[#0f4c46]/40 bg-teal-50 px-2.5 py-1 text-[11px] font-medium text-[#0f4c46] transition hover:bg-teal-100"
+                            >
+                              {q}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {m.kind === 'summary' && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={confirmGraph}
+                            className="rounded-lg bg-[#0f4c46] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0b3b36]"
+                          >
+                            {t.agent.confirmCta}
+                          </button>
+                          <Link
+                            href="/flow"
+                            className="rounded-lg border border-[#0f4c46]/40 px-3 py-2 text-xs font-medium text-[#0f4c46] hover:bg-white"
+                          >
+                            {t.agent.editCta}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              {/* live streaming bubble */}
+              {live && (
+                <div className="flex justify-start">
+                  <div className="flex max-w-[92%] items-start gap-2 sm:max-w-[85%]">
+                    <Image src="/icon-192.png" alt="" width={28} height={28} className="mt-1 h-7 w-7 shrink-0 rounded-lg" />
+                    <div className="w-fit rounded-2xl rounded-ss-sm border border-[color:var(--line)] bg-white px-4 py-3 text-sm leading-relaxed text-gray-800 shadow-sm">
+                      <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#0f766e]">
+                        <span className="inline-flex items-center gap-1">
+                          <span className="inline-block h-2 w-2 animate-ping rounded-full bg-[#14b8a6]" aria-hidden />
+                          {t.agent.thinking}…
+                        </span>
+                        {live.found > 0 && (
+                          <span className="rounded-full bg-[#0f4c46]/10 px-2 py-0.5 text-[10px] text-[#0f4c46]">
+                            {t.agent.lawsChecked.replace('{n}', String(live.found))}
+                          </span>
+                        )}
+                        {live.flow && (
+                          <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] text-[#0f4c46]">
+                            {live.flow.replace(/_/g, ' ')}
+                          </span>
+                        )}
+                      </div>
+                      {live.thinking && (
+                        <p className="mb-2 rounded-lg bg-[color:var(--brand-paper)] px-2 py-1.5 text-[12px] italic text-[color:var(--ink-2)]">
+                          {live.thinking}
+                        </p>
+                      )}
+                      {live.answer ? (
+                        <div className="space-y-1">{renderMd(live.answer)}</div>
+                      ) : (
+                        <div className="flex gap-1 py-1" aria-hidden>
+                          {[0, 1, 2].map((d) => (
+                            <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#14b8a6]" style={{ animationDelay: `${d * 0.15}s` }} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
 
-        {/* suggested follow-ups (fill composer — never auto-send) */}
-        {msgs.length <= 2 && !busy && (
-          <div className="mb-2 flex flex-wrap gap-2">
-            {t.agent.chips.map((c) => (
-              <button key={c} onClick={() => setInput(c)}
-                className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800 hover:border-teal-400">
-                {c}
-              </button>
-            ))}
+        {notice && (
+          <div className="mx-4 mb-1.5 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-3 py-1.5 text-xs text-[color:var(--ink-2)] sm:mx-6">
+            {notice}
           </div>
         )}
 
         {/* composer */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-sm focus-within:border-[#0f766e]">
-          {pending.length > 0 && (
-            <div className="mb-1.5 flex flex-wrap gap-1.5 px-1">
-              {pending.map((p, i) => (
-                <span key={`${p.name}-${i}`} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-700">
-                  📎 {p.name.length > 22 ? `${p.name.slice(0, 20)}…` : p.name}
-                  <button onClick={() => setPending((prev) => prev.filter((_, j) => j !== i))} className="text-red-500 hover:text-red-600" aria-label={`${t.agent.remove} ${p.name}`}>✕</button>
-                </span>
-              ))}
-            </div>
-          )}
-          <div className="flex items-end gap-1.5">
-            <button onClick={() => fileInputRef.current?.click()} aria-label={t.agent.attach}
-              className="rounded-lg p-2.5 text-lg text-gray-500 hover:bg-gray-100 hover:text-[#0f4c46]" title={t.agent.attach}>
+        <div className="border-t border-[color:var(--line)] bg-[color:var(--brand-paper)]/95 px-4 py-3 backdrop-blur sm:px-6">
+          {/* thinking mode + pending files */}
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            <span className="me-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">
+              {ur ? 'سوچ' : 'Think'}
+            </span>
+            {modeBtn('quick', `⚡ ${t.agent.modeQuick}`, t.agent.modeQuickTip)}
+            {modeBtn('deep', `🔍 ${t.agent.modeDeep}`, t.agent.modeDeepTip)}
+            {modeBtn('research', `📚 ${t.agent.modeResearch}`, t.agent.modeResearchTip)}
+            <span className="hidden text-[10px] text-[color:var(--ink-3)] sm:inline">— {modeTip}</span>
+            {pending.map((p, i) => (
+              <span key={`${p.name}-${i}`} className="ms-auto inline-flex items-center gap-1 rounded-full border border-[color:var(--line)] bg-white px-2 py-0.5 text-[11px]">
+                📎 {p.name.slice(0, 22)}
+                <button
+                  type="button"
+                  onClick={() => setPending((prev) => prev.filter((_, j) => j !== i))}
+                  className="text-red-500 hover:text-red-600"
+                  aria-label={`${t.agent.remove} ${p.name}`}
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
+          </div>
+
+          <div className="flex items-end gap-2 rounded-3xl border border-[color:var(--line)] bg-white px-2.5 py-2 shadow-sm focus-within:border-[#0f4c46] focus-within:shadow">
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.md"
+              onChange={onFile}
+              className="sr-only"
+              aria-label={t.agent.attach}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label={t.agent.attach}
+              title={t.agent.attach}
+              className="rounded-full p-2.5 text-lg text-gray-500 transition hover:bg-gray-100 hover:text-[#0f4c46]"
+            >
               📎
             </button>
-            <input ref={fileInputRef} type="file" multiple accept="image/png,image/jpeg,image/webp,application/pdf,text/plain,text/csv,text/markdown"
-              className="hidden" onChange={(e) => { if (e.target.files?.length) void addFiles(e.target.files); e.target.value = ''; }} />
+            <label className="sr-only" htmlFor="agent-input">{t.agent.placeholder}</label>
             <textarea
-              value={input} onChange={(e) => setInput(e.target.value)} rows={1}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }}
-              placeholder={t.agent.placeholder} aria-label={t.agent.placeholder}
-              className="max-h-32 min-h-[44px] flex-1 resize-none bg-transparent px-1 py-2.5 text-sm text-gray-800 outline-none"
+              id="agent-input"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!busy) void send(); }
+              }}
+              rows={1}
+              placeholder={t.agent.placeholder}
+              className="max-h-40 min-h-[2.5rem] flex-1 resize-none bg-transparent px-1 py-2 text-sm text-[color:var(--ink)] placeholder:text-[color:var(--ink-3)] focus:outline-none"
             />
-            <button onClick={toggleMic} aria-label={t.agent.attach}
-              className={`rounded-lg p-2.5 text-lg ${listening ? 'bg-red-100 text-red-600' : 'text-gray-500 hover:bg-gray-100'}`}>
-              {listening ? '⏹' : '🎤'}
+            <button
+              type="button"
+              onClick={toggleMic}
+              aria-label={listening ? (ur ? 'Mic band karein' : 'Stop mic') : t.agent.attach}
+              aria-pressed={listening}
+              className={`rounded-full p-2.5 transition ${listening ? 'bg-red-50 text-red-600' : 'text-gray-500 hover:bg-gray-100 hover:text-[#0f4c46]'}`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
             </button>
-            <button onClick={() => void send()} disabled={busy !== null}
-              className="rounded-xl bg-[#0f4c46] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0b3b36] disabled:opacity-50">
-              → {t.agent.send}
-            </button>
+            {busy ? (
+              <button
+                type="button"
+                onClick={() => abortRef.current?.abort()}
+                aria-label={t.agent.stopGen}
+                title={t.agent.stopGen}
+                className="rounded-full bg-red-500 p-2.5 text-white transition hover:bg-red-600"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void send()}
+                aria-label={t.agent.send}
+                title={t.agent.send}
+                className="rounded-full bg-[#0f4c46] p-2.5 text-white transition hover:bg-[#0b3b36]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            )}
           </div>
-        </div>
-        <p className="mt-2 pb-3 text-center text-[11px] leading-relaxed text-gray-400">
-          {t.agent.localeNote} · {t.agent.disclaimer}
-        </p>
-      </div>
 
-      <div className="mx-auto max-w-2xl px-4 pb-6">
-        <NoticeBar tone="gray">
-          {ur ? 'Agent فائلیں (تصویر/PDF) پڑھ کر وہیں سے حقائق نکالتا ہے — آپ کی فائلیں سرور پر محفوظ نہیں ہوتیں۔'
-              : 'The agent reads attached files (photo/PDF) and extracts facts from them — your files are never stored on a server.'}
-        </NoticeBar>
-        <p className="mt-2 text-center text-xs text-gray-400">
-          <Link href="/flow" className="underline">{t.flow.title}</Link>
-        </p>
+          <p className="mt-1.5 text-center text-[10px] text-[color:var(--ink-3)]">{t.agent.disclaimer}</p>
+        </div>
       </div>
     </Shell>
   );
