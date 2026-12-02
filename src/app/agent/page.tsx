@@ -12,7 +12,14 @@ import { useLang } from '@/components/lang';
 import type { HeirGraph } from '@/engine/types';
 import { REL_LABELS } from '@/lib/labels';
 
-type Msg = { role: 'agent' | 'user'; text: string; files?: string[]; kind?: 'summary' | 'error' };
+type Msg = {
+  role: 'agent' | 'user';
+  text: string;
+  files?: string[];
+  kind?: 'summary' | 'error' | 'reply';
+  sources?: { id: string; title: string; url: string }[];
+  followUps?: string[];
+};
 type PendingFile = { name: string; mime: string; b64: string };
 
 const CHAT_KEY = 'mirashaq:agent-chat';
@@ -181,16 +188,23 @@ export default function AgentPage() {
     const convo = [...msgs.filter((m) => m.role === 'user').map((m) => m.text), display].join('\n').slice(0, 3500);
 
     try {
-      const res = await fetch('/api/parse', {
+      const res = await fetch('/api/agent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          rawTranscript: convo,
+          messages: [
+            ...msgs.filter((m) => m.role === 'user').map((m) => ({ role: m.role, text: m.text })),
+            { role: 'user', text: display }
+          ],
           locale: ur ? 'ur' : 'en',
           files: files.map((f) => ({ mime: f.mime, name: f.name, b64: f.b64 }))
         })
       });
       const data = (await res.json()) as {
+        kind?: string;
+        reply?: string;
+        followUps?: string[];
+        sources?: { id: string; title: string; url: string }[];
         graph?: HeirGraph | null; fileRead?: 'none' | 'ok' | 'failed'; extracted?: string;
       };
       setBusy(null);
@@ -199,6 +213,17 @@ export default function AgentPage() {
         addMsg({ role: 'agent', text: t.agent.fileFail, kind: 'error' });
       } else if (data.fileRead === 'ok' && data.extracted) {
         addMsg({ role: 'agent', text: `${t.agent.fileOk}\n\n${data.extracted.slice(0, 600)}` });
+      }
+
+      if (data.kind === 'reply' && typeof data.reply === 'string' && data.reply) {
+        addMsg({
+          role: 'agent',
+          kind: 'reply',
+          text: data.reply,
+          sources: data.sources,
+          followUps: data.followUps
+        });
+        return;
       }
 
       const g = data.graph;
@@ -298,6 +323,28 @@ export default function AgentPage() {
                     <p className="mb-1 text-xs opacity-80">📎 {m.files.join(', ')}</p>
                   )}
                   {m.text}
+                  {m.role === 'agent' && !!m.sources?.length && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.sources.map((s) => (
+                        <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer"
+                          title={`${s.title} — ${s.url}`}
+                          className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#0f4c46]/25 bg-white px-2 py-0.5 text-[10px] font-medium text-[#0f4c46] hover:border-[#0f4c46]">
+                          <span className="truncate">{s.title.slice(0, 46)}{s.title.length > 46 ? '…' : ''}</span>
+                          <span aria-hidden>↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  {m.role === 'agent' && !!m.followUps?.length && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.followUps.map((q) => (
+                        <button key={q} type="button" onClick={() => setInput(q)}
+                          className="rounded-full border border-[#0f4c46]/40 bg-teal-50 px-2.5 py-1 text-[11px] font-medium text-[#0f4c46] hover:bg-teal-100">
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {m.kind === 'summary' && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button onClick={confirmGraph} className="rounded-lg bg-[#0f4c46] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0b3b36]">

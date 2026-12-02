@@ -1,0 +1,419 @@
+{
+ "_meta": {
+  "builtAt": "2026-12-01",
+  "disclaimer": "Educational guidance only — not legal advice. Confirm officially before acting."
+ },
+ "flows": [
+  {
+   "id": "woman_property_punjab",
+   "title": {
+    "en": "Woman deprived of her property (Punjab)",
+    "ur": "خاتون سے جائیداد محروم (پنجاب)"
+   },
+   "triggers": {
+    "en": [
+     "property back",
+     "my property",
+     "deprived",
+     "women property",
+     "ombudsperson",
+     "took my share",
+     "not giving share"
+    ],
+    "ur": [
+     "جائیداد واپس",
+     "حق محروم",
+     "خاتون حقوق",
+     "حصہ نہیں",
+     "زبردستی"
+    ],
+    "roman": [
+     "property wapis",
+     "hak nahi mila",
+     "share nahi diya",
+     "jacdaat"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Is this property in Punjab, or another province?",
+     "How was it taken — force, fraud, pressure, or just refusal?"
+    ],
+    "ur": [
+     "جائیداد پنجاب میں ہے یا کسی اور صوبے میں؟",
+     "کیسے لی گئی — زور، دھوکہ، دباؤ، یا صرف انکار؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "File a FREE complaint with the provincial Ombudsperson — no lawyer needed. DC inquires within 15 days; order preferably within 60 days; district administration complies within 7 days.",
+     "ur": "صوبائی Ombudsperson کے پاس مفت شکایت — وکیل ضرورت نہیں۔ DC 15 دن میں تحقیق؛ ترجیحاً 60 دن میں حکم؛ ضلعی انتظام 7 دن میں پابندی۔",
+     "sourceId": "src-punjab-women-property-2021"
+    },
+    {
+     "en": "The ombudsperson can direct police and district administration to RESTORE possession of your property.",
+     "ur": "Ombudsperson پولیس اور ضلعی انتظام کو آپ کی ملکیت واپس دلانے کا حکم دے سکتا ہے۔",
+     "sourceId": "src-punjab-women-property-2021"
+    },
+    {
+     "en": "Market rent for the period of deprivation can be awarded (Punjab Act X of 2021, s.8).",
+     "ur": "محرومی کے دور کا مارکیٹ کرایہ دیا جا سکتا ہے (Punjab Act X of 2021, s.8).",
+     "sourceId": "src-legum-punjab-act"
+    },
+    {
+     "en": "The ombudsperson can act even while a civil court case is pending (Lahore High Court, PLD 2023 Lahore 711).",
+     "ur": "جب عدالت میں مقدمہ چل رہا ہو تب بھی Ombudsperson کارروائی کر سکتا ہے (LHC, PLD 2023 Lahore 711).",
+     "sourceId": "src-lhc-pld711"
+    },
+    {
+     "en": "Despite the office vacancy since May 2025, the law stands — complaints can still be filed.",
+     "ur": "مئی 2025 سے خالی پن کے باوجود قانون باقی ہے — شکایات ابھی دائر ہو سکتی ہیں۔",
+     "sourceId": "src-punjab-women-property-2021"
+    },
+    {
+     "en": "Parallel track: succession certificate → intiqal/transfer for land and bank accounts.",
+     "ur": "ہم-راستہ: جانشینی سرٹیفکیٹ → زمین اور بینک اکاؤنٹس کی منتقلی۔",
+     "sourceId": "src-act2020-nadra"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Open Haqooq",
+      "ur": "حقوق کھولیں"
+     },
+     "href": "/rights"
+    },
+    {
+     "label": {
+      "en": "Calculate her share",
+      "ur": "اپنا حصّہ نکالیں"
+     },
+     "href": "/flow"
+    }
+   ]
+  },
+  {
+   "id": "daughter_denied_share",
+   "title": {
+    "en": "Daughter not given her share",
+    "ur": "بیٹی کو اپنا حصّہ نہیں ملا"
+   },
+   "triggers": {
+    "en": [
+     "daughter share",
+     "beti share",
+     "daughter not given",
+     "gave up share",
+     "waive"
+    ],
+    "ur": [
+     "بیٹی کا حصہ",
+     "حصہ نہیں دیا",
+     "چھوڑنا پڑا",
+     "دستخط"
+    ],
+    "roman": [
+     "beti ka hak",
+     "hisa nahi mila",
+     "chhodna pada",
+     "dastkhat",
+     "hissa nahi mila",
+     "hissa",
+     "beti ka hissa"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Did anyone ask you to sign a waiver, or was it simply refused?",
+     "Is the father alive or has succession opened?"
+    ],
+    "ur": [
+     "کسی نے دستخط کے لیے کہا یا براہ راست انکار ہوا؟",
+     "والد زندہ ہیں یا وراثت کھل چکی ہے؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "If someone asks you to give up your share: you have the right to notice and be heard before any waiver is recorded. Do not sign under pressure.",
+     "ur": "اگر کوئی حصّہ چھوڑنے کو کہے: وساطت سے پہلے اطلاع اور بات کا حق آپ کو ہے۔ دباؤ میں دستخط نہ کریں۔",
+     "sourceId": "src-dawn-sc-2026"
+    },
+    {
+     "en": "Women deprived of inheritance can file a FREE complaint with the provincial ombudsperson — no lawyer needed.",
+     "ur": "جن خواتین سے وراثت محروم ہو، وہ صوبائی Ombudsperson کے پاس مفت شکایت دائر کر سکتی ہیں۔",
+     "sourceId": "src-legum-punjab-act"
+    },
+    {
+     "en": "Authorities cannot artificially delay succession processing — Supreme Court, 15 Nov 2026.",
+     "ur": "ادارے وراثت کی کارروائی مصنوعی طور پر نہیں روک سکتے — سپریم کورٹ، 15 نومبر 2026۔",
+     "sourceId": "src-dawn-sc-2026"
+    },
+    {
+     "en": "Her exact share is computed by the tested faraid engine — not by any AI.",
+     "ur": "اس کا بالکل درست حصّہ ٹیسٹ شدہ فریدی انجن نکالتا ہے — کوئی AI نہیں۔",
+     "sourceId": "src-act2020-nadra"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Calculate the share",
+      "ur": "حصّہ نکالیں"
+     },
+     "href": "/flow"
+    },
+    {
+     "label": {
+      "en": "Open Haqooq",
+      "ur": "حقوق کھولیں"
+     },
+     "href": "/rights"
+    }
+   ]
+  },
+  {
+   "id": "widow_denied",
+   "title": {
+    "en": "Widow refused her share",
+    "ur": "بیوی کو حصّہ نہیں ملا"
+   },
+   "triggers": {
+    "en": [
+     "widow",
+     "wife not given",
+     "biwi ko nahi",
+     "husband died property"
+    ],
+    "ur": [
+     "بیوی کا حصہ",
+     "شوہر کے بعد",
+     "ودیوہ",
+     "بیوی کو حصہ",
+     "کو حصہ نہیں"
+    ],
+    "roman": [
+     "biwi ka hak",
+     "shohar ke baad",
+     "bewa"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Did succession open after your husband’s death — are the children/adults there?",
+     "Was a waiver taken from you?"
+    ],
+    "ur": [
+     "شوہر کے وفات کے بعد وراثت کھلی؟ بچے/بزرگ موجود ہیں؟",
+     "آپ سے کوئی وساطت لی گئی؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "A widow’s share is a fixed faraid share — compute it exactly with the engine.",
+     "ur": "بیوی کا حصّہ فرید میں مقرر حصّہ ہے — انجن سے بالکل درست نکالیں۔",
+     "sourceId": "src-act2020-nadra"
+    },
+    {
+     "en": "Free ombudsperson complaint if property is being kept from her (no lawyer needed).",
+     "ur": "جائیداد روکی جا رہی ہو تو مفت Ombudsperson شکایت (وکیل ضرورت نہیں)۔",
+     "sourceId": "src-legum-punjab-act"
+    },
+    {
+     "en": "Notice and hearing are required before any waiver is recorded.",
+     "ur": "کسی بھی وساطت درج ہونے سے پہلے اطلاع اور سنوائی ضروری ہے۔",
+     "sourceId": "src-dawn-sc-2026"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Calculate her share",
+      "ur": "اپنا حصّہ نکالیں"
+     },
+     "href": "/flow"
+    }
+   ]
+  },
+  {
+   "id": "minor_share_guardian",
+   "title": {
+    "en": "Minor heir’s share",
+    "ur": "نابالغ وارث کا حصّہ"
+   },
+   "triggers": {
+    "en": [
+     "minor",
+     "child share",
+     "guardian",
+     "baccha share"
+    ],
+    "ur": [
+     "نابالغ",
+     "بچے کا حصہ",
+     "سرپرست"
+    ],
+    "roman": [
+     "nabalig",
+     "bachay ka hak",
+     "sarparast"
+    ]
+   },
+   "followups": {
+    "en": [
+     "How old is the child, and who is the guardian now?",
+     "Has the estate been distributed yet?"
+    ],
+    "ur": [
+     "بچے کی عمر کتنی ہے اور اس وقت سرپرست کون ہے؟",
+     "اثاثہ تقسیم ہو چکا ہے؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "A minor heir’s share cannot be released without a guardian (Guardians and Wards Act, 1890) — expect a court/guardian step before funds are disbursed.",
+     "ur": "نابالغ وارث کا حصّہ سرپرست کے بغیر جاری نہیں ہو سکتا (Guardians and Wards Act, 1890) — رقم سے پہلے عدالت/سرپرست کا مرحلہ۔",
+     "sourceId": "src-lawyer-common-problems"
+    },
+    {
+     "en": "Compute the exact share now so nobody can change it later.",
+     "ur": "ابھی بالکل درست حصّہ نکالیں تاکہ بعد میں کوئی بدلا نہ سکے۔",
+     "sourceId": "src-act2020-nadra"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Calculate share",
+      "ur": "حصّہ نکالیں"
+     },
+     "href": "/flow"
+    }
+   ]
+  },
+  {
+   "id": "overseas_heir",
+   "title": {
+    "en": "Heir living abroad",
+    "ur": "بیرونِ ملک وارث"
+   },
+   "triggers": {
+    "en": [
+     "overseas",
+     "abroad",
+     "embassy",
+     "nicop",
+     "from uk",
+     "from usa",
+     "gulf"
+    ],
+    "ur": [
+     "بیرون ملک",
+     "سفارت",
+     "NICOP"
+    ],
+    "roman": [
+     "bahar",
+     "safart khana",
+     "nicop",
+     "gulf"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Which country is the heir in, and do they have NICOP/CNIC?",
+     "Which asset needs processing — bank, land, or society?"
+    ],
+    "ur": [
+     "وارث کس ملک میں ہے اور NICOP/CNIC ہے؟",
+     "کون سا اثاثہ پروسیس ہونا ہے — بینک، زمین یا سوسائٹی؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "Embassy-attested special PoA → MoFA attestation → tehsil (community-observed route).",
+     "ur": "سفارت سے تصدیق شدہ خاص PoA → MoFA تصدیق → تہsil (نگرانی میں دیکھا گیا راستہ)۔",
+     "sourceId": "src-reddit-overseas"
+    },
+    {
+     "en": "Biometric verification via Pak ID app / Pakistani missions (required in the SFU route).",
+     "ur": "Pak ID ایپ / پاکستانی سفارت خانوں سے بائیو میٹرک تصدیق (SFU راستے میں لازمی)۔",
+     "sourceId": "src-act2020-nadra"
+    },
+    {
+     "en": "FRC proves the heir list — CNIC vs NICOP confusion is common; take the FRC.",
+     "ur": "FRC ورثہ کی فہرست ثابت کرتا ہے — CNIC اور NICOP کی الجھن عام ہے؛ FRC ساتھ رکھیں۔",
+     "sourceId": "src-reddit-frc"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Open overseas guide",
+      "ur": "بیرونِ ملک رہنمائی"
+     },
+     "href": "/guides/overseas"
+    }
+   ]
+  },
+  {
+   "id": "bank_denied",
+   "title": {
+    "en": "Bank refusing to release funds",
+    "ur": "بینک رقم نہیں دے رہا"
+   },
+   "triggers": {
+    "en": [
+     "bank not releasing",
+     "bank account died",
+     "locker",
+     "bank refused",
+     "bank nahi",
+     "bank is not releasing",
+     "not releasing"
+    ],
+    "ur": [
+     "بینک نہیں دے رہا",
+     "لاکر",
+     "اکاؤنٹ بند"
+    ],
+    "roman": [
+     "bank nahi de raha",
+     "locker",
+     "account band"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Do you already have a Succession Certificate or LoA?",
+     "Is the account single-name or joint?"
+    ],
+    "ur": [
+     "کیا جاویدانی سرٹیفکیٹ یا LoA پہلے سے ہے؟",
+     "اکاؤنٹ تنہا یا مشترک ہے؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "Banks release balances and locker contents only against a succession certificate (or court order).",
+     "ur": "بینک بیلنس اور لاکر صرف جاویدانی سرٹیفکیٹ (یا عدالتی حکم) کے خلاف دیتا ہے۔",
+     "sourceId": "src-act2020-nadra"
+    },
+    {
+     "en": "Route: Succession Certificate → present SC + ID to the institution → access/transfer as directed.",
+     "ur": "راستہ: جاویدانی سرٹیفکیٹ → ادارے میں SC + شناختی کارڈ → ہدایت کے مطابق رسائی۔",
+     "sourceId": "src-act2020-nadra"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Open bank guide",
+      "ur": "بینک رہنمائی"
+     },
+     "href": "/guides/bank-sc"
+    }
+   ]
+  }
+ ]
+}

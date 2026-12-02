@@ -1,0 +1,255 @@
+{
+ "_meta": {
+  "builtAt": "2026-12-01",
+  "disclaimer": "These blueprints explain the SHAPE of common Pakistani documents for learning only — not legal advice, not a drafted document. Confirm the current official format before filing."
+ },
+ "kinds": [
+  {
+   "id": "legal_notice",
+   "title": {
+    "en": "Legal Notice",
+    "ur": "قانونی نوٹس"
+   },
+   "fields": [
+    {
+     "name": "Parties",
+     "purpose": {
+      "en": "Who sends it and who receives it (full names, addresses).",
+      "ur": "بھیجنے والا اور وصول کنندہ (پورے نام، پتے)۔"
+     }
+    },
+    {
+     "name": "Facts",
+     "purpose": {
+      "en": "What happened, in dated order — short numbered paragraphs.",
+      "ur": "کیا ہوا، تاریخوں کے ساتھ — مختصر نمبرڈ پیراگراف۔"
+     }
+    },
+    {
+     "name": "Legal grounds",
+     "purpose": {
+      "en": "Which law/contract right is being invoked (with section if any).",
+      "ur": "کون سا قانون/حق استعمال ہو رہا ہے (سیکشن کے ساتھ)۔"
+     }
+    },
+    {
+     "name": "Demand",
+     "purpose": {
+      "en": "Exactly what must be done and by when (commonly 7–15 days — confirm).",
+      "ur": "بالکل کیا کرنا ہے اور کب تک (عام طور پر 7–15 دن — تصدیق کریں)۔"
+     }
+    },
+    {
+     "name": "Sender block",
+     "purpose": {
+      "en": "Advocate name, stamp, and registered-post dispatch details.",
+      "ur": "وکیل کا نام، اسٹامپ، رجسٹرڈ ڈاک کی تفصیل۔"
+     }
+    }
+   ],
+   "usedFor": {
+    "en": "Demanding payment, possession, or correction before going to court.",
+    "ur": "عدالت جانے سے پہلے ادائیگی، قبضہ یا درستگی کا مطالبہ۔"
+   }
+  },
+  {
+   "id": "ombudsperson_complaint",
+   "title": {
+    "en": "Ombudsperson Complaint (Women’s Property, Act X of 2021)",
+    "ur": "Ombudsperson شکایت (خواتین کی جائیداد، Act X of 2021)"
+   },
+   "fields": [
+    {
+     "name": "Complainant",
+     "purpose": {
+      "en": "The woman deprived — name, contact; CNIC stays out of our tool.",
+      "ur": "محروم خاتون — نام، رابطہ؛ ہمارے آلہ میں CNIC نہیں رکھا جاتا۔"
+     }
+    },
+    {
+     "name": "Property details",
+     "purpose": {
+      "en": "What property, where, and since when it is withheld.",
+      "ur": "کون سی جائیداد، کہاں، اور کب سے روکی جا رہی ہے۔"
+     }
+    },
+    {
+     "name": "How deprived",
+     "purpose": {
+      "en": "Force, coercion, fraud, harassment, or refusal — with dates.",
+      "ur": "زور، دباؤ، دھوکہ، ہراسانی یا انکار — تاریخوں کے ساتھ۔"
+     }
+    },
+    {
+     "name": "Relief sought",
+     "purpose": {
+      "en": "Restore possession, cancel illegal transfer, market rent.",
+      "ur": "قبضہ واپس، غیر قانونی منتقلی منسوخ، مارکیٹ کرایہ۔"
+     }
+    },
+    {
+     "name": "Verification",
+     "purpose": {
+      "en": "Signed statement that the facts are true.",
+      "ur": "تصدیق کہ حقائق سچ ہیں۔"
+     }
+    }
+   ],
+   "usedFor": {
+    "en": "FREE complaint to Ombudsperson Punjab — DC inquiry 15 days, order preferably 60 days.",
+    "ur": "Ombudsperson Punjab کو مفت شکایت — DC تحقیق 15 دن، حکم ترجیحاً 60 دن۔"
+   }
+  },
+  {
+   "id": "succession_petition",
+   "title": {
+    "en": "Succession Petition / SC application",
+    "ur": "وراثتی درخواست / SC اپلیکیشن"
+   },
+   "fields": [
+    {
+     "name": "Cause title",
+     "purpose": {
+      "en": "Court/authority name, case number area.",
+      "ur": "عدالت/ادارہ کا نام، مقدمہ نمبر کا حصہ۔"
+     }
+    },
+    {
+     "name": "Heirs",
+     "purpose": {
+      "en": "All legal heirs with relationship and CNIC status.",
+      "ur": "تمام قانونی وارث تعلق اور CNIC حیثیت کے ساتھ۔"
+     }
+    },
+    {
+     "name": "Death fact",
+     "purpose": {
+      "en": "Date of death + death certificate reference.",
+      "ur": "وفات کی تاریخ + شہادت نامہ حوالہ۔"
+     }
+    },
+    {
+     "name": "Estate schedule",
+     "purpose": {
+      "en": "Assets list with values where known.",
+      "ur": "اثاثوں کی فہرست، جہاں معلوم ہو قیمت کے ساتھ۔"
+     }
+    },
+    {
+     "name": "Prayer",
+     "purpose": {
+      "en": "What the court is asked to order (certificate/LoA).",
+      "ur": "عدالت سے کیا حکم چاہیے (سرٹیفکیٹ/LoA)۔"
+     }
+    },
+    {
+     "name": "Verification",
+     "purpose": {
+      "en": "Oath/affidavit that contents are true.",
+      "ur": "قسم/ affidہویت کہ محتوا سچ ہے۔"
+     }
+    }
+   ],
+   "usedFor": {
+    "en": "Getting the Succession Certificate or Letter of Administration.",
+    "ur": "جاویدانی سرٹیفکیٹ یا خطِ مجازت حاصل کرنا۔"
+   }
+  },
+  {
+   "id": "affidavit",
+   "title": {
+    "en": "Affidavit",
+    "ur": "قسم نامہ / affidہویت"
+   },
+   "fields": [
+    {
+     "name": "Deponent",
+     "purpose": {
+      "en": "Who is swearing — name, father/husband, address.",
+      "ur": "قسم دہندہ — نام، والد/شوہر، پتہ۔"
+     }
+    },
+    {
+     "name": "Solemn affirmation",
+     "purpose": {
+      "en": "Standard opening: “I solemnly affirm and declare…”.",
+      "ur": "معیاری آغاز: “میں قسم کے ساتھ اعلان کرتا ہوں…”۔"
+     }
+    },
+    {
+     "name": "Numbered facts",
+     "purpose": {
+      "en": "Each fact in its own numbered paragraph.",
+      "ur": "ہر حقائق الگ نمبرڈ پیراگراف میں۔"
+     }
+    },
+    {
+     "name": "Verification",
+     "purpose": {
+      "en": "“True to the best of my knowledge and belief”.",
+      "ur": "“میری علم اور یقین کے مطابق سچ”۔"
+     }
+    },
+    {
+     "name": "Before oath",
+     "purpose": {
+      "en": "Signed before an oath commissioner/first class magistrate.",
+      "ur": "قسم کمیشنر/پہلے درجے کے میجسٹریٹ کے سامنے دستخط۔"
+     }
+    }
+   ],
+   "usedFor": {
+    "en": "Supporting any application where facts must be sworn.",
+    "ur": "کسی بھی درخواست میں جہاں حقائق کی قسم ضروری ہو۔"
+   }
+  },
+  {
+   "id": "intiqal_file",
+   "title": {
+    "en": "Intiqal (land mutation) file",
+    "ur": "انتقال (زمین کی منتقلی) فائل"
+   },
+   "fields": [
+    {
+     "name": "Application",
+     "purpose": {
+      "en": "Mutation application at the relevant revenue office.",
+      "ur": "تعلقہ محکمہ جائیداد میں منتقلی درخواست۔"
+     }
+    },
+    {
+     "name": "5 documents",
+     "purpose": {
+      "en": "The PLRA/pakera document set for mutation.",
+      "ur": "PLRA/پکیرہ کی منتقلی دستاویزیں۔"
+     }
+    },
+    {
+     "name": "Heir proof",
+     "purpose": {
+      "en": "Succession documents / SC where required for other assets.",
+      "ur": "وراثتی دستاویزیں / جہاں ضروری SC۔"
+     }
+    },
+    {
+     "name": "Verification",
+     "purpose": {
+      "en": "Patwari/AC verification and publication/notice.",
+      "ur": "پٹواری/AC تصدیق اور اعلان/نوٹس۔"
+     }
+    },
+    {
+     "name": "Tehsil order",
+     "purpose": {
+      "en": "Order entered in the record of rights.",
+      "ur": "تہsil حکم، حقِ ملکیت ریکارڈ میں درج۔"
+     }
+    }
+   ],
+   "usedFor": {
+    "en": "Transferring land ownership after death (Punjab).",
+    "ur": "وفات کے بعد زمین کی منتقلی (پنجاب)۔"
+   }
+  }
+ ]
+}

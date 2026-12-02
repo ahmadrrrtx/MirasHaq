@@ -256,3 +256,29 @@ _Updated: 1 Dec 2026 (night) · ED_
   intiqal file blueprints (LC+CL, educational shape-not-draft, disclaimers).
 - Design: impeccable critique+polish+harden on /agent,/ ,/report (client focus), chat v2 citation
   chips + cards + RTL audit; gates + cut order in plan §5-6.
+
+### 017 — 2026-12-01 · Agent v2 ships: verified corpus + /api/agent grounded chat (plan §6 DO–1..8)
+- D1 DOWNLOADED + SHA-256 hashed (research/datasets/, CC-BY-4.0): MFLO 1961 (11 rows),
+  Transfer of Property (124), Limitation (28), PPC (502) + Legal_QA eval (78) → registered as
+  src-dataset-paklaw (sources 14→15); docs/datasets-verified.md = evidence + D2 exists/not-fetched,
+  D3–D6 pending, ombudsperson.punjab.gov.pk unreachable (TLS EOF ×2) — Act X facts ship ONLY from
+  already-LC'd knowledge sources.
+- **LC red line held**: D1 PPC has NO 498-A/498-C text (verified 0 rows) → press figures stay
+  unshipped; system prompt + agent-corpus test forbid citing them until official text is read.
+- Corpus built (scripts/build-agent-corpus.py): knowledge/statutes-index.json (663 unique
+  sections, server-only — zero client-bundle growth), agent-flows.json (6 flows, every sourceId
+  asserted against sources.json), doc-anatomy.json (5 kinds, shape-only + disclaimers).
+- /api/agent (new): deterministic middleware retrieval (BM25-lite top-3 ALWAYS injected) →
+  rights-flow/anatomy injection → priority fix (flow answers beat fact-parsing so "beti ko hissa
+  nahi mila" returns rights steps, not a graph) → temp-0 JSON answer (Gemini 429-quota → Groq
+  openai/gpt-oss-120b fallback → offline bilingual templates; forced citations from allowed
+  sourceIds) + facts path still → parseWithChain engine (never LLM math) + files[] via shared
+  lib/llm/vision.ts + rate limit 10/min.
+- /agent page: now POSTs /api/agent — reply bubbles carry source chips (↗) + follow-up chips
+  (fill, never auto-send); graph summary/confirm + probe fallback preserved; session restore kept.
+- Smoke (live): daughter-property Q → flow reply+3 sources+2 followups (groq) · facts → graph
+  (wife+3daughters) · anatomy Q → 5-part answer · rate limit 429 at #10 · Gemini direct = 429
+  quota (fallback path engaged; not a code issue).
+- Gates: 257/257 (+14 agent-corpus incl. 498-absence guard) · tsc · lint 0 errors · build 29
+  pages (/api/agent live, client JS unchanged) · dev :3000 re-up (mirashaq-portal-dev-f61fa403).
+- Note: a runaway `next build` wedged the sandbox ~18 min (killed, .next cleaned, rebuilt 34s).

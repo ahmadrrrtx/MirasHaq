@@ -20,3 +20,6 @@ coverage/
 # tooling
 .DS_Store
 .cache/
+
+# raw dataset downloads (hashes + rows documented in docs/datasets-verified.md)
+research/datasets/

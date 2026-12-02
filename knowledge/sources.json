@@ -123,6 +123,14 @@
       "fetchedAt": "2026-12-01",
       "confidence": "medium",
       "note": "community-observed workaround"
+    },
+    {
+      "id": "src-dataset-paklaw",
+      "publisher": "Hugging Face · heyIamUmair (CC-BY-4.0)",
+      "title": "Pakistani Law Dataset — structured family/property acts (MFLO 1961, Transfer of Property, Limitation, PPC)",
+      "url": "https://huggingface.co/datasets/heyIamUmair/pakistani-law-family-criminal-property",
+      "fetchedAt": "2026-12-01",
+      "confidence": "high"
     }
   ]
 }
