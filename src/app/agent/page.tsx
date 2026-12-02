@@ -11,6 +11,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Shell } from '@/components/shell';
 import { useLang } from '@/components/lang';
+import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu } from '@/components/icons';
+import { DocCard } from '@/components/doc-card';
+import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
 import { REL_LABELS } from '@/lib/labels';
 import type { HeirGraph } from '@/engine/types';
 
@@ -57,64 +60,6 @@ function renderMd(text: string): ReactNode[] {
   });
 }
 
-type DocLabels = { badge: string; copy: string; copied: string; download: string; slots: (n: number) => string };
-
-/* Ready-to-send application document card — plan-agent-application §3 */
-function DocCard({ text, title, processNote, disclaimer, missingCount, streaming, labels }: {
-  text: string;
-  title: string;
-  processNote: string;
-  disclaimer: string;
-  missingCount: number;
-  streaming?: boolean;
-  labels: DocLabels;
-}) {
-  const [copied, setCopied] = useState(false);
-  const parts = text.split(/\[___\]/);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch { /* clipboard denied */ }
-  };
-  const download = () => {
-    try {
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'mirashaq-application.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch { /* ignore */ }
-  };
-  return (
-    <div className="doccard">
-      <div className="dc-head">
-        <span className="dc-badge">{labels.badge}</span>
-        {title && <span className="dc-title">{title}</span>}
-        {streaming && <span className="dc-live" aria-hidden>●</span>}
-      </div>
-      <div className="dc-paper">
-        {parts.map((seg, i) => (
-          <span key={i}>
-            {i > 0 && <span className="mh-slot">[___]</span>}
-            {seg}
-          </span>
-        ))}
-      </div>
-      {missingCount > 0 && <p className="dc-slots">{labels.slots(missingCount)}</p>}
-      {processNote && <p className="dc-note">{processNote}</p>}
-      <div className="dc-actions">
-        <button type="button" onClick={() => void copy()} className="dc-btn">{copied ? labels.copied : labels.copy}</button>
-        <button type="button" onClick={download} className="dc-btn ghost">{labels.download}</button>
-      </div>
-      {disclaimer && <p className="dc-disc">{disclaimer}</p>}
-    </div>
-  );
-}
-
 export default function AgentPage() {
   const router = useRouter();
   const { t, lang } = useLang();
@@ -131,6 +76,14 @@ export default function AgentPage() {
   const [listening, setListening] = useState(false);
   const [notice, setNotice] = useState('');
   const [draftDoc, setDraftDoc] = useState(false); // server marked this turn as a document draft
+  const [artifacts, setArtifacts] = useState<Artifact[]>([]);
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [drawer, setDrawer] = useState<Artifact | null>(null);
+  const [sideOpen, setSideOpen] = useState(false);
+  const [atBottom, setAtBottom] = useState(true);
+  const [micOk, setMicOk] = useState(true);
+  const atBottomRef = useRef(true);
+  const firstUserRef = useRef('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<{ start(): void; stop(): void; onresult: unknown; onerror: unknown; onend: unknown } | null>(null);
@@ -147,13 +100,34 @@ export default function AgentPage() {
     } catch { /* default deep */ }
     // Fresh chat every open (plan-agent-application §3): greet anew, no thread restore.
     setMsgs([{ role: 'agent', text: t.agent.greeting }]);
+    setArtifacts(loadArtifacts());
+    setThreads(loadThreads());
+    try {
+      const w = window as unknown as Record<string, unknown>;
+      setMicOk('SpeechRecognition' in w || 'webkitSpeechRecognition' in w);
+    } catch { setMicOk(false); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(msgs.slice(-20))); } catch { /* quota */ }
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+    // Programmatic auto-scroll (plan-agent-product §3): instant, but never yank
+    // the view when the user has scrolled up reading history.
+    if (atBottomRef.current) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'auto' });
   }, [msgs, busy, live]);
+
+  function onMsgScroll(e: React.UIEvent<HTMLDivElement>) {
+    const el = e.currentTarget;
+    const at = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    atBottomRef.current = at;
+    setAtBottom(at);
+  }
+
+  function jumpLatest() {
+    atBottomRef.current = true;
+    setAtBottom(true);
+    requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'auto' }));
+  }
 
   const addMsg = useCallback((m: Msg) => setMsgs((prev) => [...prev, m]), []);
 
@@ -189,7 +163,7 @@ export default function AgentPage() {
       const p = await fileToPending(f);
       if (p) out.push(p);
     }
-    if (!out.length) { setNotice(ur ? 'Sirf image/PDF/txt (≤2MB) chalein.' : 'Only image/PDF/txt up to 2MB.'); return; }
+    if (!out.length) { setNotice(lang === 'en' ? 'Only image/PDF/txt up to 2MB.' : lang === 'ur' ? 'صرف image/PDF/txt (≤2MB) چلیں۔' : 'Sirf image/PDF/txt (≤2MB) chalein.'); return; }
     setNotice('');
     setPending((prev) => [...prev, ...out].slice(0, 3));
   }
@@ -206,27 +180,68 @@ export default function AgentPage() {
   }
 
   /* ————— mic ————— */
+  function langChain(): string[] {
+    // Explicit BCP-47 chain with fallbacks (MDN: language-not-supported is common
+    // for ur-PK / en-PK — step down instead of dying).
+    if (lang === 'ur') return ['ur-PK', 'ur-IN', 'ur'];
+    if (lang === 'roman') return ['ur-PK', 'ur-IN', 'ur', 'en-PK', 'en-GB', 'en-US', 'en'];
+    return ['en-PK', 'en-GB', 'en-US', 'en'];
+  }
+
   function toggleMic() {
-    if (typeof window === 'undefined') return;
-    const w = window as unknown as { SpeechRecognition?: new () => never; webkitSpeechRecognition?: new () => never };
-    const Ctor = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as
-      | (new () => { lang: string; interimResults: boolean; continuous: boolean; onresult: (e: { results: { 0: { 0: { transcript: string } } } }) => void; onerror: () => void; onend: () => void; start(): void; stop(): void })
-      | undefined;
-    if (!Ctor) { setNotice(t.home.micHear); return; }
-    if (listening) { recRef.current?.stop(); return; }
-    const rec = new Ctor();
-    rec.lang = ur ? 'ur-PK' : 'en-PK';
-    rec.interimResults = false;
-    rec.continuous = false;
-    rec.onresult = (e) => {
-      const x = e.results?.[0]?.[0]?.transcript ?? '';
-      if (x) setInput((prev) => (prev ? `${prev} ${x}` : x));
+    if (!micOk) { setNotice(t.agent.micUnsupported); return; }
+    if (listening) { try { recRef.current?.stop(); } catch { /* noop */ } return; }
+    startMic(langChain());
+  }
+
+  function startMic(chain: string[]) {
+    type SR = {
+      lang: string; interimResults: boolean; maxAlternatives: number;
+      onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript?: string }>> }) => void) | null;
+      onerror: ((e: { error?: string }) => void) | null;
+      onend: (() => void) | null;
+      start(): void; stop(): void;
     };
-    rec.onerror = () => { setListening(false); setNotice(t.home.micHear); };
+    const w = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
+    const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!Ctor || chain.length === 0) {
+      setNotice(chain.length === 0 ? t.agent.micGeneric : t.agent.micUnsupported);
+      setListening(false);
+      return;
+    }
+    const rec = new Ctor();
+    rec.lang = chain[0];
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      const r = e.results?.[0]?.[0];
+      if (r?.transcript) setInput((v) => (v ? v + ' ' : '') + r.transcript);
+      setNotice('');
+    };
+    rec.onerror = (e) => {
+      const code = e?.error ?? '';
+      if (code === 'language-not-supported' || code === 'language-unavailable') {
+        const rest = chain.slice(1);
+        if (rest.length > 0) { try { rec.stop(); } catch { /* noop */ } startMic(rest); return; }
+        setNotice(t.agent.micGeneric);
+        return;
+      }
+      setNotice(
+        code === 'not-allowed' || code === 'service-not-allowed' ? t.agent.micPermission
+        : code === 'no-speech' ? t.agent.micNoSpeech
+        : code === 'network' ? t.agent.micNetwork
+        : t.agent.micGeneric
+      );
+    };
     rec.onend = () => setListening(false);
-    rec.start();
-    setListening(true);
-    recRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+      recRef.current = rec;
+    } catch {
+      setNotice(t.agent.micGeneric);
+      setListening(false);
+    }
   }
 
   /* ————— graph summary card ————— */
@@ -235,10 +250,14 @@ export default function AgentPage() {
       .filter((h) => h.alive)
       .map((h) => `${relName(h.rel, ur)}${h.count > 1 ? ` ×${h.count}` : ''}`)
       .join(', ');
-    const genderLine = ur
+    const genderLine = lang === 'ur'
       ? (g.marhum.gender === 'M' ? 'مرحوم (مرد)' : 'مرحومہ (عورت)')
-      : (g.marhum.gender === 'M' ? 'Marhum (male)' : 'Marhuma (female)');
-    return `${t.agent.summaryHead}\n• ${genderLine}\n• ${ur ? 'ورثہ' : 'Heirs'}: ${heirLine || '—'}\n• ${ur ? 'علاقہ' : 'Area'}: ${g.jurisdiction}`;
+      : lang === 'roman'
+        ? (g.marhum.gender === 'M' ? 'Marhum (mard)' : 'Marhuma (aurat)')
+        : (g.marhum.gender === 'M' ? 'Marhum (male)' : 'Marhuma (female)');
+    const heirsLabel = lang === 'ur' ? 'ورثہ' : lang === 'roman' ? 'Waris' : 'Heirs';
+    const areaLabel = lang === 'ur' ? 'علاقہ' : lang === 'roman' ? 'Ilaqa' : 'Area';
+    return `${t.agent.summaryHead}\n• ${genderLine}\n• ${heirsLabel}: ${heirLine || '—'}\n• ${areaLabel}: ${g.jurisdiction}`;
   }
 
   function confirmGraph() {
@@ -249,6 +268,8 @@ export default function AgentPage() {
 
   function newChat() {
     abortRef.current?.abort();
+    if (firstUserRef.current) setThreads((prev) => pushThread(prev, firstUserRef.current, msgs));
+    firstUserRef.current = '';
     setMsgs([{ role: 'agent', text: t.agent.greeting }]);
     setLastGraph(null);
     setLive(null);
@@ -262,6 +283,7 @@ export default function AgentPage() {
   /* ————— send (streaming) ————— */
   async function send(custom?: string) {
     const text = (custom ?? input).trim();
+    if (!firstUserRef.current && text) firstUserRef.current = text.slice(0, 60);
     const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
     const files = pending.filter((p) => p.mime !== 'text/inlined');
     if (!text && !inlined && files.length === 0) return;
@@ -269,6 +291,7 @@ export default function AgentPage() {
     const display = [text, inlined ? `[${pending.find((p) => p.mime === 'text/inlined')?.name ?? 'file'}]` : '']
       .filter(Boolean).join('\n');
     addMsg({ role: 'user', text: display, files: files.length || inlined ? pending.map((p) => p.name) : undefined });
+    setThreads((prev) => pushThread(prev, firstUserRef.current, [...msgs, { role: 'user', text: display }]));
     setInput('');
     setPending([]);
     setNotice('');
@@ -303,12 +326,12 @@ export default function AgentPage() {
       const res = await fetch('/api/agent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history, locale: ur ? 'ur' : 'en', mode, files: payload, stream: true }),
+        body: JSON.stringify({ messages: history, locale: lang, mode, files: payload, stream: true }),
         signal: ctrl.signal
       });
 
       if (res.status === 429) {
-        addMsg({ role: 'agent', kind: 'error', text: ur ? 'Bohat sawal — 1 minute ruk kar dobara bhejein.' : 'Too many messages — wait a minute and send again.' });
+        addMsg({ role: 'agent', kind: 'error', text: lang === 'en' ? 'Too many messages — wait a minute and send again.' : lang === 'ur' ? 'بہت سوال — 1 منٹ رک کر دوبارہ بھیجیں۔' : 'Bohat sawal — 1 minute ruk kar dobara bhejein.' });
         finish();
         return;
       }
@@ -388,7 +411,13 @@ export default function AgentPage() {
         }
       }
 
-      if (finalMsg) addMsg(finalMsg);
+      if (finalMsg) {
+        addMsg(finalMsg);
+        if (finalMsg.kind === 'draft' && finalMsg.draft) {
+          setArtifacts((prev) => addArtifact(prev, { title: finalMsg!.draft!.title, kind: 'draft', body: finalMsg!.text }));
+          setNotice(t.agent.artifactSaved);
+        }
+      }
       else if (sawError) addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
       else {
         // stream ended without done — keep whatever streamed
@@ -415,7 +444,7 @@ export default function AgentPage() {
     }
   }
 
-  const modeBtn = (m: ThinkMode, label: string, tip: string) => (
+  const modeBtn = (m: ThinkMode, icon: ReactNode, label: string, tip: string) => (
     <button
       key={m}
       type="button"
@@ -428,20 +457,110 @@ export default function AgentPage() {
           : 'border border-[color:var(--line)] bg-white text-[color:var(--brand-navy)] hover:border-[#0f4c46]'
       }`}
     >
-      {label}
+      <span className="inline-flex items-center gap-1">{icon}{label}</span>
     </button>
   );
 
   const modeLabel = mode === 'quick' ? t.agent.modeQuick : mode === 'research' ? t.agent.modeResearch : t.agent.modeDeep;
   const modeTip = mode === 'quick' ? t.agent.modeQuickTip : mode === 'research' ? t.agent.modeResearchTip : t.agent.modeDeepTip;
 
+  const sidebar = (
+    <div className="flex h-full flex-col gap-3 overflow-y-auto p-3">
+      <button
+        type="button"
+        onClick={newChat}
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0f4c46] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#0b3b36]"
+      >
+        <IconRefresh width={14} height={14} /> {t.agent.newChat}
+      </button>
+
+      <section>
+        <h2 className="mb-1 px-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{t.agent.chats}</h2>
+        <div className="space-y-0.5">
+          {threads.length === 0 && <p className="px-1 text-[11px] text-[color:var(--ink-3)]">—</p>}
+          {threads.map((th) => (
+            <button
+              key={th.id}
+              type="button"
+              onClick={() => {
+                setMsgs(th.msgs as Msg[]);
+                firstUserRef.current = th.title;
+                setSideOpen(false);
+                atBottomRef.current = true;
+                setAtBottom(true);
+              }}
+              className="block w-full truncate rounded-lg px-2 py-1.5 text-start text-xs text-[color:var(--ink-2)] transition hover:bg-[color:var(--brand-paper)]"
+            >
+              {th.title}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 px-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{t.agent.artifacts}</h2>
+        {artifacts.length === 0 ? (
+          <p className="px-1 text-[11px] leading-relaxed text-[color:var(--ink-3)]">{t.agent.artifactEmpty}</p>
+        ) : (
+          <div className="space-y-0.5">
+            {artifacts.map((a) => (
+              <div key={a.id} className="group flex items-center gap-1 rounded-lg px-1 transition hover:bg-[color:var(--brand-paper)]">
+                <button
+                  type="button"
+                  onClick={() => { setDrawer(a); setSideOpen(false); }}
+                  className="min-w-0 flex-1 truncate rounded-lg px-1 py-1.5 text-start text-xs text-[color:var(--ink-2)]"
+                >
+                  <span className="me-1 rounded bg-[#0f4c46]/10 px-1 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#0f766e]">
+                    {a.kind === 'draft' ? t.agent.draftBadge : 'DOC'}
+                  </span>
+                  {a.title}
+                </button>
+                <button
+                  type="button"
+                  aria-label={t.agent.artifactDelete}
+                  onClick={() => setArtifacts((prev) => removeArtifact(prev, a.id))}
+                  className="hidden shrink-0 rounded p-1 text-[color:var(--ink-3)] transition hover:text-red-600 group-hover:block"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-1 px-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{t.agent.resources}</h2>
+        <nav className="space-y-0.5">
+          {([['/laws', t.shell.laws], ['/sources', t.shell.sources], ['/rights', t.shell.rights], ['/guides', t.shell.guides], ['/disclaimer', t.shell.c1]] as const).map(([href, label]) => (
+            <Link key={href} href={href} className="block rounded-lg px-2 py-1.5 text-xs text-[color:var(--ink-2)] transition hover:bg-[color:var(--brand-paper)]">
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </section>
+    </div>
+  );
+
   return (
     <Shell>
+      <div className="mx-auto flex h-[calc(100dvh-7.5rem)] w-full max-w-6xl">
+        <aside className="hidden w-60 shrink-0 border-e border-[color:var(--line)] bg-white lg:block">
+          {sidebar}
+        </aside>
+        {sideOpen && (
+          <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setSideOpen(false)} aria-hidden />
+        )}
+        <aside
+          className={`fixed inset-y-0 left-0 z-50 w-64 border-e border-[color:var(--line)] bg-white shadow-xl transition-transform lg:hidden ${sideOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        >
+          {sidebar}
+        </aside>
       <div
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={onDrop}
-        className="relative mx-auto flex h-[calc(100dvh-7.5rem)] max-w-3xl flex-col"
+        className="relative flex min-w-0 flex-1 flex-col"
       >
         {drag && (
           <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#0f4c46] bg-[#0f4c46]/10 backdrop-blur-[1px]">
@@ -464,17 +583,27 @@ export default function AgentPage() {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={newChat}
-            className="shrink-0 rounded-full border border-[color:var(--line)] bg-white px-3 py-1.5 text-xs font-semibold text-[color:var(--brand-navy)] transition hover:border-[#0f4c46]"
-          >
-            ↻ {t.agent.newChat}
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSideOpen((v) => !v)}
+              aria-label={t.agent.chats}
+              className="rounded-full border border-[color:var(--line)] bg-white p-2 text-[color:var(--brand-navy)] transition hover:border-[#0f4c46] lg:hidden"
+            >
+              <IconMenu />
+            </button>
+            <button
+              type="button"
+              onClick={newChat}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] bg-white px-3 py-1.5 text-xs font-semibold text-[color:var(--brand-navy)] transition hover:border-[#0f4c46]"
+            >
+              <IconRefresh width={14} height={14} /> {t.agent.newChat}
+            </button>
+          </div>
         </header>
 
         {/* messages / welcome */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+        <div ref={scrollRef} onScroll={onMsgScroll} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {showWelcome ? (
             <div className="mx-auto flex max-w-xl flex-col items-center pt-6 text-center sm:pt-12">
               <Image src="/icon-192.png" alt="" width={72} height={72} className="h-16 w-16 rounded-2xl shadow-lg" />
@@ -498,7 +627,7 @@ export default function AgentPage() {
                 href="/laws"
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
               >
-                📚 {t.agent.browseLaws}
+                <IconBook width={15} height={15} /> {t.agent.browseLaws}
               </Link>
 
               <p className="mt-6 text-[11px] text-[color:var(--ink-3)]">
@@ -525,7 +654,7 @@ export default function AgentPage() {
                       }`}
                     >
                       {m.files && m.files.length > 0 && (
-                        <p className="mb-1 text-xs opacity-70">📎 {m.files.join(', ')}</p>
+                        <p className="mb-1 inline-flex items-center gap-1 text-xs opacity-70"><IconClip width={12} height={12} /> {m.files.join(', ')}</p>
                       )}
 
                       {m.kind === 'draft' && m.draft ? (
@@ -542,7 +671,7 @@ export default function AgentPage() {
                       {m.thinking && (
                         <details className="mb-2 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-2.5 py-1.5 text-[12px] text-[color:var(--ink-2)]">
                           <summary className="cursor-pointer select-none text-[11px] font-semibold text-[#0f766e]">
-                            ✦ {t.agent.thinking}
+                            <IconSpark width={11} height={11} /> {t.agent.thinking}
                           </summary>
                           <p className="mt-1 leading-relaxed">{m.thinking}</p>
                         </details>
@@ -662,6 +791,16 @@ export default function AgentPage() {
           )}
         </div>
 
+        {!atBottom && !showWelcome && (
+          <button
+            type="button"
+            onClick={jumpLatest}
+            className="absolute bottom-36 right-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#0f4c46]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0f4c46] shadow-lg transition hover:bg-teal-50"
+          >
+            <IconDown width={14} height={14} /> {t.agent.latestPill}
+          </button>
+        )}
+
         {notice && (
           <div className="mx-4 mb-1.5 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-3 py-1.5 text-xs text-[color:var(--ink-2)] sm:mx-6">
             {notice}
@@ -675,13 +814,13 @@ export default function AgentPage() {
             <span className="me-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">
               {ur ? 'سوچ' : 'Think'}
             </span>
-            {modeBtn('quick', `⚡ ${t.agent.modeQuick}`, t.agent.modeQuickTip)}
-            {modeBtn('deep', `🔍 ${t.agent.modeDeep}`, t.agent.modeDeepTip)}
-            {modeBtn('research', `📚 ${t.agent.modeResearch}`, t.agent.modeResearchTip)}
+            {modeBtn('quick', <IconBolt width={13} height={13} />, t.agent.modeQuick, t.agent.modeQuickTip)}
+            {modeBtn('deep', <IconLens width={13} height={13} />, t.agent.modeDeep, t.agent.modeDeepTip)}
+            {modeBtn('research', <IconBook width={13} height={13} />, t.agent.modeResearch, t.agent.modeResearchTip)}
             <span className="hidden text-[10px] text-[color:var(--ink-3)] sm:inline">— {modeTip}</span>
             {pending.map((p, i) => (
               <span key={`${p.name}-${i}`} className="ms-auto inline-flex items-center gap-1 rounded-full border border-[color:var(--line)] bg-white px-2 py-0.5 text-[11px]">
-                📎 {p.name.slice(0, 22)}
+                <IconClip width={11} height={11} /> {p.name.slice(0, 22)}
                 <button
                   type="button"
                   onClick={() => setPending((prev) => prev.filter((_, j) => j !== i))}
@@ -709,9 +848,9 @@ export default function AgentPage() {
               onClick={() => fileInputRef.current?.click()}
               aria-label={t.agent.attach}
               title={t.agent.attach}
-              className="rounded-full p-2.5 text-lg text-gray-500 transition hover:bg-gray-100 hover:text-[#0f4c46]"
+              className="rounded-full p-2.5 text-gray-500 transition hover:bg-gray-100 hover:text-[#0f4c46]"
             >
-              📎
+              <IconClip width={18} height={18} />
             </button>
             <label className="sr-only" htmlFor="agent-input">{t.agent.placeholder}</label>
             <textarea
@@ -728,7 +867,8 @@ export default function AgentPage() {
             <button
               type="button"
               onClick={toggleMic}
-              aria-label={listening ? (ur ? 'Mic band karein' : 'Stop mic') : t.agent.attach}
+              aria-label={listening ? t.agent.stopGen : t.agent.micGeneric}
+              title={micOk ? t.agent.micGeneric : t.agent.micUnsupported}
               aria-pressed={listening}
               className={`rounded-full p-2.5 transition ${listening ? 'bg-red-50 text-red-600' : 'text-gray-500 hover:bg-gray-100 hover:text-[#0f4c46]'}`}
             >
@@ -768,23 +908,73 @@ export default function AgentPage() {
           <p className="mt-1.5 text-center text-[10px] text-[color:var(--ink-3)]">{t.agent.disclaimer}</p>
         </div>
       </div>
+      </div>
+
+      {drawer && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/30" role="dialog" aria-modal="true" onClick={() => setDrawer(null)}>
+          <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-2 border-b border-[color:var(--line)] px-4 py-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-[color:var(--brand-navy)]">{drawer.title}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">
+                  {drawer.kind === 'draft' ? t.agent.draftBadge : 'ACTION DOC'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawer(null)}
+                aria-label={t.agent.close}
+                className="rounded-full border border-[color:var(--line)] px-2.5 py-1 text-xs text-[color:var(--ink-2)] hover:border-[#0f4c46]"
+              >
+                ✕
+              </button>
+            </div>
+            <pre
+              className="flex-1 overflow-auto whitespace-pre-wrap px-4 py-3 text-xs leading-relaxed text-[color:var(--ink)]"
+              style={{ fontFamily: 'Georgia, serif' }}
+            >
+              {drawer.body}
+            </pre>
+            <div className="flex flex-wrap gap-2 border-t border-[color:var(--line)] px-4 py-3">
+              <button
+                type="button"
+                onClick={() => { void navigator.clipboard?.writeText(drawer.body).then(() => setNotice(t.agent.copied)).catch(() => setNotice('')); }}
+                className="rounded-lg bg-[#0f4c46] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0b3b36]"
+              >
+                {t.agent.copy}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const blob = new Blob([drawer.body], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${drawer.title.replace(/[^\w\s-]/g, '').slice(0, 40) || 'mirashaq-doc'}.txt`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  } catch { /* ignore */ }
+                }}
+                className="rounded-lg border border-[#0f4c46]/40 px-3 py-1.5 text-xs font-medium text-[#0f4c46] hover:bg-teal-50"
+              >
+                {t.agent.download}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setArtifacts((prev) => removeArtifact(prev, drawer.id)); setDrawer(null); }}
+                className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+              >
+                {t.agent.artifactDelete}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <style jsx global>{`
-        .doccard { display: flex; flex-direction: column; gap: 0.5rem; min-width: min(34rem, 62vw); max-width: 100%; }
-        .dc-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-        .dc-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: #0f4c46; color: #fff; padding: 0.15rem 0.55rem; border-radius: 999px; }
-        .dc-title { font-size: 12.5px; font-weight: 700; color: #0f4c46; }
-        .dc-live { color: #14b8a6; animation: mhblink 1s steps(1) infinite; }
-        .dc-paper { background: #fffef9; border: 1px solid #e5ded0; border-radius: 10px; padding: 0.85rem 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; line-height: 1.65; color: #1f2937; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow: auto; }
-        .mh-slot { background: rgba(245, 158, 11, 0.28); border-radius: 4px; padding: 0 3px; font-weight: 700; color: #92400e; }
         .mh-caret { display: inline-block; margin-left: 1px; animation: mhblink 1s steps(1) infinite; color: #0f4c46; font-weight: 700; }
         @keyframes mhblink { 50% { opacity: 0; } }
-        .dc-slots { font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; border-radius: 8px; padding: 0.3rem 0.55rem; }
-        .dc-note { font-size: 11.5px; color: #4b5563; font-style: italic; }
-        .dc-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .dc-btn { font-size: 12px; font-weight: 700; background: #0f4c46; color: #fff; border-radius: 8px; padding: 0.4rem 0.85rem; transition: background 0.15s; }
-        .dc-btn:hover { background: #0b3b36; }
-        .dc-btn.ghost { background: #fff; color: #0f4c46; border: 1px solid rgba(15, 76, 70, 0.35); }
-        .dc-disc { font-size: 10.5px; color: #9ca3af; }
       `}</style>
     </Shell>
   );

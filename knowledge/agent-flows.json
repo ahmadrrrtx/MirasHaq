@@ -414,6 +414,195 @@
      "href": "/guides/bank-sc"
     }
    ]
+  },
+  {
+   "id": "succession_certificate_punjab",
+   "title": {
+    "en": "Succession certificate / letter of administration",
+    "ur": "جاویدانی سرٹیفکیٹ / لیٹر آف ایڈمنسٹریشن"
+   },
+   "triggers": {
+    "en": [
+     "succession certificate",
+     "succession cert",
+     "letter of administration",
+     "nadra succession",
+     "certificate kaise",
+     "how to get certificate",
+     "release bank account"
+    ],
+    "ur": [
+     "جاویدانی",
+     "جانشینی سرٹیفکیٹ",
+     "وراثتی سرٹیفکیٹ",
+     "لیٹر آف ایڈمنسٹریشن"
+    ],
+    "roman": [
+     "succession certificate kaise",
+     "janshini certificate",
+     "nadra succession",
+     "letter of administration"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Is the deceased's Family Registration Certificate (FRC) complete and correct?",
+     "Is every legal heir an adult, or is any heir a minor?"
+    ],
+    "ur": [
+     "مرحوم کی FRC مکمل اور درست ہے؟",
+     "کیا تمام ورثہ بالغ ہیں، یا کوئی بچہ بھی ورثہ ہے؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "Uncontested case, all heirs adult: apply at a NADRA Succession Facilitation Unit — death certificate, deceased CNIC cancellation, FRC, heir list with CNICs, asset details, and a typed Schedule-I letter of authorisation attested by an Oath Commissioner (handwritten letters are not accepted).",
+     "ur": "کوئی تنازعہ نہیں اور تمام ورثہ بالغ: NADRA Succession Facilitation Unit میں درخواست — وفات کا سرٹیفکیٹ، مرحوم کی CNIC منسوخی، FRC، ورثہ کی فہرست، تفصیل اثاثوں کی، اور Oath Commissioner کی تصدیق شدہ Schedule-I خط (ہاتھ سے لکھا قبول نہیں)۔",
+     "sourceId": "src-nadra-succession"
+    },
+    {
+     "en": "NADRA publishes a public notice (portal + one English and one Urdu daily). Anyone can object within 14 days; then every heir gives biometric verification (Pak ID app works for heirs abroad).",
+     "ur": "NADRA عوامی اطلاع چھپاتا ہے (پورٹال + ایک انگریزی اور ایک اردو روزنامہ)۔14 دن میں اعتراض؛ پھر ہر ورثے کی بائیو میٹرک تصدیق (بیرون ملک Pak ID ایپ سے)۔",
+     "sourceId": "src-pakera-succession"
+    },
+    {
+     "en": "Fee: Rs 10,000 if assets are below Rs 100,000, Rs 20,000 if Rs 100,000 or more (+ Rs 2,000 where applicable). Certificate usually issues about 14 days after publication.",
+     "ur": "فیس: اثاثہ Rs1,00,000 سے کم تو Rs10,000، زیادہ تو Rs20,000 (+Rs2,000 جہاں لاگو)۔ اطلاع کے تقریباً14 دن بعد سرٹیفکیٹ۔",
+     "sourceId": "src-nadra-succession"
+    },
+    {
+     "en": "Any dispute (heir objects, heirship unclear, or a minor heir) → NADRA declines with a certificate → civil court under the Succession Act, 1925. Since the2025 Punjab amendment you may also file in civil court directly.",
+     "ur": "کوئی تنازعہ (اعتراض، وراثت واضح نہیں، یا بچہ ورثہ) → NADRA انکاری سرٹیفکیٹ دیتا ہے → Civil Court، Succession Act1925 کے تحت۔2025 کی پنجاب ترمیم سے براہ راست عدالت میں بھی دائر کر سکتے ہیں۔",
+     "sourceId": "src-legallawfirm-succession"
+    },
+    {
+     "en": "Court route: petition to the District Judge where the deceased ordinarily resided or property is situated — petition states time of death, residence, family, right claimed, and debts/securities (Succession Act1925 · s.371–373); notice + publication follow; court fee deposit (s.379); appeal to the High Court (s.384).",
+     "ur": "عدالتی راستہ: District Judge کے پاس جہاں مرحوم رہتا تھا یا ملک واقع ہے — پیٹیشن میں وفات کا وقت، اقامت، خاندان، دعوی اور قرض/اثاثے (Succession Act1925 · s.371–373)؛ اطلاع + اشاعہ؛ عدالتی فیس (s.379)؛ High Court اپیل (s.384)۔",
+     "sourceId": "src-legallawfirm-succession"
+    },
+    {
+     "en": "The certificate proves heirs and shares — it does not transfer land. For property, file mutation (intiqal) separately with the revenue/society record using the certificate.",
+     "ur": "سرٹیفکیٹ ورثہ اور حصے کا ثبوت ہے — زمین منتقل نہیں کرتا۔ ملک کے لیے سرٹیفکیٹ کے ساتھ الگ سے انتقال (revenue/society ریکارڈ) فائل کریں۔",
+     "sourceId": "src-pakera-succession"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Papers checklist",
+      "ur": "کاغذات کی فہرست"
+     },
+     "href": "/guides"
+    },
+    {
+     "label": {
+      "en": "Calculate shares",
+      "ur": "حصے نکالیں"
+     },
+     "href": "/flow"
+    }
+   ]
+  },
+  {
+   "id": "property_recovery_cohair",
+   "title": {
+    "en": "Get your share back when a co-heir (brother) refuses",
+    "ur": "جب بھائی/کوئی ورثہ حصہ دینے سے منکر ہو — حصہ واپسی کا راستہ"
+   },
+   "triggers": {
+    "en": [
+     "brother refuses",
+     "not giving my share",
+     "recover property",
+     "property back from brother",
+     "take my share back",
+     "evicted me",
+     "denied my inheritance",
+     "won't give share"
+    ],
+    "ur": [
+     "بھائی حصہ نہیں دے رہا",
+     "حصہ واپس",
+     "وراثت سے محروم",
+     "قبضہ کر لیا",
+     "حصہ نہیں ملا"
+    ],
+    "roman": [
+     "bhai share nahi de raha",
+     "hisa wapis chahiye",
+     "property wapis lena",
+     "bhai jacdaat nahi de raha",
+     "kabza kar liya"
+    ]
+   },
+   "followups": {
+    "en": [
+     "Has a legal notice already been sent — or is this the first formal step?",
+     "Do you have the fard/intiqal record and the death certificate?"
+    ],
+    "ur": [
+     "کیا قانونی نوٹس بھیجا جا چکا ہے، یا یہ پہلا باقاعدہ قدم ہے؟",
+     "کیا آپ کے پاس فرد/انتقال اور وفات کا سرٹیفکیٹ ہے؟"
+    ]
+   },
+   "steps": [
+    {
+     "en": "Gather the record first: FRC from NADRA, latest fard + mutations (intiqal) from the Patwari/Arazi Record Centre, death certificate, and every title/registry paper you can find.",
+     "ur": "پہلے ریکارڈ جمع کریں: NADRA سے FRC، پٹواری/اراضی ریکارڈ سینٹر سے تازہ فرد + انتقال، وفات کا سرٹیفکیٹ، اور تمام اصل کاغذات۔",
+     "sourceId": "src-qanoon-property-recovery"
+    },
+    {
+     "en": "Confirm heirs and shares in writing — succession certificate/letter of administration or a registered family settlement. Remember: ownership already passed at death; mutation only records it.",
+     "ur": "ورثہ اور حصے تحریری طور پر کنفرم کریں — جاویدانی سرٹیفکیٹ یا رجسٹرڈ فیملی سیٹلمنٹ۔ یاد رکھیں: ملک حقوق ورثہ پر ورثے میں پہلے چلا گیا؛ انتقال صرف ریکارڈ ہے۔",
+     "sourceId": "src-qanoon-property-recovery"
+    },
+    {
+     "en": "Send a written demand through an advocate (legal notice) asking for your share/possession — typically15–30 days to respond. It creates the record of refusal you need for court.",
+     "ur": "وکیل کے ذریعے تحریری مطالبہ (قانونی نوٹس) بھیجیں — عام طور پر جواب کے15–30 دن۔ عدالت کے لیے انکار کا ریکارڈ بنتا ہے۔",
+     "sourceId": "src-frasat-disputes"
+    },
+    {
+     "en": "No answer → civil suit where the property is located: declaration of your share + partition + possession (and cancellation of any fraudulent gift/sale). Partition Act1893 / Punjab Partition Act2012 apply.",
+     "ur": "جواب نہیں → جہاں ملک ہے وہاں Civil Suit: آپ کے حصے کا اعلان + تقسیم + قبضہ (اور جعلی ہبہ/sale منسوخ)۔ Partition Act1893 / Punjab Partition Act2012 لاگو۔",
+     "sourceId": "src-azamch-remedies"
+    },
+    {
+     "en": "File a temporary injunction with the suit (CPC1908 · Order39 R.1–2) so the property cannot be sold or transferred during the case — this is the urgent step.",
+     "ur": "Suit کے ساتھ ہی عارضی injunction (CPC1908 · Order39 R.1–2) لگائیں تاکہ مقدمے کے دوران ملک بیچا/منتقل نہ ہو سکے — یہ فوری قدم ہے۔",
+     "sourceId": "src-azamch-remedies"
+    },
+    {
+     "en": "His possession counts as possession for ALL heirs (constructive possession) — he cannot claim adverse possession against absent heirs; a sale by one heir binds only his own share.",
+     "ur": "اس کا قبضہ تمام ورثہ کے لیے قبضہ سمجھا جاتا ہے (constructive possession) — غیر موجود ورثے کے خلاف adverse possession نہیں چل سکتا؛ ایک ورثے کی بیع صرف اس کا حصہ باندھتی ہے۔",
+     "sourceId": "src-azamch-remedies"
+    },
+    {
+     "en": "After the decree: execution petition, then mutation in the revenue record. If he kept rents/crops alone, ask the court for mesne profits (occupation charges) for your share.",
+     "ur": "حکم کے بعد: execution petition، پھر revenue ریکارڈ میں انتقال۔ اگر اس نے اکیلے کرایہ/faslan لیے، تو اپنے حصے کے mesne profits (قبضے کا کرایہ) عدالت سے مانگیں۔",
+     "sourceId": "src-azamch-remedies"
+    },
+    {
+     "en": "Act early — limitation periods and third-party purchasers complicate recovery. injunctions often come within weeks; district-court suits can take years.",
+     "ur": "جلدی کریں — میعاد اور تیسرے خریداروں سے واپسی مشکل ہو جاتی ہے۔ injunction ہفتوں میں ملتا ہے؛ District Court کا مقدمہ سالوں لگ سکتا ہے۔",
+     "sourceId": "src-mahlegal-disputes"
+    }
+   ],
+   "next": [
+    {
+     "label": {
+      "en": "Send a legal notice",
+      "ur": "قانونی نوٹس بھیجیں"
+     },
+     "href": "/agent"
+    },
+    {
+     "label": {
+      "en": "Your rights",
+      "ur": "آپ کے حقوق"
+     },
+     "href": "/rights"
+    }
+   ]
   }
  ]
 }

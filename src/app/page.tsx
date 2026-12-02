@@ -120,7 +120,7 @@ export default function Home() {
 
         <div className="mt-6">
           <NoticeBar>
-            {lang === 'ur' ? t.home.noticeUr : 'Educational guidance only — not legal advice. Every claim carries its source and date. Confirm officially before acting. This is an independent platform — not affiliated with any government body.'}
+            {lang === 'ur' ? t.home.noticeUr : t.home.noticeEn}
           </NoticeBar>
         </div>
 

@@ -7,57 +7,501 @@
  "kinds": [
   {
    "id": "ombudsperson_complaint",
-   "title": {"en": "Complaint to Ombudsperson — Women’s Property (Punjab)", "ur": "Ombudsperson کو شکایت — خواتین کی جائیداد (پنجاب)"},
-   "when": {"en": "Property/inheritance kept from a woman in Punjab — free, no lawyer.", "ur": "پنجاب میں خاتون سے جائیداد/وراثت روکی گئی — مفت، وکیل نہیں۔"},
-   "to": {"en": "To,\nThe Ombudsperson, Punjab (Office dealing with Enforcement of Women’s Property Rights Act, 2021)",
-          "ur": "محترم,\nOmbudsperson، پنجاب (دفتر — Punjab Enforcement of Women’s Property Rights Act, 2021)"},
-   "subject": {"en": "Subject: Complaint under the Punjab Enforcement of Women’s Property Rights Act, 2021 — restoration of my property/inheritance share",
-               "ur": "موضوع: شکایت ذیل Punjab Enforcement of Women’s Property Rights Act, 2021 — میری جائیداد/وراثت کا حصہ واپس دلایا جائے"},
+   "title": {
+    "en": "Complaint to Ombudsperson — Women’s Property (Punjab)",
+    "ur": "Ombudsperson کو شکایت — خواتین کی جائیداد (پنجاب)"
+   },
+   "when": {
+    "en": "Property/inheritance kept from a woman in Punjab — free, no lawyer.",
+    "ur": "پنجاب میں خاتون سے جائیداد/وراثت روکی گئی — مفت، وکیل نہیں۔"
+   },
+   "to": {
+    "en": "To,\nThe Ombudsperson, Punjab (Office dealing with Enforcement of Women’s Property Rights Act, 2021)",
+    "ur": "محترم,\nOmbudsperson، پنجاب (دفتر — Punjab Enforcement of Women’s Property Rights Act, 2021)"
+   },
+   "subject": {
+    "en": "Subject: Complaint under the Punjab Enforcement of Women’s Property Rights Act, 2021 — restoration of my property/inheritance share",
+    "ur": "موضوع: شکایت ذیل Punjab Enforcement of Women’s Property Rights Act, 2021 — میری جائیداد/وراثت کا حصہ واپس دلایا جائے"
+   },
    "sections": [
-    {"id": "complainant", "heading": {"en": "1. Complainant", "ur": "۱۔ شکایت دہندہ"}, "body": {"en": "Name: [___]  |  Father/Husband: [___]  |  CNIC: [___]  |  Address: [___]  |  Phone: [___]", "ur": "نام: [___]  |  والد/شوہر: [___]  |  CNIC: [___]  |  پتہ: [___]  |  فون: [___]"}},
-    {"id": "property", "heading": {"en": "2. Property in question", "ur": "۲۔ ملک موضوعِ شکایت"}, "body": {"en": "Property: [house/land/shop — khasra no. / house address, district] [___]\nBasis of title: [fard / registry / inheritance mutation / succession certificate] [___]", "ur": "ملک: [گھر/زمین/دکان — کھسرا نمبر / گھر کا پتہ، ضلع] [___]\nملکیت کا ثبوت: [فرد / رجسٹری / وراثتی منتقلی / جاویدانی سرٹیفکیٹ] [___]"}},
-    {"id": "facts", "heading": {"en": "3. How I was deprived (facts)", "ur": "۳۔ میرے ساتھ کیسے ناانصافی ہوئی ( حقائق )"}, "body": {"en": "I am the lawful heir / owner of the above property. Since [___], [name of person(s) holding it, relation] [___] has/have kept me out of possession by [force / coercion / fraud / harassment / refusal] [___]. The property is worth approximately [___]. A court/authority proceeding, if any, is [none / pending at ___].", "ur": "میں اوپر مذکور ملک کی قانونی وارث/مالک ہوں۔ [___] سے [نام، تعلق] [___] نے مجھے [زور / دباؤ / دھوکہ / ہراسانی / انکار] [___] سے قبضے سے محروم رکھا ہے۔ ملک تقریباً [___] کا ہے۔ کوئی عدالتی/ادارہ جاتی مقدمہ [نہیں / ___ میں جاری ہے]۔"}},
-    {"id": "relief", "heading": {"en": "4. Relief sought", "ur": "۴۔ درخواست"}, "body": {"en": "(a) Restore possession of the property to me;\n(b) Direct that no further transfer/encumbrance be made;\n(c) Award market rent for the period of deprivation, where applicable;\n(d) Pass any other order deemed just.", "ur": "(الف) ملک کا قبضہ مجھے واپس دلایا جائے؛\n(ب) مزید منتقلی/رہن پر روک لگائی جائے؛\n(ج) جہاں لاگو ہو، محرومی کے دور کا مارکیٹ کرایہ دیا جائے؛\n(د) جو بھی مناسب حکم ہو۔"}},
-    {"id": "attachments", "heading": {"en": "5. Attached copies (never originals)", "ur": "۵۔ منسلکہ کاپیاں (اصلی نہیں)"}, "body": {"en": "□ CNIC copy  □ Fard / registry / mutation  □ Succession certificate (if any)  □ Proof of deprivation (messages/records)  □ Affidavit on plain paper (contents true; matter not subjudice)", "ur": "□ CNIC کاپی  □ فرد / رجسٹری / منتقلی  □ جاویدانی سرٹیفکیٹ (اگر ہو)  □ محرومی کا ثبوت (پیغامات/ریکارڈ)  □ سادہ کاغذ پر affidہویت (محتوا سچ؛ معروضہ نہیں)"}},
-    {"id": "verification", "heading": {"en": "6. Verification", "ur": "۶۔ تصدیق"}, "body": {"en": "I verify that the contents of this complaint are true to the best of my knowledge and belief, nothing material has been concealed, and the subject matter is not pending before any court/authority.", "ur": "میں تصدیق کرتا/کرتی ہوں کہ اس شکایت کا محتوا میرے علم اور یقین کے مطابق سچ ہے، کوئی اہم بات چھپائی نہیں گئی، اور یہ معروضہ کسی عدالت/ادارہ میں پیش نہیں۔"}},
-    {"id": "closing", "heading": {"en": "7. Place / Date / Signature", "ur": "۷۔ مقام / تاریخ / دستخط"}, "body": {"en": "Place: [___]     Date: [___]\nSignature: [___]     CNIC: [___]", "ur": "مقام: [___]     تاریخ: [___]\nدستخط: [___]     CNIC: [___]"}}
+    {
+     "id": "complainant",
+     "heading": {
+      "en": "1. Complainant",
+      "ur": "۱۔ شکایت دہندہ"
+     },
+     "body": {
+      "en": "Name: [___]  |  Father/Husband: [___]  |  CNIC: [___]  |  Address: [___]  |  Phone: [___]",
+      "ur": "نام: [___]  |  والد/شوہر: [___]  |  CNIC: [___]  |  پتہ: [___]  |  فون: [___]"
+     }
+    },
+    {
+     "id": "property",
+     "heading": {
+      "en": "2. Property in question",
+      "ur": "۲۔ ملک موضوعِ شکایت"
+     },
+     "body": {
+      "en": "Property: [house/land/shop — khasra no. / house address, district] [___]\nBasis of title: [fard / registry / inheritance mutation / succession certificate] [___]",
+      "ur": "ملک: [گھر/زمین/دکان — کھسرا نمبر / گھر کا پتہ، ضلع] [___]\nملکیت کا ثبوت: [فرد / رجسٹری / وراثتی منتقلی / جاویدانی سرٹیفکیٹ] [___]"
+     }
+    },
+    {
+     "id": "facts",
+     "heading": {
+      "en": "3. How I was deprived (facts)",
+      "ur": "۳۔ میرے ساتھ کیسے ناانصافی ہوئی ( حقائق )"
+     },
+     "body": {
+      "en": "I am the lawful heir / owner of the above property. Since [___], [name of person(s) holding it, relation] [___] has/have kept me out of possession by [force / coercion / fraud / harassment / refusal] [___]. The property is worth approximately [___]. A court/authority proceeding, if any, is [none / pending at ___].",
+      "ur": "میں اوپر مذکور ملک کی قانونی وارث/مالک ہوں۔ [___] سے [نام، تعلق] [___] نے مجھے [زور / دباؤ / دھوکہ / ہراسانی / انکار] [___] سے قبضے سے محروم رکھا ہے۔ ملک تقریباً [___] کا ہے۔ کوئی عدالتی/ادارہ جاتی مقدمہ [نہیں / ___ میں جاری ہے]۔"
+     }
+    },
+    {
+     "id": "relief",
+     "heading": {
+      "en": "4. Relief sought",
+      "ur": "۴۔ درخواست"
+     },
+     "body": {
+      "en": "(a) Restore possession of the property to me;\n(b) Direct that no further transfer/encumbrance be made;\n(c) Award market rent for the period of deprivation, where applicable;\n(d) Pass any other order deemed just.",
+      "ur": "(الف) ملک کا قبضہ مجھے واپس دلایا جائے؛\n(ب) مزید منتقلی/رہن پر روک لگائی جائے؛\n(ج) جہاں لاگو ہو، محرومی کے دور کا مارکیٹ کرایہ دیا جائے؛\n(د) جو بھی مناسب حکم ہو۔"
+     }
+    },
+    {
+     "id": "attachments",
+     "heading": {
+      "en": "5. Attached copies (never originals)",
+      "ur": "۵۔ منسلکہ کاپیاں (اصلی نہیں)"
+     },
+     "body": {
+      "en": "□ CNIC copy  □ Fard / registry / mutation  □ Succession certificate (if any)  □ Proof of deprivation (messages/records)  □ Affidavit on plain paper (contents true; matter not subjudice)",
+      "ur": "□ CNIC کاپی  □ فرد / رجسٹری / منتقلی  □ جاویدانی سرٹیفکیٹ (اگر ہو)  □ محرومی کا ثبوت (پیغامات/ریکارڈ)  □ سادہ کاغذ پر affidہویت (محتوا سچ؛ معروضہ نہیں)"
+     }
+    },
+    {
+     "id": "verification",
+     "heading": {
+      "en": "6. Verification",
+      "ur": "۶۔ تصدیق"
+     },
+     "body": {
+      "en": "I verify that the contents of this complaint are true to the best of my knowledge and belief, nothing material has been concealed, and the subject matter is not pending before any court/authority.",
+      "ur": "میں تصدیق کرتا/کرتی ہوں کہ اس شکایت کا محتوا میرے علم اور یقین کے مطابق سچ ہے، کوئی اہم بات چھپائی نہیں گئی، اور یہ معروضہ کسی عدالت/ادارہ میں پیش نہیں۔"
+     }
+    },
+    {
+     "id": "closing",
+     "heading": {
+      "en": "7. Place / Date / Signature",
+      "ur": "۷۔ مقام / تاریخ / دستخط"
+     },
+     "body": {
+      "en": "Place: [___]     Date: [___]\nSignature: [___]     CNIC: [___]",
+      "ur": "مقام: [___]     تاریخ: [___]\nدستخط: [___]     CNIC: [___]"
+     }
+    }
    ],
-   "processNote": {"en": "Free · no lawyer needed · DC inquiry within 15 days · order preferably within 60 days · police/district restore possession.", "ur": "مفت · وکیل ضرورت نہیں · DC تحقیق 15 دن میں · حکم ترجیحاً 60 دن میں · پولیس/ضلع قبضہ واپس دلائے گا۔"},
-   "sourceIds": ["src-punjab-women-property-2021", "src-ombudsmanpunjab-how", "src-pakera-fospah"]
+   "processNote": {
+    "en": "Free · no lawyer needed · DC inquiry within 15 days · order preferably within 60 days · police/district restore possession.",
+    "ur": "مفت · وکیل ضرورت نہیں · DC تحقیق 15 دن میں · حکم ترجیحاً 60 دن میں · پولیس/ضلع قبضہ واپس دلائے گا۔"
+   },
+   "sourceIds": [
+    "src-punjab-women-property-2021",
+    "src-ombudsmanpunjab-how",
+    "src-pakera-fospah"
+   ]
   },
   {
    "id": "legal_notice",
-   "title": {"en": "Legal Notice (property / possession / share)", "ur": "قانونی نوٹس (جائیداد / قبضہ / حصہ)"},
-   "when": {"en": "First formal step before a civil case — usually sent by an advocate.", "ur": "مدنی مقدمے سے پہلے پہلہ باقاعدہ قدم — عام طور پر وکیل بھیجتا ہے۔"},
-   "to": {"en": "To,\n[Name] [___], Son/Daughter of [___], residing at [___]", "ur": "محترم,\n[نام] [___]، والد/والدہ [___]، اقامت [___]"},
-   "subject": {"en": "Subject: Call upon to deliver my lawful inheritance share / vacant possession of property", "ur": "موضوع: میرا قانونی وراثتی حصہ / ملک کا خالی قبضہ دینے کا مطالبا"},
+   "title": {
+    "en": "Legal Notice (property / possession / share)",
+    "ur": "قانونی نوٹس (جائیداد / قبضہ / حصہ)"
+   },
+   "when": {
+    "en": "First formal step before a civil case — usually sent by an advocate.",
+    "ur": "مدنی مقدمے سے پہلے پہلہ باقاعدہ قدم — عام طور پر وکیل بھیجتا ہے۔"
+   },
+   "to": {
+    "en": "To,\n[Name] [___], Son/Daughter of [___], residing at [___]",
+    "ur": "محترم,\n[نام] [___]، والد/والدہ [___]، اقامت [___]"
+   },
+   "subject": {
+    "en": "Subject: Call upon to deliver my lawful inheritance share / vacant possession of property",
+    "ur": "موضوع: میرا قانونی وراثتی حصہ / ملک کا خالی قبضہ دینے کا مطالبا"
+   },
    "sections": [
-    {"id": "parties", "heading": {"en": "1. Parties", "ur": "۱۔ فریقین"}, "body": {"en": "Client (noticee/sender): [___]\nOpposite party: [___], relation to marhum/marhuma [___]", "ur": "موکل (نوٹس بھیجنے والا): [___]\nملزم فریق: [___]، مرحوم/مرحومہ سے تعلق [___]"}},
-    {"id": "facts", "heading": {"en": "2. Facts", "ur": "۲۔ حقائق"}, "body": {"en": "My client is the lawful heir/owner of [property, district] [___]. Since [___], the opposite party has [refused to share / taken possession / caused an illegal transfer] [___]. Despite demand on [___], no relief was given.", "ur": "موکل [ملک، ضلع] [___] کا قانونی وارث/مالک ہے۔ [___] سے ملزم فریق نے [حصہ دینے سے انکار / قبضہ لیا / غیر قانونی منتقلی کروائی] [___]۔ [___] کے مطالبے کے باوجود کوئی رعایت نہیں ملی۔"}},
-    {"id": "grounds", "heading": {"en": "3. Legal grounds", "ur": "۳۔ قانونی بنیادیں"}, "body": {"en": "Under the applicable laws of inheritance and property (including MFLO, 1961 where applicable), my client is entitled to [___]. Any refusal/detention is unlawful and exposes the opposite party to civil and, where applicable, criminal proceedings.", "ur": "وراثت اور جائیداد کے قابل اطلاق قوانین (جہاں لاگو ہو MFLO 1961 سمیت) کے تحت موکل کا حق ہے [___]۔ انکار/روکنا غیر قانونی ہے اور ملزم فریق کو مدنی اور جہاں لاگو ہو جزائی کارروائی کا سامنا ہو سکتا ہے۔"}},
-    {"id": "demand", "heading": {"en": "4. Demand & time limit", "ur": "۴۔ مطالبہ اور میعاد"}, "body": {"en": "You are hereby called upon to [deliver the share / restore possession / execute documents] [___] within [7–15] days of receiving this notice, failing which my client shall approach the competent court/authority without further notice, at your risk as to costs.", "ur": "آپ کو اس نوٹس کی وصولی کے [7–15] دن کے اندر [حصہ دینا / قبضہ واپس کرنا / دستاویزیں کرنا] [___] کا مطالبہ کیا جاتا ہے، ورنہ موکل مزید اطلاع کے اہل عدالت/ادارہ کے پاس جائے گا — اخراجات آپ پر ہوں گے۔"}},
-    {"id": "prayer", "heading": {"en": "5. Prayer", "ur": "۵۔ درخواست"}, "body": {"en": "Comply within the time limit to avoid litigation.", "ur": "مقدمے سے بچنے کے لیے میعاد میں پابندی کریں۔"}},
-    {"id": "closing", "heading": {"en": "6. Advocate block / date", "ur": "۶۔ وکیل بلاک / تاریخ"}, "body": {"en": "Through Counsel,\n[Advocate name] [___] · Enrollment No. [___] · Chamber [___] · Phone [___]\nDate: [___] · Sent by: [registered post / courier]", "ur": "وارثہ وکیل,\n[وکیل کا نام] [___] · اندراج نمبر [___] · چیمبر [___] · فون [___]\nتاریخ: [___] · بھیجا گیا: [رجسٹرڈ ڈاک / کوریئر]"}}
+    {
+     "id": "parties",
+     "heading": {
+      "en": "1. Parties",
+      "ur": "۱۔ فریقین"
+     },
+     "body": {
+      "en": "Client (noticee/sender): [___]\nOpposite party: [___], relation to marhum/marhuma [___]",
+      "ur": "موکل (نوٹس بھیجنے والا): [___]\nملزم فریق: [___]، مرحوم/مرحومہ سے تعلق [___]"
+     }
+    },
+    {
+     "id": "facts",
+     "heading": {
+      "en": "2. Facts",
+      "ur": "۲۔ حقائق"
+     },
+     "body": {
+      "en": "My client is the lawful heir/owner of [property, district] [___]. Since [___], the opposite party has [refused to share / taken possession / caused an illegal transfer] [___]. Despite demand on [___], no relief was given.",
+      "ur": "موکل [ملک، ضلع] [___] کا قانونی وارث/مالک ہے۔ [___] سے ملزم فریق نے [حصہ دینے سے انکار / قبضہ لیا / غیر قانونی منتقلی کروائی] [___]۔ [___] کے مطالبے کے باوجود کوئی رعایت نہیں ملی۔"
+     }
+    },
+    {
+     "id": "grounds",
+     "heading": {
+      "en": "3. Legal grounds",
+      "ur": "۳۔ قانونی بنیادیں"
+     },
+     "body": {
+      "en": "Under the applicable laws of inheritance and property (including MFLO, 1961 where applicable), my client is entitled to [___]. Any refusal/detention is unlawful and exposes the opposite party to civil and, where applicable, criminal proceedings.",
+      "ur": "وراثت اور جائیداد کے قابل اطلاق قوانین (جہاں لاگو ہو MFLO 1961 سمیت) کے تحت موکل کا حق ہے [___]۔ انکار/روکنا غیر قانونی ہے اور ملزم فریق کو مدنی اور جہاں لاگو ہو جزائی کارروائی کا سامنا ہو سکتا ہے۔"
+     }
+    },
+    {
+     "id": "demand",
+     "heading": {
+      "en": "4. Demand & time limit",
+      "ur": "۴۔ مطالبہ اور میعاد"
+     },
+     "body": {
+      "en": "You are hereby called upon to [deliver the share / restore possession / execute documents] [___] within [7–15] days of receiving this notice, failing which my client shall approach the competent court/authority without further notice, at your risk as to costs.",
+      "ur": "آپ کو اس نوٹس کی وصولی کے [7–15] دن کے اندر [حصہ دینا / قبضہ واپس کرنا / دستاویزیں کرنا] [___] کا مطالبہ کیا جاتا ہے، ورنہ موکل مزید اطلاع کے اہل عدالت/ادارہ کے پاس جائے گا — اخراجات آپ پر ہوں گے۔"
+     }
+    },
+    {
+     "id": "prayer",
+     "heading": {
+      "en": "5. Prayer",
+      "ur": "۵۔ درخواست"
+     },
+     "body": {
+      "en": "Comply within the time limit to avoid litigation.",
+      "ur": "مقدمے سے بچنے کے لیے میعاد میں پابندی کریں۔"
+     }
+    },
+    {
+     "id": "closing",
+     "heading": {
+      "en": "6. Advocate block / date",
+      "ur": "۶۔ وکیل بلاک / تاریخ"
+     },
+     "body": {
+      "en": "Through Counsel,\n[Advocate name] [___] · Enrollment No. [___] · Chamber [___] · Phone [___]\nDate: [___] · Sent by: [registered post / courier]",
+      "ur": "وارثہ وکیل,\n[وکیل کا نام] [___] · اندراج نمبر [___] · چیمبر [___] · فون [___]\nتاریخ: [___] · بھیجا گیا: [رجسٹرڈ ڈاک / کوریئر]"
+     }
+    }
    ],
-   "processNote": {"en": "Commonly 7–15 days to comply (confirm) — an advocate should review before sending.", "ur": "عام طور پر پابندی کے 7–15 دن (تصدیق کریں) — بھیج سے پہلے وکیل سے دیکھ لیں۔"},
-   "sourceIds": ["src-lawyer-common-problems", "src-dataset-paklaw"]
+   "processNote": {
+    "en": "Commonly 7–15 days to comply (confirm) — an advocate should review before sending.",
+    "ur": "عام طور پر پابندی کے 7–15 دن (تصدیق کریں) — بھیج سے پہلے وکیل سے دیکھ لیں۔"
+   },
+   "sourceIds": [
+    "src-lawyer-common-problems",
+    "src-dataset-paklaw"
+   ]
   },
   {
    "id": "plain_application",
-   "title": {"en": "Plain-paper application (DC / Secretary / Office)", "ur": "سادہ کاغذ کی درخواست (DC / سیکرٹری / دفتر)"},
-   "when": {"en": "General request to a government office — the standard accepted structure.", "ur": "سرکاری دفتر کو عمومی درخواست — معیاری قابل قبول ساخت۔"},
-   "to": {"en": "To,\nThe [Deputy Commissioner / Secretary / relevant authority], District [___]", "ur": "محترم,\n[ڈپٹی کمشنر / سیکرٹری / متعلقہ ادارہ]، ضلع [___]"},
-   "subject": {"en": "Subject: [___]", "ur": "موضوع: [___]"},
+   "title": {
+    "en": "Plain-paper application (DC / Secretary / Office)",
+    "ur": "سادہ کاغذ کی درخواست (DC / سیکرٹری / دفتر)"
+   },
+   "when": {
+    "en": "General request to a government office — the standard accepted structure.",
+    "ur": "سرکاری دفتر کو عمومی درخواست — معیاری قابل قبول ساخت۔"
+   },
+   "to": {
+    "en": "To,\nThe [Deputy Commissioner / Secretary / relevant authority], District [___]",
+    "ur": "محترم,\n[ڈپٹی کمشنر / سیکرٹری / متعلقہ ادارہ]، ضلع [___]"
+   },
+   "subject": {
+    "en": "Subject: [___]",
+    "ur": "موضوع: [___]"
+   },
    "sections": [
-    {"id": "intro", "heading": {"en": "1. Respectful submission", "ur": "۱۔ عرض حال"}, "body": {"en": "Most respectfully, that I am [name, father/husband, CNIC, address] [___], and I submit the following for your kind action.", "ur": "بہت عاجزانہ عرض ہے کہ میں [نام، والد/شوہر، CNIC، پتہ] [___] ہوں، اور ذیل میں آپ کے شرفی عمل کے لیے پیش کرتا/کرتی ہوں۔"}},
-    {"id": "facts", "heading": {"en": "2. Facts", "ur": "۲۔ حقائق"}, "body": {"en": "[State the matter in dated paragraphs — what happened, who is involved, what you want.] [___]", "ur": "[ معاملہ تاریخوں کے ساتھ لکھیں — کیا ہوا، کون شامل ہے، کیا چاہیے۔] [___]"}},
-    {"id": "law", "heading": {"en": "3. Legal/official basis", "ur": "۳۔ قانونی/سرکاری بنیاد"}, "body": {"en": "The matter falls under [___] (verify the applicable law/section with an advocate before filing).", "ur": "معاملہ [___] کے تحت آتا ہے (فائل کرنے سے پہلے وکیل سے لاگو قانون/سیکشن تصدیق کریں)۔"}},
-    {"id": "prayer", "heading": {"en": "4. Prayer", "ur": "۴۔ درخواست"}, "body": {"en": "It is therefore requested that [___] may kindly be ordered/done.", "ur": "لہٰذا درخواست ہے کہ [___] کا حکم/انتظام فرمایا جائے۔"}},
-    {"id": "verification", "heading": {"en": "5. Verification", "ur": "۵۔ تصدیق"}, "body": {"en": "Verified that the contents are true to the best of my knowledge and belief. [___]", "ur": "تصدیق ہے کہ محتوا میرے علم اور یقین کے مطابق سچ ہے۔ [___]"}},
-    {"id": "closing", "heading": {"en": "6. Place / Date / Signature", "ur": "۶۔ مقام / تاریخ / دستخط"}, "body": {"en": "Place: [___]     Date: [___]\nSignature: [___]     CNIC: [___]     Phone: [___]", "ur": "مقام: [___]     تاریخ: [___]\nدستخط: [___]     CNIC: [___]     فون: [___]"}}
+    {
+     "id": "intro",
+     "heading": {
+      "en": "1. Respectful submission",
+      "ur": "۱۔ عرض حال"
+     },
+     "body": {
+      "en": "Most respectfully, that I am [name, father/husband, CNIC, address] [___], and I submit the following for your kind action.",
+      "ur": "بہت عاجزانہ عرض ہے کہ میں [نام، والد/شوہر، CNIC، پتہ] [___] ہوں، اور ذیل میں آپ کے شرفی عمل کے لیے پیش کرتا/کرتی ہوں۔"
+     }
+    },
+    {
+     "id": "facts",
+     "heading": {
+      "en": "2. Facts",
+      "ur": "۲۔ حقائق"
+     },
+     "body": {
+      "en": "[State the matter in dated paragraphs — what happened, who is involved, what you want.] [___]",
+      "ur": "[ معاملہ تاریخوں کے ساتھ لکھیں — کیا ہوا، کون شامل ہے، کیا چاہیے۔] [___]"
+     }
+    },
+    {
+     "id": "law",
+     "heading": {
+      "en": "3. Legal/official basis",
+      "ur": "۳۔ قانونی/سرکاری بنیاد"
+     },
+     "body": {
+      "en": "The matter falls under [___] (verify the applicable law/section with an advocate before filing).",
+      "ur": "معاملہ [___] کے تحت آتا ہے (فائل کرنے سے پہلے وکیل سے لاگو قانون/سیکشن تصدیق کریں)۔"
+     }
+    },
+    {
+     "id": "prayer",
+     "heading": {
+      "en": "4. Prayer",
+      "ur": "۴۔ درخواست"
+     },
+     "body": {
+      "en": "It is therefore requested that [___] may kindly be ordered/done.",
+      "ur": "لہٰذا درخواست ہے کہ [___] کا حکم/انتظام فرمایا جائے۔"
+     }
+    },
+    {
+     "id": "verification",
+     "heading": {
+      "en": "5. Verification",
+      "ur": "۵۔ تصدیق"
+     },
+     "body": {
+      "en": "Verified that the contents are true to the best of my knowledge and belief. [___]",
+      "ur": "تصدیق ہے کہ محتوا میرے علم اور یقین کے مطابق سچ ہے۔ [___]"
+     }
+    },
+    {
+     "id": "closing",
+     "heading": {
+      "en": "6. Place / Date / Signature",
+      "ur": "۶۔ مقام / تاریخ / دستخط"
+     },
+     "body": {
+      "en": "Place: [___]     Date: [___]\nSignature: [___]     CNIC: [___]     Phone: [___]",
+      "ur": "مقام: [___]     تاریخ: [___]\nدستخط: [___]     CNIC: [___]     فون: [___]"
+     }
+    }
    ],
-   "processNote": {"en": "Plain paper is accepted at Punjab ombudsperson offices (no court fee); keep copies of everything you attach.", "ur": "پنجاب Ombudsperson دفاتر میں سادہ کاغذ قبول ہے (کوئی عدالتی فیس نہیں); جو بھی منسلک کریں، کاپیاں رکھیں۔"},
-   "sourceIds": ["src-ombudsmanpunjab-how"]
+   "processNote": {
+    "en": "Plain paper is accepted at Punjab ombudsperson offices (no court fee); keep copies of everything you attach.",
+    "ur": "پنجاب Ombudsperson دفاتر میں سادہ کاغذ قبول ہے (کوئی عدالتی فیس نہیں); جو بھی منسلک کریں، کاپیاں رکھیں۔"
+   },
+   "sourceIds": [
+    "src-ombudsmanpunjab-how"
+   ]
+  },
+  {
+   "id": "nadra_schedule1_authorization",
+   "title": {
+    "en": "Schedule-I letter of authorisation (NADRA succession)",
+    "ur": "Schedule-I اختیارنامہ (NADRA وراثت)"
+   },
+   "when": {
+    "en": "Uncontested succession — all heirs agree, one heir applies at NADRA.",
+    "ur": "بغیر تنازعہ وراثت — تمام ورثہ راضی، ایک ورثہ NADRA میں درخواست دے۔"
+   },
+   "to": {
+    "en": "To,\nThe Succession Facilitation Unit, NADRA (notified centre)",
+    "ur": "محترم,\nSuccession Facilitation Unit, NADRA (معلوم مرکز)"
+   },
+   "subject": {
+    "en": "Subject: Schedule-I letter of authorisation — issuance of Succession Certificate / Letter of Administration for the estate of [deceased]",
+    "ur": "موضوع: Schedule-I اختیارنامہ — [مرحوم] کے ترکے کے لیے جاویدانی سرٹیفکیٹ / لیٹر آف ایڈمنسٹریشن جاری ہو"
+   },
+   "sections": [
+    {
+     "id": "deceased",
+     "heading": {
+      "en": "1. Deceased",
+      "ur": "۱۔ مرحوم/مرحومہ"
+     },
+     "body": {
+      "en": "Name: [___]  |  Deceased CNIC (cancelled): [___]  |  Date & place of death: [___]  |  Death certificate no.: [___]",
+      "ur": "نام: [___]  |  مرحوم CNIC (منسوخ): [___]  |  وفات کی تاریخ/جائے وقوع: [___]  |  وفات سرٹیفکیٹ نمبر: [___]"
+     }
+    },
+    {
+     "id": "heirs",
+     "heading": {
+      "en": "2. All legal heirs (with shares)",
+      "ur": "۲۔ تمام قانونی ورثہ (حصوں سمیت)"
+     },
+     "body": {
+      "en": "Sr | Name | Relation | CNIC | Share\n1 | [___] | [___] | [___] | [___]\n2 | [___] | [___] | [___] | [___]\n3 | [___] | [___] | [___] | [___]\n(FRC must list every heir — fix FRC first if anything is missing.)",
+      "ur": "نمبر | نام | تعلق | CNIC | حصہ\n1 | [___] | [___] | [___] | [___]\n2 | [___] | [___] | [___] | [___]\n3 | [___] | [___] | [___] | [___]\n(FRC میں ہر ورثہ ہونا چاہیے — کچھ کم ہو تو پہلے FRC درست کریں۔)"
+     }
+    },
+    {
+     "id": "assets",
+     "heading": {
+      "en": "3. Assets covered",
+      "ur": "۳۔ اثاثے"
+     },
+     "body": {
+      "en": "Movable: [bank/accounts/vehicles — details] [___]\nImmovable: [property — khasra/house address, district] [___]\nOriginal ownership documents: attached ✓ (photocopies may not be accepted)",
+      "ur": "منقولہ: [بینک/اکاؤنٹ/گاڑیاں — تفصیل] [___]\nغیر منقولہ: [ملک — کھسرا/گھر کا پتہ، ضلع] [___]\nاصل ملکیتی دستاویزات: منسلک ✓ (کاپیاں قبول نہیں ہو سکتیں)"
+     }
+    },
+    {
+     "id": "authority",
+     "heading": {
+      "en": "4. Authorisation",
+      "ur": "۴۔ اختیار"
+     },
+     "body": {
+      "en": "We, all legal heirs named above, being adults of sound mind, hereby authorise [___] (CNIC [___]) to apply, appear and collect the certificate on our behalf. No heir is a minor; the matter is not pending in any court; the contents of the FRC and this letter are true.",
+      "ur": "ہم، اوپر نامزد تمام قانونی ورثہ، بالغ اور عاقل ہو کر [___] (CNIC [___]) کو اپنی طرف سے درخواست، حاضری اور سرٹیفکیٹ وصول کرنے کا اختیار دیتے ہیں۔ کوئی ورثہ بچہ نہیں؛ معروضہ کسی عدالت میں زیرِ سماعت نہیں؛ FRC اور اس خط کا محتوا سچ ہے।"
+     }
+    },
+    {
+     "id": "docs",
+     "heading": {
+      "en": "5. Attached documents",
+      "ur": "۵۔ منسلکہ دستاویزات"
+     },
+     "body": {
+      "en": "□ Death certificate  □ Deceased CNIC cancellation  □ FRC  □ CNIC copies of all heirs  □ Asset/ownership originals list  □ Photographs of applicant + heirs",
+      "ur": "□ وفات کا سرٹیفکیٹ  □ مرحوم CNIC منسوخی  □ FRC  □ تمام ورثے کی CNIC کاپیاں  □ اثاثوں کی فہرست  □ درخواست دہندہ + ورثے کی تصاویر"
+     }
+    },
+    {
+     "id": "verification",
+     "heading": {
+      "en": "6. Verification (Oath Commissioner)",
+      "ur": "۶۔ تصدیق (Oath Commissioner)"
+     },
+     "body": {
+      "en": "I/we verify the above is true. Oath Commissioner stamp & signature: [___]   Date: [___]",
+      "ur": "میں/ہم تصدیق کرتے ہیں کہ اوپر لکھا سچ ہے۔ Oath Commissioner مہر اور دستخط: [___]   تاریخ: [___]"
+     }
+    },
+    {
+     "id": "closing",
+     "heading": {
+      "en": "7. Applicant details",
+      "ur": "۷۔ درخواست دہندہ"
+     },
+     "body": {
+      "en": "Applicant: [___]  |  CNIC: [___]  |  Phone: [___]  |  Signature: [___]  |  Date: [___]",
+      "ur": "درخواست دہندہ: [___]  |  CNIC: [___]  |  فون: [___]  |  دستخط: [___]  |  تاریخ: [___]"
+     }
+    }
+   ],
+   "processNote": {
+    "en": "Free of court fee (NADRA fee applies: Rs10k/Rs20k) · one heir appears in person ·14-day objection window · all heirs biometric.",
+    "ur": "عدالتی فیس نہیں (NADRA فیس: Rs10k/Rs20k) · ایک ورثہ حاضری ·14 دن کا اعتراض دور · تمام ورثے بائیو میٹرک۔"
+   },
+   "sourceIds": [
+    "src-nadra-succession",
+    "src-pakera-succession"
+   ]
+  },
+  {
+   "id": "partition_demand_notice",
+   "title": {
+    "en": "Legal notice — demand partition / your share",
+    "ur": "قانونی نوٹس — تقسیم / اپنا حصہ کا مطالبہ"
+   },
+   "when": {
+    "en": "Brother/co-heir holds the property and refuses your share — first formal step before a suit.",
+    "ur": "بھائی/کوئی ورثہ ملک رکھے ہے اور حصہ دینے سے منکر — مقدمے سے پہلا باقاعدہ قدم۔"
+   },
+   "to": {
+    "en": "To,\n[Name] [___], Son/Daughter of [___], residing at [___]",
+    "ur": "محترم,\n[نام] [___]، والد/والدہ [___]، اقامت [___]"
+   },
+   "subject": {
+    "en": "Subject: Demand for partition and delivery of my lawful share in the estate of [deceased]",
+    "ur": "موضوع: [مرحوم] کے ترکے میں میرے قانونی حصے کی تقسیم اور تحویل کا مطالبہ"
+   },
+   "sections": [
+    {
+     "id": "parties",
+     "heading": {
+      "en": "1. Parties",
+      "ur": "۱۔ فریقین"
+     },
+     "body": {
+      "en": "Client (claimant): [___], legal heir of [deceased] [___]\nOpposite party: [___], co-heir in possession of [property, district] [___]",
+      "ur": "موکل (مدعی): [___]، [مرحوم] کا قانونی وارث [___]\nملزم فریق: [___]، [ملک، ضلع] کا قبضے میں ورثہ [___]"
+     }
+    },
+    {
+     "id": "facts",
+     "heading": {
+      "en": "2. Facts",
+      "ur": "۲۔ حقائق"
+     },
+     "body": {
+      "en": "After the death of [deceased] on [___], the above property devolved on all legal heirs in their shares. Despite demands on [___], you alone hold possession and refuse to partition or deliver my share of [___].",
+      "ur": "[مرحوم] کی وفات [___] کو اوپر مذکور ملک تمام قانونی ورثے میں حصوں میں آ گیا۔ [___] کے مطالبے کے باوجود آپ اکیلے قبضے میں ہیں اور میرے حصے [___] کی تقسیم/تحویل سے انکر کرتے ہیں۔"
+     }
+    },
+    {
+     "id": "law",
+     "heading": {
+      "en": "3. Legal basis",
+      "ur": "۳۔ قانونی بنیاد"
+     },
+     "body": {
+      "en": "Ownership passed to the heirs at death automatically; possession by one co-heir is possession for all (constructive possession). You cannot transfer more than your own share. We claim partition under the Partition Act,1893 (and Punjab Partition of Immovable Property Act,2012) with recovery of my share and occupation charges.",
+      "ur": "موت پر ملک خود بخود ورثے پر آ گیا؛ ایک ورثے کا قبضہ سب کا قبضہ ہے۔ آپ اپنے حصے سے زیادہ منتقل نہیں کر سکتے۔ ہم Partition Act1893 (اور Punjab Partition of Immovable Property Act2012) کے تحت تقسیم، میرے حصے کی تحویل اور قبضے کا کرایہ مانگتے ہیں۔"
+     }
+    },
+    {
+     "id": "demand",
+     "heading": {
+      "en": "4. Demand & time limit",
+      "ur": "۴۔ مطالبہ اور میعاد"
+     },
+     "body": {
+      "en": "Within15 days of this notice, either (a) agree in writing to partition/delivery of my share [___], or (b) we shall file a civil suit for declaration, partition and possession together with a temporary injunction (CPC1908 · Order39 R.1–2) restraining any sale or transfer, and claim mesne profits — all at your risk as to costs.",
+      "ur": "اس نوٹس کی وصولی کے15 دن میں (الف) تحریری طور پر تقسیم/تحویل پر رضامندی دیں [___]، یا (ب) ہم اعلان، تقسیم اور قبضے کا مدنی مقدمہ + عارضی injunction (CPC1908 · Order39 R.1–2) بیع/منتقلی پر روک اور mesne profits کے ساتھ دائر کریں گے — اخراجات آپ پر ہوں گے۔"
+     }
+    },
+    {
+     "id": "prayer",
+     "heading": {
+      "en": "5. Without prejudice",
+      "ur": "۵۔ تحفظ"
+     },
+     "body": {
+      "en": "This notice is a pre-suit demand and is without prejudice to all rights and remedies available in law.",
+      "ur": "یہ نوٹس مقدمے سے پہلے کا مطالبہ ہے اور قانون میں دستیاب تمام حقوق اور حل سے تحفظ رکھتا ہے۔"
+     }
+    },
+    {
+     "id": "closing",
+     "heading": {
+      "en": "6. Advocate block",
+      "ur": "۶۔ وکیل بلاک"
+     },
+     "body": {
+      "en": "Through Counsel,\n[Advocate] [___] · Enrollment No. [___] · Chamber [___] · Phone [___]\nDate: [___] · Sent by: [registered post / courier]",
+      "ur": "وارثہ وکیل,\n[وکیل] [___] · اندراج نمبر [___] · چیمبر [___] · فون [___]\nتاریخ: [___] · بھیجا گیا: [رجسٹرڈ ڈاک / کوریئر]"
+     }
+    }
+   ],
+   "processNote": {
+    "en": "Typically15–30 days to respond. If ignored → suit where the property is + injunction. Have an advocate review before sending.",
+    "ur": "عام طور پر جواب کے15–30 دن۔ اگر نظرانداز → جہاں ملک ہے وہاں suit + injunction۔ بھیج سے پہلے وکیل سے دیکھ لیں۔"
+   },
+   "sourceIds": [
+    "src-frasat-disputes",
+    "src-azamch-remedies",
+    "src-qanoon-property-recovery"
+   ]
   }
  ]
 }

@@ -9,7 +9,7 @@ const LangCtx = createContext<Ctx | null>(null);
 
 function applyDom(lang: Lang) {
   const el = document.documentElement;
-  el.lang = lang;
+  el.lang = lang === 'roman' ? 'ur-Latn' : lang;
   el.dir = lang === 'ur' ? 'rtl' : 'ltr';
 }
 
@@ -28,7 +28,7 @@ export function LangProvider({
   useEffect(() => {
     try {
       const saved = localStorage.getItem('mh-lang');
-      if (saved === 'ur' || saved === 'en') {
+      if (saved === 'ur' || saved === 'en' || saved === 'roman') {
         if (saved !== initialLang) {
           setLangState(saved);
           applyDom(saved);

@@ -25,6 +25,8 @@ export function detectApplication(q: string): AppKind | null {
   const t = q.toLowerCase();
   const action = ACTION_WORDS.some((w) => t.includes(w));
   if (!action) return null;
+  if (/succession|schedule.?i|letter of authorization|janshini|جاویدانی|جانشینی/.test(t)) return getApplication('nadra_schedule1_authorization');
+  if (/partition|hissa.*(notice|demand)|تقسیم/.test(t)) return getApplication('partition_demand_notice');
   if (/legal notice|قانونی نوٹس|notice/.test(t)) return getApplication('legal_notice');
   if (/ombudsperson|ombudsman|شکایت|complaint/.test(t)) return getApplication('ombudsperson_complaint');
   if (/application|darkhwast|درخواست|dc |deputy commissioner|secretary|sadar/.test(t)) return getApplication('plain_application');

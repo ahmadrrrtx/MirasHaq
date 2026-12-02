@@ -1,24 +1,25 @@
-// MirasHaq bilingual dictionary (en / ur) — plan-portal-v2 §6: full-platform language switch.
-// Urdu copy is plain, everyday Urdu for Urdu-native readers with basic English.
-export type Lang = 'en' | 'ur';
+// MirasHaq trilingual dictionary (en / ur / roman) — plan-agent-product §2.4.
+// en = proper English (dict-en.ts) · roman = Roman Urdu · ur = Nastaliq Urdu.
+import { en } from './dict-en';
+export type Lang = 'en' | 'ur' | 'roman';
 
-const en = {
+const roman: Dict = {
   shell: {
-    notice: 'Independent educational platform · not a government website · not legal advice',
+    notice: 'Mustaqil taleemi platform · sarkari website nahi · qanooni mashwara nahi',
     tagline: 'Pakistan ka sourced inheritance guide',
     searchPh: 'Search guides, fees, sources…',
     searchAria: 'Search guides, fees, sources',
     home: 'Home', guides: 'Guides', rights: 'Haqooq', sources: 'Sources',
     laws: 'Laws', calculator: 'Hisse Calculator', agent: 'Agent', demo: 'Demo', about: 'About',
     quickLinks: 'Quick links', notices: 'Notices', trust: 'Trust', connect: 'Connect',
-    n1: 'Educational guidance only — not legal advice. Official confirmation required.',
-    n2: 'This is an independent platform — not affiliated with any government body.',
-    n3: 'No CNIC, documents or audio are stored; cases stay on your device.',
+    n1: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Sarkari tasdeeq zaroori hai.',
+    n2: 'Yeh mustaqil platform hai — kisi sarkari idaray se wabasta nahi.',
+    n3: 'Koi CNIC, kaghazat ya audio store nahi hoti; cases sirf aapke device par.',
     t1: '20 sourced citations · fetched dates shown',
     t2: 'Deterministic engine · 36 tested vectors',
     t3: 'Engine v0.1.0 · disclaimer v1',
     t4: 'Last reviewed: 1 Dec 2026',
-    c1: 'Full disclaimer & privacy', c2: 'About & how it works',
+    c1: 'Mukammal disclaimer & privacy', c2: 'About aur working',
     copyright: '© 2026 MirasHaq · میراث حق — independent educational tool. Not legal advice, not a government service. Every claim on this site carries its source and date.',
     textSize: 'Text size', language: 'Language'
   },
@@ -32,7 +33,10 @@ const en = {
     englishTitle: 'English',
     englishSample: 'Read and answer in English',
     englishNote: 'Simple English · easy to follow',
-    hint: 'Choose carefully — this sets the language for everything.'
+    romanTitle: 'Roman Urdu',
+    romanSample: 'Roman Urdu mein parhein aur jawab dein',
+    romanNote: 'English letters mein asaan Urdu · left-to-right',
+    hint: 'Ghor se chunein — yeh sab kuch ki zaban set karta hai.'
   },
   home: {
     kicker: 'MirasHaq · میراث حق',
@@ -68,10 +72,10 @@ const en = {
     sttFail: 'STT unavailable — Web Speech ya type karein.',
     savedCases: 'Saved cases', deleteCase: 'Delete',
     noCases: 'Yahan aapke saved cases dikhenge — sirf is device par.',
-    noticeEn: 'Educational guidance only — not legal advice. Har claim ke saath source aur date. Official confirmation se pehle amal na karein. Yeh mustaqil (independent) platform hai — kisi sarkari idaray se wabasta nahi.',
+    noticeEn: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Har claim ke saath source aur date. Official confirmation se pehle amal na karein. Yeh mustaqil (independent) platform hai — kisi sarkari idaray se wabasta nahi.',
     noticeUr: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ Har claim ke saath source aur date. Official confirmation se pehle amal na karein. Yeh mustaqil platform hai — kisi sarkari idaray se wabasta nahi.',
     footerLine: 'No CNIC, no documents, no uploads stored · engine v0.1.0',
-    sourcesMore: 'more sources indexed',
+    sourcesMore: 'aur sources indexed',
     langNote: 'Voice entry: Urdu / Roman / EN'
   },
   flow: {
@@ -94,36 +98,36 @@ const en = {
     confirmTitle: 'Confirm karein',
     cMarhum: 'Marhum', cJur: 'Ilaqah', cWaris: 'Waris', cMaal: 'Maal', cDebts: 'Debts',
     noAsset: 'koi asset nahi — sirf shares',
-    confirmNoticeEn: 'Educational guidance only — not legal advice. Your data stays on this device until you tap compute.',
+    confirmNoticeEn: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Aap ka data compute dabane tak isi device par rehta hai.',
     confirmNoticeUr: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ Aapka data is device par rehta hai jab tak aap compute na dabayein.',
     casePh: 'Case ka naam (optional)',
-    save: '💾 Save case', savedOk: 'Saved on this device ✓', savedFail: 'Save failed (storage full?)',
+    save: 'Case save karein', savedOk: 'Is device par save ho gaya ✓', savedFail: 'Save nahi hua (storage full?)',
     back: '← Wapas', next: 'Aage →',
     needHeir: 'Kam az kam 1 waris chahiye',
     reportCta: 'Report dekhein →',
-    noCnic: 'No CNIC, no document upload — plain facts only.',
+    noCnic: 'Koi CNIC, koi document upload — sirf saada facts.',
     homeLink: 'Home'
   },
   report: {
     crumbDemo: 'Demo report', crumbMine: 'Meri report',
     kicker: 'MirasHaq · میراث حق',
-    titleEn: 'Report of Shares & Succession Route',
+    titleEn: 'Hissay aur Raastay ki Report',
     titleUr: 'حصّوں اور راستے کی رپورٹ',
-    subtitleDemo: 'Fictional family — engine demonstration',
-    subtitleMine: 'Your case — saved on this device only',
+    subtitleDemo: 'Faramoshi khandaan — engine ka demo',
+    subtitleMine: 'Aapka case — sirf is device par save',
     ref: 'Ref', date: 'Date',
-    disclaimerEn: 'Educational guidance only — not legal advice. Figures are computed by a tested deterministic engine from the facts you entered; routes and fees come from dated public sources. Official confirmation is required before acting.',
+    disclaimerEn: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Figures aapke bataye facts par tested deterministic engine se nikalte hain; routes aur fees dated public sources se. Amal se pehle sarkari tasdeeq zaroori.',
     disclaimerUr: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ اعداد ٹیسٹ شدہ انجن نے aapki di hui facts se nikale hain; raste aur fees public sources se hain. Amal se pehle official confirmation zaroori hai.',
     contents: 'Contents',
     toc: [['hisse', '1. Hisse — shares'], ['raasta', '2. Raasta — routes'], ['papers', '3. Papers — documents'], ['haqooq', '4. Haqooq — rights'], ['sources', '5. Sources — citations']],
     sec: [
-      { t: 'Hisse — your shares', u: 'ہسّہ — آپ کے حصے' },
-      { t: 'Raasta — the road for every asset', u: 'راستہ — ہر اثاثے کا راستہ' },
-      { t: 'Papers — what to collect', u: 'کاغذات — کیا جمع کرنا ہے' },
-      { t: 'Haqooq — your rights', u: 'حقوق — آپ کے حقوق' },
-      { t: 'Sources — every citation', u: 'ماخذ — ہر حوالہ' }
+      { t: 'Hisse — aapke hisse', u: 'ہسّہ — آپ کے حصے' },
+      { t: 'Raasta — har asset ka rasta', u: 'راستہ — ہر اثاثے کا راستہ' },
+      { t: 'Papers — kya jama karein', u: 'کاغذات — کیا جمع کرنا ہے' },
+      { t: 'Haqooq — aapke huqooq', u: 'حقوق — آپ کے حقوق' },
+      { t: 'Sources — har hawala', u: 'ماخذ — ہر حوالہ' }
     ],
-    copy: 'Copy', copied: 'Copied ✓', print: '🖨 Print / PDF',
+    copy: 'Copy', copied: 'Copy ho gaya ✓', print: '🖨 Print / PDF',
     emptyTitle: 'Koi case nahi mila',
     emptyBody: 'Pehle guided flow mein facts bharein — 5 sawaal, 60 seconds.',
     ctaFlow: 'Guided flow kholein', ctaDemo: 'Demo dekhein',
@@ -131,10 +135,10 @@ const en = {
   },
   rights: {
     crumb: 'Haqooq',
-    title: 'Haqooq — your rights', titleUr: 'حقوق',
+    title: 'Haqooq — aapke huqooq', titleUr: 'حقوق',
     sub: 'Jo qanoon aapko pehle se deta hai — har line ke saath uska statute ya judgment aur tareekh.',
     flagsHead: 'Rights & guarantees', ombudHead: 'Ombudsperson — provincial routes',
-    noticeEn: 'Not legal advice. Filing a complaint is free of lawyer fees under these statutes — but timelines and vacancies change; confirm current status with the relevant department before filing.',
+    noticeEn: 'Qanooni mashwara nahi. In qawaneen ke tehat shikayat par wakil ki fees nahi — lekin deadlines aur vacancies badalte hain; filing se pehle relevant department se maujooda halat confirm karein.',
     noticeUr: 'قانونی مشورہ نہیں۔ Shikayat darj karna in qawaneen ke tehat muft hai — lekin deadlines aur vacancies badalti hain; filing se pehle current status department se confirm karein.'
   },
   sources: {
@@ -142,49 +146,49 @@ const en = {
     title: 'Sources', titleUr: 'ماخذ',
     sub: 'MirasHaq mein har fee, route aur right in {n} sources se aata hai — fetched dates ke saath taake aap dobara verify kar sakein.',
     fetched: 'fetched',
-    noticeEn: 'Sources are bundled at build time — MirasHaq never scrapes government sites at runtime. Found a link dead or a figure changed? Tell us on Discord so we can re-fetch and re-date it.',
+    noticeEn: 'Sources build ke waqt bundle hote hain — MirasHaq runtime par sarkari sites scrape nahi karta. Link murda ya figure badla? Discord par batayein — hum re-fetch karke date update karein.',
     noticeUr: 'Sources build ke waqt bundle hote hain — MirasHaq government sites ko runtime par scrape nahi karta. Link murda ya figure badla ho to Discord par batayein.'
   },
   about: {
     crumb: 'About',
     title: 'About MirasHaq', titleUr: 'تعارف',
-    howHead: 'How it works',
+    howHead: 'Yeh kaise kaam karta hai',
     how: [
-      'You speak or type the family facts (Urdu / Roman / English) — CNIC-like numbers are masked before any AI sees them.',
-      'AI only parses your sentence into a structured family graph — it never does the maths.',
-      'A deterministic faraid engine (36 tested vectors, Hanafi rules) computes exact fractions.',
-      'The bundled knowledge pack turns shares into routes, papers, fees and rights — each card stamped with its source.',
-      'If AI is offline, the guided flow and engine still work — the core never depends on a vendor.'
+      'Aap bol kar ya likh kar family facts dein (Urdu / Roman / English) — CNIC jaise number AI se pehle mask ho jate hain.',
+      'AI sirf aapka jumla structured family graph mein badalta hai — hissa woh kabhi nahi nikalta.',
+      'Deterministic faraid engine (36 tested vectors, Hanafi rules) exact fractions nikalta hai.',
+      'Bundled knowledge pack hissay ko routes, papers, fees aur haq mein badalta hai — har card apne source ke saath.',
+      'Agar AI offline ho, guided flow aur engine phir bhi kaam karte hain — core kabhi vendor par depend nahi karta.'
     ],
     faqHead: 'FAQ',
     faq: [
-      { q: 'Is this a government website?', a: 'No. MirasHaq is an independent educational platform — not affiliated with NADRA, any court, or any government body. It links to official sources so you can confirm everything yourself.' },
-      { q: 'Is this legal advice?', a: 'No — educational guidance only. Contested or large estates should go to a lawyer; some routes go to the ombudsperson (see Haqooq).' },
-      { q: 'Do you store my family’s data?', a: 'No accounts, no servers for case data. Saved cases live in your browser on this device only. CNIC-like numbers are masked before any AI call.' }
+      { q: 'Kya yeh sarkari website hai?', a: 'Nahi. MirasHaq mustaqil taleemi platform hai — NADRA, kisi adalat ya sarkari idare se wabasta nahi. Official sources par link deta hai taake aap khud confirm kar sakein.' },
+      { q: 'Kya yeh qanooni mashwara hai?', a: 'Nahi — sirf taleemi rehnumai. Tanaqusi ya bare waseelay ke mamlat wakil ke paas jate hain; kuch raste ombudsperson ke paas (Haqooq dekhein).' },
+      { q: 'Kya aap family ka data rakhte hain?', a: 'Na accounts, na servers. Saved cases sirf aapke browser mein is device par. CNIC jaise number AI call se pehle mask hote hain.' }
     ],
     projectHead: 'Project',
-    project: 'Built for Buildathon ’26 (Google Cloud credits proof attached in submission). Engine: vendored islamic-utils (MIT, attribution in NOTICE) + Pakistan-specific patches. Full docs live in the repository.',
+    project: 'Buildathon ’26 ke liye banaya gaya (Google Cloud credits proof submission mein). Engine: vendored islamic-utils (MIT, NOTICE mein attribution) + Pakistan-specific patches. Poore docs repository mein.',
     links: 'Full disclaimer & privacy → · Sources →',
-    noticeEn: 'Built by a small team with AI agents doing the heavy lifting — but rules do the math, and every claim carries a source. Correctness over theatre.',
+    noticeEn: 'Chhoti team ne AI agents ke saath banaya — lekin rules hissa nikalte hain, aur har claim ke saath source hota hai. Correctness hi asli cheez hai.',
     noticeUr: 'AI agents ne kaam kiya lekin hisaab qawaneen (rules) karte hain — har daave ka source hai. Dikhawa nahi, durusti.'
   },
   disclaimer: {
     crumb: 'Disclaimer',
     title: 'Disclaimer & privacy', titleUr: 'ڈسکلیمر',
-    d1En: 'Educational guidance only — not legal advice. MirasHaq explains statutory processes and classical faraid rules with sources. It does not replace a lawyer, a court, NADRA, or any authority. Confirm everything official before acting.',
+    d1En: 'Sirf taleemi rehnumai — qanooni mashwara nahi. MirasHaq sarriyati amal aur classical faraid rules source ke saath samjhata hai. Yeh wakil, adalat, NADRA ya kisi idare ka mutabadil nahi. Amal se pehle har sarkari cheez confirm karein.',
     d1Ur: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ MirasHaq qawaneen ke amal aur faraid ke qawaneen sources ke saath samjhata hai. Yeh wakil, adalat, NADRA ya kisi idaray ka substitute nahi. Amal se pehle har cheez official confirm karein.',
-    d2En: 'Not a government website. MirasHaq is an independent educational project — not affiliated with, endorsed by, or operated by any government body of Pakistan. Official sites end in .gov.pk — always confirm on the official domain.',
+    d2En: 'Sarkari website nahi. MirasHaq mustaqil taleemi project hai — Pakistan ke kisi sarkari idaray se wabasta, unki taraf se, ya unke zariye nahi. Sarkari sites .gov.pk par khatam hoti hain — hamesha official domain par confirm karein.',
     d2Ur: 'Sarkari website nahi. MirasHaq mustaqil tajziati project hai — Pakistan ke kisi bhi sarkari idaray se wabasta nahi, na uski taraf se. Sarkari sites .gov.pk par khatam hoti hain — hamesha official domain par confirm karein.',
-    s1: 'No legal relationship', s1b: 'Use of MirasHaq creates no lawyer–client relationship. Estate disputes, wills, and contested successions require qualified counsel.',
+    s1: 'Koi qanooni rishta nahi', s1b: 'MirasHaq use karne se wakil–muqil rishta nahi banta. Jaidad ke mamlat, wasiyyat aur tanaqusi warasat qualified counsel maangte hain.',
     s1bUr: 'MirasHaq use karne se wakil–muqil ka rishta nahi banta. Jhagre wale mamlat, wasiyyat aur contested warisat ke liye qualified counsel zaroori hai.',
-    s2: 'Sources & accuracy', s2b: 'Every claim card shows its source and fetch date. Laws, fees and procedures change — figures here are date-stamped and must be re-verified with the issuing office.',
+    s2: 'Sources aur durusti', s2b: 'Har claim card par source aur fetch date hai. Qawaneen, fees aur tareeqay badalte hain — yahan figures dated hain aur issuing office se dobara verify karne hain.',
     s2bUr: 'Har claim card par source aur fetch date hai. Qawaneen, fees aur tareeqay badalte hain — yahan ki dates ke saath figures issuing office se dobara verify karein.',
     s3: 'Privacy',
     s3list: [
-      'No accounts. No case data leaves your device (saved cases = browser storage only).',
-      'CNIC-like numbers and mobile numbers are masked before any AI provider call.',
-      'No documents, no audio recordings are stored (voice files are transcribed and discarded).',
-      'AI providers: Gemini → Groq → offline fallback; prompts contain only masked, non-identifying family facts.'
+      'Na accounts. Koi case data device se bahar nahi jata (saved cases = sirf browser storage).',
+      'CNIC jaise number aur mobile number AI provider call se pehle mask hote hain.',
+      'Na kaghazat, na audio recording store hoti (voice files transcribe hoke discard).',
+      'AI providers: Gemini → Groq → offline fallback; prompts mein sirf masked, non-identifying family facts jate hain.'
     ],
     s3listUr: [
       'Koi account nahi. Case data device se bahar nahi jaata (sirf browser storage).',
@@ -192,7 +196,7 @@ const en = {
       'Koi document ya audio record nahi hota (awaaz transcribe hokar delete ho jaati hai).',
       'AI: Gemini → Groq → offline; prompts mein sirf masked family facts jaate hain.'
     ],
-    s4: 'Engine', s4b: 'Shares are computed by a deterministic engine (36 tested vectors), not by an AI model. AI only parses your sentence and explains results. Engine version and disclaimer ID are stamped on every report.',
+    s4: 'Engine', s4b: 'Hissay deterministic engine (36 tested vectors) nikalta hai — AI nahi. AI sirf jumla samajhta hai aur result explain karta hai. Har report par engine version aur disclaimer ID hoti hai.',
     s4bUr: 'Hissay deterministic engine (36 tested vectors) nikalta hai — AI nahi. AI sirf jumla samajhta hai aur result explain karta hai. Har report par engine version aur disclaimer ID hota hai.'
   },
   search: {
@@ -201,24 +205,24 @@ const en = {
     ph: 'e.g. intiqal, fee, ombudsperson, FRC…',
     hint: 'Type at least 2 characters — guides aur sources dono search hote hain.',
     noHits: 'Kuch nahi mila — “intiqal”, “fee”, “ombudsperson” ya “FRC” try karein.',
-    results: 'result(s) · bundled index, last reviewed 1 Dec 2026',
+    results: 'result(s) · bundled index, aakhri janch 1 Dec 2026',
     kindGuide: 'Guide', kindSource: 'Source',
-    loading: 'Loading search…',
-    notice: 'Search runs entirely in your browser over the bundled guide + source index — nothing is sent to a server.',
+    loading: 'Search load ho raha hai…',
+    notice: 'Search poora aapke browser mein bundled guide + source index par chalta hai — kuch server par nahi jata.',
     label: 'Search query'
   },
   notfound: {
     title: 'Yeh page mojood nahi',
-    sub: 'The page you asked for isn’t here — link purana ho sakta hai.',
+    sub: 'Aap jis page ki talash mein thay woh yahan nahi — link purana ho sakta hai.',
     cta: 'Home par wapas jayein'
   },
   guides: {
     crumb: 'Guides',
     title: 'Guides', titleUr: 'رہنمائی',
-    sub: 'Har asset ka rasta, kaghazat aur official fees — sourced, date-stamped guides.',
+    sub: 'Har asset ka rasta, kaghazat aur official fees — source aur tareekh wali guides.',
     read: 'Padhein →',
     steps: 'Steps',
-    noticeEn: 'Educational guidance only — not legal advice. Re-confirm fees and formats with the issuing office before you pay or sign.',
+    noticeEn: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Adaigi ya dastkhat se pehle fees aur format issuing office se dobara confirm karein.',
     noticeUr: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ Adaigi ya dastkhat se pehle fees aur form issuing office se dobara confirm karein.',
     hubNotice: 'Yeh guides wohi bundled knowledge pack use karti hain jo report use karti hai — Sources par har claim ki date ke saath.',
     prev: '← Sab guides', next: 'Apna hissa nikalein →',
@@ -227,7 +231,7 @@ const en = {
   agent: {
     title: 'Miras Agent',
     kicker: 'AI AGENT · LIVE',
-    greeting: 'Assalam-o-Alaikum! I\u2019m Miras Agent. Tell me about the marhum and the heirs in one sentence \u2014 or attach a file (photo of papers, PDF) and I\u2019ll read it and ask what\u2019s missing.',
+    greeting: 'Assalam-o-Alaikum! Main Miras Agent hoon. Apne marhum/marhuma aur warison ke baare mein aik jumla mein bataiye — ya koi file lagayein (kaghazaton ki photo, PDF) mein parh loon aur jo kami ho wo pooch loon.',
     placeholder: 'Yahan likhein \u2014 ya file lagayein, mic use karein, ya drop karein\u2026',
     send: 'Bhejein',
     attach: 'File',
@@ -257,21 +261,72 @@ const en = {
       'Succession certificate kaise banta hai?',
       'Bank account release kaise hoga?', 'Mere liye ombudsperson complaint ka draft banao'
     ],
-    modeQuick: 'Quick', modeDeep: 'Deep', modeResearch: 'Research',
+    modeQuick: 'Fori', modeDeep: 'Gahra', modeResearch: 'Tehqeeq',
     modeQuickTip: 'Ek law, seedha jawab',
     modeDeepTip: '3 laws + rights flow check',
     modeResearchTip: '5 laws + lamba jawab',
     lawsChecked: '{n} qanoon check hue',
     stopGen: 'Rokain',
     browseLaws: 'Qanoon parhein →'
-    ,draftBadge: 'READY DRAFT',
-    copy: 'Copy application',
-    copied: 'Copied ✓',
+    ,draftBadge: 'TAIYAR DRAFAT',
+    copy: 'Darkhwast copy karein',
+    copied: 'Copy ho gaya ✓',
     download: 'Download .txt',
-    draftSlots: (n: number) => `${n} slot${n === 1 ? '' : 's'} still need your details — look for [___]`
+    draftSlots: (n: number) => `${n} khane abhi aapki details maangte hain — [___] dekhein`,
+    chats: 'Chats',
+    artifacts: 'Artifacts',
+    resources: 'Resources',
+    artifactEmpty: 'Agent ki banayi hui files (drafts, action docs) yahan aayengi — chat mein banate hi save ho jayengi.',
+    artifactSaved: 'Artifacts mein save ho gaya ✓',
+    artifactDelete: 'Hataein',
+    latestPill: 'Latest',
+    close: 'Band karein',
+    micPermission: 'Mic permission band hai — address bar ke lock icon se mic allow karein, phir dobara try karein.',
+    micNoSpeech: 'Kuch sunai nahi diya — bol kar dobara try karein.',
+    micNetwork: 'Network masla — internet check karein, ya type karein.',
+    micUnsupported: 'Is browser mein mic support nahi — Chrome ya Edge try karein, ya file/type karein.',
+    micGeneric: 'Mic masla — file ya typing use karein.'
+  },
+  hisse: {
+    kicker: 'PROPERTY ACTION AGENT',
+    title: 'Apna haq hasil karein — qadam ba qadam',
+    sub: 'Kuch sawalon ke jawab dein. Engine aapka hissa nikalega, qanoon check hoga, aur drafts ke sath taiyar action document milega.',
+    goalTitle: 'Aap kya karna chahte hain?',
+    goals: [
+      { t: 'Mera hissa chahiye', d: 'Bhai/rishtedar sab rakha hai aur baantna nahi chahta.' },
+      { t: 'Property bech di / hiba kar di', d: 'Baghair sab warison ke ki gayi sale/gift ko challenge karein.' },
+      { t: 'Qabza chahiye', d: 'Ghar/zameen ka mera hissa physically chahiye.' },
+      { t: 'Sirf hissa nikalein', d: 'Pehle numbers phir agla qadam.' },
+      { t: 'Kaghazat missing hain', d: 'Mujhe nahi pata kaun se kaghazat jama karne hain.' }
+    ],
+    back: 'Wapas', next: 'Aage',
+    qOf: (i: number, n: number) => `Sawal ${i} / ${n}`,
+    qMarhum: 'Asal malik (marhum/marhuma) mard thay ya aurat?',
+    oMale: 'Marhum (mard)', oFemale: 'Marhuma (aurat)',
+    qProvince: 'Property kis soobe mein hai?',
+    oPunjab: 'Punjab', oSindh: 'Sindh', oKpk: 'Khyber Pakhtunkhwa', oIct: 'Islamabad (ICT)',
+    qHolders: 'Ab malkiyat kis ke naam par hai / kaun qabzay mein hai?',
+    oMe: 'Main khud', oBrother: 'Mera bhai/rishtedar', oSomeoneElse: 'Koi aur / clear nahi',
+    qHeirs: 'Kaun se qanooni waris hain? Tap karke add karein — dobara tap = count barhe.',
+    qDocs: 'Kaun se kaghazat pehle se hain?',
+    dFrc: 'FRC', dFard: 'Fard / intiqal', dDeath: 'Wafat ka certificate', dRegistry: 'Registry / title', dNone: 'Koi nahi',
+    qNotice: 'Kya pehle koi legal notice ya shikayat ho chuki?',
+    oYes: 'Ji haan', oNo: 'Nahi',
+    building: 'Aapka action document tayar ho raha hai…',
+    secShare: 'Aapka hissa (engine)',
+    secPlan: 'Action plan',
+    secPapers: 'Kaghazat ki list',
+    secDrafts: 'Taiyar drafts',
+    secHelp: 'Helplines aur sources',
+    saveDoc: 'Artifacts mein save karein',
+    savedDoc: 'Save ho gaya ✓ — sidebar se kholein',
+    engineErr: 'Ye combination calculate nahi hua — waris theek karke dobara koshish karein.',
+    startOver: 'Dobara shuru',
+    ctaFlow: 'Pura calculator kholein',
+    disclaim: 'Sirf taleemi rehnumai — qanooni mashwara nahi. Amal se pehle sarkari tasdeeq karein.'
   },
   laws: {
-    title: 'Pakistani Laws',
+    title: 'Pakistani Qawaneen',
     sub: 'Sections padhein aur search karein — English, Roman, Urdu',
     searchPh: 'Search sections… (talaq, sale, limitation)',
     all: 'Sab',
@@ -282,7 +337,7 @@ const en = {
     langEn: 'English', langRoman: 'Roman', langUr: 'اردو',
     summaryLabel: 'Aasan khulasa',
     originalLabel: 'Asal matn (English)',
-    disclaimer: 'Yeh aasan notes hain — official tarjuma nahi aur qanooni mashwara nahi. Asal English matn hamesha maujood hai. Educational guidance only — not legal advice.',
+    disclaimer: 'Yeh aasan notes hain — official tarjuma nahi aur qanooni mashwara nahi. Asal English matn hamesha maujood hai. Sirf taleemi rehnumai — qanooni mashwara nahi.',
     empty: 'Kuch nahi mila — dusra lafz aazmayein.',
     count: '{n} sections',
     open: 'Matn parhein',
@@ -324,6 +379,9 @@ const ur: Dict = {
     englishTitle: 'English',
     englishSample: 'اردو میں پڑھنا مشکل ہو تو English منتخب کریں',
     englishNote: 'سادہ انگریزی · آسان ہدایات',
+    romanTitle: 'رومان اردو',
+    romanSample: 'رومان اردو میں پڑھیں اور جواب دیں',
+    romanNote: 'انگریزی حروف میں آسان اردو · دائیں سے بائیں',
     hint: 'غور سے منتخب کریں — یہ سب کچھ کی زبان طے کرے گی۔'
   },
   home: {
@@ -560,7 +618,58 @@ const ur: Dict = {
     copy: 'درخواست کاپی کریں',
     copied: 'کاپی ہو گیا ✓',
     download: 'ڈاؤن لوڈ .txt',
-    draftSlots: (n: number) => `${n} خانے ابھی آپ کی تفصیلات چاہتے ہیں — [___] دیکھیں`
+    draftSlots: (n: number) => `${n} خانے ابھی آپ کی تفصیلات چاہتے ہیں — [___] دیکھیں`,
+    chats: 'چیٹیں',
+    artifacts: 'دستاویزات',
+    resources: 'وسائل',
+    artifactEmpty: 'ایجنٹ کی بنائی ہوئی فائلیں (ڈرافٹ، ایکشن دستاویز) یہاں آئیں گی — چیٹ میں بناتے ہی خودبخود محفوظ ہو جائیں گی۔',
+    artifactSaved: 'آرٹیفکٹس میں محفوظ ✓',
+    artifactDelete: 'حذف کریں',
+    latestPill: 'تازہ ترین',
+    close: 'بند کریں',
+    micPermission: 'مائیک کی اجازت بند ہے — ایڈریس بار کے لاک آئیکن سے مائیک allow کریں، پھر دوبارہ کوشش کریں۔',
+    micNoSpeech: 'کچھ سنائی نہیں دیا — بول کر دوبارہ کوشش کریں۔',
+    micNetwork: 'نیٹ ورک کا مسئلہ — انٹرنیٹ چیک کریں، یا ٹائپ کریں۔',
+    micUnsupported: 'اس براؤزر میں مائیک سپورٹ نہیں — Chrome یا Edge آزمائیں، یا فائل/ٹائپنگ کریں۔',
+    micGeneric: 'مائیک کا مسئلہ — فائل یا ٹائپنگ استعمال کریں۔'
+  },
+  hisse: {
+    kicker: 'پراپرٹی ایکشن ایجنٹ',
+    title: 'اپنا حصہ حاصل کریں — قدم بہ قدم',
+    sub: 'کچھ سوالوں کے جواب دیں۔ انجن آپ کا حصہ نکالے گا، قانون چیک ہوگا، اور ڈرافٹس کے ساتھ تیار ایکشن دستاویز ملے گا۔',
+    goalTitle: 'آپ کیا کرنا چاہتے ہیں؟',
+    goals: [
+      { t: 'میرا حصہ چاہیے', d: 'بھائی/رشتہ دار سب رکھے ہے اور بانٹنا نہیں چاہتا۔' },
+      { t: 'جائیداد بیچ دی / ہبا کر دی', d: 'تمام ورثے کے بغیر کی گئی بیع/ہبا کو چیلنج کریں۔' },
+      { t: 'قبضہ چاہیے', d: 'گھر/زمین کا میرا حصہ جسمانی چاہیے۔' },
+      { t: 'صرف حصہ نکالیں', d: 'پہلے اعداد پھر اگلا قدم۔' },
+      { t: 'کاغذات غائب ہیں', d: 'مجھے نہیں معلوم کون سے کاغذات جمع کرنے ہیں۔' }
+    ],
+    back: 'واپس', next: 'آگے',
+    qOf: (i: number, n: number) => `سوال ${i} / ${n}`,
+    qMarhum: 'اساسی مالک (مرحوم/مرحومہ) مرد تھے یا عورت؟',
+    oMale: 'مرحوم (مرد)', oFemale: 'مرحومہ (عورت)',
+    qProvince: 'جائیداد کس صوبے میں ہے؟',
+    oPunjab: 'پنجاب', oSindh: 'سندھ', oKpk: 'خیبر پختونخوا', oIct: 'اسلام آباد (ICT)',
+    qHolders: 'اب ملکیت کس کے نام پر ہے / کون قبضے میں ہے؟',
+    oMe: 'خود میں', oBrother: 'میرا بھائی/رشتہ دار', oSomeoneElse: 'کوئی اور / واضح نہیں',
+    qHeirs: 'کون سے قانونی ورثہ ہیں؟ ٹیپ کرکے شامل کریں — دوبارہ ٹیپ = تعداد بڑھے۔',
+    qDocs: 'کون سے کاغذات پہلے سے ہیں؟',
+    dFrc: 'FRC', dFard: 'فرد / انتقال', dDeath: 'وفات کا سرٹیفکیٹ', dRegistry: 'رجسٹری / ٹائٹل', dNone: 'کوئی نہیں',
+    qNotice: 'کیا پہلے کوئی قانونی نوٹس یا شکایت ہو چکی ہے؟',
+    oYes: 'جی ہاں', oNo: 'نہیں',
+    building: 'آپ کا ایکشن دستاویز تیار ہو رہا ہے…',
+    secShare: 'آپ کا حصہ (انجن)',
+    secPlan: 'ایکشن پلان',
+    secPapers: 'کاغذات کی فہرست',
+    secDrafts: 'تیار ڈرافٹس',
+    secHelp: 'ہیلپ لائنز اور ماخذ',
+    saveDoc: 'آرٹیفکٹس میں محفوظ کریں',
+    savedDoc: 'محفوظ ✓ — سائیڈ بار سے کھولیں',
+    engineErr: 'یہ اندراج حساب نہیں ہو سکا — ورثہ ٹھیک کر کے دوبارہ کوشش کریں۔',
+    startOver: 'دوبارہ شروع',
+    ctaFlow: 'مکمل کیلکولیٹر کھولیں',
+    disclaim: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ عمل سے پہلے سرکاری تصدیق کریں۔'
   },
   laws: {
     title: 'پاکستانی قوانین',
@@ -584,7 +693,7 @@ const ur: Dict = {
   navAria: { main: 'مرکزی', breadcrumb: 'راستہ نمائی' }
 };
 
-export const DICT: Record<Lang, Dict> = { en, ur };
+export const DICT: Record<Lang, Dict> = { en, ur, roman };
 
 export function pick<T extends { en: string; urdu?: string }>(lang: Lang, o: T): string {
   return lang === 'ur' && o.urdu ? o.urdu : o.en;

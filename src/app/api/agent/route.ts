@@ -85,7 +85,7 @@ function buildContext(
     parts.push(
       `[DOCUMENT ANATOMY — ${anatomy.id}]\n${anatomy.title[lang]}\n` +
       anatomy.fields.map((f, i) => `${i + 1}. ${f.name}: ${f.purpose[lang]}`).join('\n') +
-      `\nUsed for: ${anatomy.usedFor[lang]}\n${DICT[locale === 'roman' ? 'en' : locale].agent.disclaimer}`
+      `\nUsed for: ${anatomy.usedFor[lang]}\n${DICT[locale].agent.disclaimer}`
     );
   }
   if (hits.length > 0) parts.push(statuteContext(hits, cfg.excerpt));
@@ -403,7 +403,7 @@ function offlineReply(
   hits: StatuteHit[],
   anatomy: ReturnType<typeof detectAnatomy>
 ): QaResult {
-  const t = DICT[locale === 'roman' ? 'en' : locale];
+  const t = DICT[locale];
   if (flow) {
     const lang = locale === 'ur' ? 'ur' : 'en';
     const steps = flow.steps.map((s, i) => `${i + 1}. ${s[lang]}`).join('\n');

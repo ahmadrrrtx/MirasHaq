@@ -329,3 +329,43 @@ _Updated: 1 Dec 2026 (night) · ED_
 
 **Gates:** tsc ✓ · lint 0 err/107 warn · vitest **282/282 · 19 files** · build ✓ · security-gate §5 (no innerHTML) ✓.
 **Live:** draft stream → official complaint, 15 slots, provider groq, citations ×3 · legal-aid reply cites 0800/1043/Act X with sources · flow regression ✓ · routes 200 in <1.4s.
+
+
+## 020 · Sprint-4 product build: agent workspace v4 + hisse-agent + trilingual + mic/SVG (2026-12-02)
+
+**Plan:** `docs/plan-agent-product.md` (R1–R7 research · team role board · 7-step build order).
+
+**Shipped**
+1. **Knowledge** — `agent-flows.json` 6 → 8: `succession_certificate_punjab` (NADRA SFU 5-step
+   route vs Succession Act 1925 court route, fees Rs10k/20k, 14-day objection — no more fallback
+   "no sourced answer") and `property_recovery_cohair` (FRC → legal notice15–30d → suit + Order 39
+   R.1–2 injunction → constructive possession → execution/mutation/mesne profits). Every step
+   sourceId-verified against the32-source pack. `applications.json` 3 → 5: `nadra_schedule1_authorization`
+   + `partition_demand_notice`; `detectApplication` branches added (action-gate kept).
+2. **Trilingual i18n `en | ur | roman`** — root cause fixed: the old `en` dict was Roman-Urdu text
+   (why English mode showed Roman). New `src/lib/dict-en.ts` = proper English; old en → `roman`
+   dict with English remnants Romanized (mode labels, disclaimers, about/FAQ, report chrome…);
+   `ur` Nastaliq untouched. +60 new keys ×3 (sidebar/artifacts/mic errors/hisse section).
+   Chooser =3 options (اردو / Roman Urdu / English); cookie+localStorage accept `roman`
+   (layout.tsx, lang.tsx); home hardcoded English notice → `t.home.noticeEn`; agent API DICT
+   lookups now use the real `roman` dict.
+3. **Icons + mic** — `src/components/icons.tsx`: designed inline SVG (bolt/lens/book/clip/refresh/
+   spark/down/menu), no emoji (test-enforced). Mic: explicit BCP-47 fallback chains
+   (`ur-PK→ur-IN→ur`, `en-PK→en-GB→en-US→en`, roman speaks ur first), error-code→i18n message map
+   (not-allowed / no-speech / network / language-not-supported), Firefox feature-detect with
+   file/typing fallback notice.
+4. **/agent v4 workspace** — left sidebar (Chats history · Artifacts list openable+downloadable ·
+   Resources), mobile overlay; draft replies auto-save as artifacts; artifact drawer
+   (open/copy/download/delete); programmatic instant auto-scroll + "↓ Latest" pill when scrolled
+   up; DocCard extracted to `src/components/doc-card.tsx` for reuse.
+5. **/hisse-agent** — goal select →6-step interview → client-side `computeShares` (vendor engine,
+   pure) → staged plan from bundled flow (sourceIds) + papers checklist + bundled draft templates →
+   **Action Document** saved as artifact (`action-doc`). Nav "Hisse Calculator" → `/hisse-agent`;
+   classic `/flow` stays linked (guides/report/home).
+6. **Tests** — `tests/unit/sprint4.test.ts` ×7: three-dict key parity, script guards (ur=Nastaliq,
+   roman≠Arabic, en=English), no-emoji controls/icons, new flows/apps source gates; applications
+   exact-kind lists updated3 →5.
+
+**Gates:** tsc ✓ · lint ✓ · vitest **289/289 · 20 files** · next build ✓ (32 pages, `/hisse-agent`
+29.1 kB) · security-gate §5 (no innerHTML) ✓. Local build OOM episode: stray `next dev`+orphan
+`next build` killed, `.next` cleaned, heap capped1400MB — box is only2GB.

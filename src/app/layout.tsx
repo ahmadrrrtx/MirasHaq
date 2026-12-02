@@ -16,8 +16,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // First-paint language from cookie → no English→Urdu blink on reload (user fix request).
   const store = await cookies();
-  const lang = store.get('mh-lang')?.value === 'ur' ? 'ur' : 'en';
-  const chosen = store.get('mh-lang')?.value === 'ur' || store.get('mh-lang')?.value === 'en';
+  const rawLang = store.get('mh-lang')?.value;
+  const lang = rawLang === 'ur' || rawLang === 'roman' ? rawLang : 'en';
+  const chosen = lang === 'ur' || lang === 'en' || lang === 'roman';
 
   return (
     <html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>

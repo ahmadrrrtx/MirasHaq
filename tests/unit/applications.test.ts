@@ -56,9 +56,12 @@ describe('knowledge/applications.json', () => {
     }[];
   };
 
-  it('covers the three ready-to-send kinds with trilingual fields', () => {
+  it('covers the five ready-to-send kinds with trilingual fields', () => {
     const ids = data.kinds.map((k) => k.id);
-    expect(ids).toEqual(['ombudsperson_complaint', 'legal_notice', 'plain_application']);
+    expect(ids).toEqual([
+      'ombudsperson_complaint', 'legal_notice', 'plain_application',
+      'nadra_schedule1_authorization', 'partition_demand_notice'
+    ]);
     for (const k of data.kinds) {
       expect(k.sections.length).toBeGreaterThanOrEqual(5);
       expect(k.title.en && k.title.ur).toBeTruthy();
@@ -124,9 +127,10 @@ describe('buildFallbackDraft + legal-aid context', () => {
     expect(ur.body).toContain('تصدیق');
   });
 
-  it('lists all three kinds', () => {
+  it('lists all five kinds', () => {
     expect(listApplications().map((k) => k.id)).toEqual([
-      'ombudsperson_complaint', 'legal_notice', 'plain_application'
+      'ombudsperson_complaint', 'legal_notice', 'plain_application',
+      'nadra_schedule1_authorization', 'partition_demand_notice'
     ]);
   });
 

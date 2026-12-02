@@ -7,7 +7,7 @@ export function agentSystemPrompt(
 ): string {
   const langLine =
     locale === 'ur'
-      ? 'Answer ONLY in Urdu (Nastaliq-friendly simple Urdu).'
+      ? 'Answer ONLY in Urdu SCRIPT (simple Nastaliq-style Urdu, written in اردو letters) — NEVER Roman Urdu, never English.'
       : locale === 'roman'
         ? 'Answer ONLY in simple Roman Urdu.'
         : 'Answer ONLY in simple, plain English.';
