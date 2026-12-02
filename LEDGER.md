@@ -312,3 +312,20 @@ _Updated: 1 Dec 2026 (night) · ED_
 - Gates: **272/272** (257+15 new: laws-trilingual 5, agent-stream 10) · tsc · lint 0 errors ·
   build **31 pages** · live smokes: stream SSE (status+9 think+153 answer+done w/ 4 citations),
   /api/laws polygamy→ur headings, non-stream JSON regression, /laws+/agent 200.
+
+
+## 019 · Ready-to-send application drafts + legal-aid brain + chooser-speed fix (2026-12-02)
+
+**Plan:** `docs/plan-agent-application.md` (research: ombudsperson official complaint structure, helplines/NGOs, SC July-2026 inheritance ruling).
+
+**Shipped**
+1. **`knowledge/applications.json`** — 3 official-style templates (`ombudsperson_complaint` · `legal_notice` · `plain_application`), trilingual fields, `[___]` slots only, source-linked (ombudspersonpunjab how-we-do, FOSPAH, MFLO).
+2. **`knowledge/legal-aid.json`** — helplines (1043, 1099, AGHS 0800-00123, FOSPAH, KP Ombudsperson), NGOs (AGHS/HRCP/WLA/PBC/PCSW), 4 regional complaint routes (Punjab/Islamabad/KP/Civil court), law names — every row sourceId-verified.
+3. **`knowledge/sources.json` 15 → 20** (ombudsperson how-we-do, pakera FOSPAH/KP, qanoon inheritance, AGHS, SC 2026 ruling).
+4. **`/api/agent`**: `detectApplication` (action+kind) → deterministic LLM fill (temp 0, headings kept, no invented facts) → stream `status{kind:draft}` → line-by-line `answer` → `done{kind:'draft', draft:{title,body,missing,processNote,disclaimer}}`; `detectLegalAid` → `[LEGAL AID]` context block (helplines/orgs/routes + sourceIds). Non-stream `kind:'draft'` too. Offline fallback = full template with slots.
+5. **`/agent` UI**: DocCard document card (official paper look, `[___]` highlighted, Copy + Download .txt, missing-slots banner, disclaimer), live doc streaming + blinking caret, **fresh chat every open** (session restore removed), 7th example (“ombudsperson complaint draft banao”).
+6. **Chooser-speed fix**: splash sets `window.__mhSplashDone`; chooser opens instantly on late mount, fallback 2600→1500ms; **all 10 routes warmed after restart** (cold Turbopack = the observed “~2 min” selector delay).
+7. `tests/unit/applications.test.ts` ×11 (detection rules, templates, sourceId resolution, no invented digits/sections).
+
+**Gates:** tsc ✓ · lint 0 err/107 warn · vitest **282/282 · 19 files** · build ✓ · security-gate §5 (no innerHTML) ✓.
+**Live:** draft stream → official complaint, 15 slots, provider groq, citations ×3 · legal-aid reply cites 0800/1043/Act X with sources · flow regression ✓ · routes 200 in <1.4s.

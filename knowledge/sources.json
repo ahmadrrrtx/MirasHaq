@@ -131,6 +131,46 @@
       "url": "https://huggingface.co/datasets/heyIamUmair/pakistani-law-family-criminal-property",
       "fetchedAt": "2026-12-01",
       "confidence": "high"
+    },
+    {
+      "id": "src-ombudsmanpunjab-how",
+      "publisher": "Punjab Ombudsperson (official)",
+      "title": "How We Do — plain-paper complaint, CNIC copy, affidavit, no court fee",
+      "url": "https://ombudsmanpunjab.gov.pk/how_we_do",
+      "fetchedAt": "2026-12-02",
+      "confidence": "high"
+    },
+    {
+      "id": "src-pakera-fospah",
+      "publisher": "Pakera (guide, cites Pakistan Code Act XII of 2020)",
+      "title": "Women’s Property Rights Complaint in Islamabad: FOSPAH — portal, phone, 60-day process",
+      "url": "https://pakera.pk/women-property-rights-complaint-islamabad-fospah-ombudsperson/",
+      "fetchedAt": "2026-12-02",
+      "confidence": "medium"
+    },
+    {
+      "id": "src-qanoon-women-inheritance",
+      "publisher": "Qanoon-i-Dastak",
+      "title": "Women Inheritance Rights: laws, helplines 1043/1099, where a woman can complain",
+      "url": "https://qanoonidastak.com.pk/women-inheritance-rights/",
+      "fetchedAt": "2026-12-02",
+      "confidence": "medium"
+    },
+    {
+      "id": "src-aghs-legal-aid",
+      "publisher": "Stop Harassment Now",
+      "title": "Widows & inheritance disputes — AGHS Legal Aid Cell 0800-00123, free legal help for women",
+      "url": "https://stopharassmentnow.org/widows-harassment-inheritance-pakistan/",
+      "fetchedAt": "2026-12-02",
+      "confidence": "medium"
+    },
+    {
+      "id": "src-sc-inheritance-jul2026",
+      "publisher": "Life in Pakistan",
+      "title": "SC restores women’s inheritance rights (1 Jul 2026) — pre-1955 rulings overturned, aid offers",
+      "url": "https://lifeinpakistan.net/sc-restores-womens-inheritance-rights-july-1-2026/",
+      "fetchedAt": "2026-12-02",
+      "confidence": "medium"
     }
   ]
 }

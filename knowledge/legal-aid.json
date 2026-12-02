@@ -1,0 +1,218 @@
+{
+ "_meta": {
+  "builtAt": "2026-12-02",
+  "disclaimer": "Educational guidance only — not legal advice. Verify numbers and offices before acting; this platform is not affiliated with any government body or NGO.",
+  "sources": [
+   "src-qanoon-women-inheritance",
+   "src-aghs-legal-aid",
+   "src-pakera-fospah",
+   "src-pakera-kp-ombud",
+   "src-sc-inheritance-jul2026",
+   "src-punjab-women-property-2021",
+   "src-ombudsmanpunjab-how",
+   "src-lhc-pld711",
+   "src-dataset-paklaw",
+   "src-lawyer-common-problems"
+  ]
+ },
+ "helplines": [
+  {
+   "id": "punjab-women-1043",
+   "label": {
+    "en": "Punjab Women Helpline (property & inheritance, 24/7)",
+    "ur": "پنجاب ویمن ہیلپ لائن (جائیداد و وراثت، 24/7)"
+   },
+   "number": "1043",
+   "sourceId": "src-qanoon-women-inheritance"
+  },
+  {
+   "id": "mohr-1099",
+   "label": {
+    "en": "Ministry of Human Rights — women property issues",
+    "ur": "انسانی حقوق وزارت — خواتین کی جائیداد کے معاملات"
+   },
+   "number": "1099",
+   "sourceId": "src-qanoon-women-inheritance"
+  },
+  {
+   "id": "aghs-legal-aid",
+   "label": {
+    "en": "AGHS Legal Aid Cell — free legal help for women",
+    "ur": "AGHS قانونی امداد — خواتین کے لیے مفت قانونی مدد"
+   },
+   "number": "0800-00123",
+   "sourceId": "src-aghs-legal-aid"
+  },
+  {
+   "id": "fospah-phone",
+   "label": {
+    "en": "FOSPAH complaints (Islamabad property)",
+    "ur": "FOSPAH شکایات (اسلام آباد جائیداد)"
+   },
+   "number": "0344-4367367",
+   "sourceId": "src-pakera-fospah"
+  },
+  {
+   "id": "kp-ombudsperson",
+   "label": {
+    "en": "KP Ombudsperson Secretariat (Peshawar)",
+    "ur": "KP Ombudsperson سیکرٹریٹ (پشاور)"
+   },
+   "number": "091-9212308",
+   "sourceId": "src-pakera-kp-ombud"
+  }
+ ],
+ "orgs": [
+  {
+   "id": "aghc",
+   "name": "AGHS Legal Aid Cell",
+   "help": {
+    "en": "Free legal assistance for women (family/property).",
+    "ur": "خواتین کے لیے مفت قانونی امداد (خاندانی/جائیداد)।"
+   },
+   "contact": "0800-00123",
+   "sourceId": "src-aghs-legal-aid"
+  },
+  {
+   "id": "hrcp",
+   "name": "Human Rights Commission of Pakistan (HRCP)",
+   "help": {
+    "en": "Welcomed the SC inheritance ruling; rights advocacy & referrals.",
+    "ur": "SC وراثتی فیصلے کا استقبال؛ حقوقی اور حوالہ جات۔"
+   },
+   "contact": null,
+   "sourceId": "src-sc-inheritance-jul2026"
+  },
+  {
+   "id": "wla",
+   "name": "Women Lawyers Association",
+   "help": {
+    "en": "Offered pro-bono legal aid for women pursuing inheritance claims.",
+    "ur": "وراثت کے دعوے کے لیے مفت قانونی امداد کی پیشکش۔"
+   },
+   "contact": null,
+   "sourceId": "src-sc-inheritance-jul2026"
+  },
+  {
+   "id": "pbc",
+   "name": "Pakistan Bar Council — legal aid committees",
+   "help": {
+    "en": "Directed bar associations to help women file claims.",
+    "ur": "خواتین کے دعوے میں مدد کی ہدایت۔"
+   },
+   "contact": null,
+   "sourceId": "src-sc-inheritance-jul2026"
+  },
+  {
+   "id": "pcsw",
+   "name": "Punjab Commission on the Status of Women (PCSW)",
+   "help": {
+    "en": "Official guidance on property complaints + helpline 1043.",
+    "ur": "جائیداد شکایات پر سرکاری رہنمائی + ہیلپ لائن 1043۔"
+   },
+   "contact": "1043",
+   "sourceId": "src-qanoon-women-inheritance"
+  }
+ ],
+ "routes": [
+  {
+   "id": "route-punjab-ombudsperson",
+   "region": "Punjab",
+   "label": {
+    "en": "Free complaint to Ombudsperson Punjab (Act X of 2021)",
+    "ur": "Ombudsperson Punjab کو مفت شکایت (Act X of 2021)"
+   },
+   "how": {
+    "en": "Plain-paper complaint + CNIC copy + affidavit (not subjudice). No fee, no lawyer needed. DC inquiry ≤15 days, order preferably ≤60 days; police/district restore possession. Anyone — including an NGO — may file for her.",
+    "ur": "سادہ کاغذ پر شکایت + CNIC کاپی + affidہویت (معروضہ نہیں)۔ فیس نہیں، وکیل ضرورت نہیں۔ DC تحقیق ≤15 دن، حکم ≤60 ترجیحاً؛ پولیس/ضلع قبضہ واپس۔ کوئی بھی — NGO سمیت — اس کی طرف سے دائر کر سکتا ہے۔"
+   },
+   "contact": null,
+   "sourceId": "src-punjab-women-property-2021",
+   "extraSourceId": "src-ombudsmanpunjab-how"
+  },
+  {
+   "id": "route-islamabad-fospah",
+   "region": "Islamabad",
+   "label": {
+    "en": "FOSPAH online complaint (Islamabad Capital Territory)",
+    "ur": "FOSPAH آن لائن شکایت (اسلام آباد دارالحکومت)"
+   },
+   "how": {
+    "en": "Register at complaints.fospah.gov.pk with CNIC; attach fard/registry/mutation/succession cert. Free; order aimed within 60 days; a pending court case does not stop the complaint.",
+    "ur": "complaints.fospah.gov.pk پر CNIC سے رجسٹریشن؛ فرد/رجسٹری/جانشینی/سرٹیفکیٹ منسلک کریں۔ مفت؛ 60 دن میں حکم کا ارادہ؛ عدالتی مقدمہ روک نہیں۔"
+   },
+   "contact": "0344-4367367 · 051-9218845 · complaints@fospah.gov.pk",
+   "sourceId": "src-pakera-fospah"
+  },
+  {
+   "id": "route-kp-ombudsperson",
+   "region": "Khyber Pakhtunkhwa",
+   "label": {
+    "en": "KP Ombudsperson complaint (Women’s Property Act 2019)",
+    "ur": "KP Ombudsperson شکایت (خواتین جائیداد Act 2019)"
+   },
+   "how": {
+    "en": "Write the complaint (name, CNIC, property, who holds it, since when), send to the Ombudsperson Secretariat Peshawar — call 091-9212308 first. Free, no lawyer; DC inquiry follows.",
+    "ur": "شکایت لکھیں (نام، CNIC، ملک، کس کے قبضے میں، کب سے) — Ombudsperson Secretariat پشاور بھیجیں — پہلے 091-9212308 پر کال۔ مفت، وکیل نہیں؛ DC تحقیق ہوگی۔"
+   },
+   "contact": "091-9212308",
+   "sourceId": "src-pakera-kp-ombud"
+  },
+  {
+   "id": "route-civil-court",
+   "region": "All Pakistan",
+   "label": {
+    "en": "Civil court — recovery/partition through an advocate",
+    "ur": "عدالت مدنی — وکیل کے ذریعے واپسی/تقسیم"
+   },
+   "how": {
+    "en": "For refusal/eviction: file a civil suit (recovery of possession / partition of inherited property) via an advocate; the ombudsperson route can run in parallel (LHC PLD 2023 Lahore 711).",
+    "ur": "انکار/بے دخلی: وکیل کے ذریعے مدنی دعوی (قبضہ واپسی / وراثتی تقسیم)؛ Ombudsperson راستہ ساتھ چل سکتا ہے (LHC PLD 2023 Lahore 711)।"
+   },
+   "contact": null,
+   "sourceId": "src-lhc-pld711"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Muslim Family Laws Ordinance, 1961",
+   "note": {
+    "en": "Marriage, talaq notice, succession representation.",
+    "ur": "نکاح، طلاق کی اطلاع، وراثت کی نمائندگی۔"
+   },
+   "sourceId": "src-dataset-paklaw"
+  },
+  {
+   "name": "Muslim Personal Law (Shariat) Application Act, 1962",
+   "note": {
+    "en": "Applies Muslim personal law to succession matters.",
+    "ur": "وراثت کے معاملات میں مسلم ذاتی قانون لاگو۔"
+   },
+   "sourceId": "src-qanoon-women-inheritance"
+  },
+  {
+   "name": "Partition Act, 1893",
+   "note": {
+    "en": "Partition of joint property among co-owners.",
+    "ur": "مشترکہ ملک کی تقسیم۔"
+   },
+   "sourceId": "src-qanoon-women-inheritance"
+  },
+  {
+   "name": "Punjab Enforcement of Women’s Property Rights Act, 2021",
+   "note": {
+    "en": "Free ombudsperson complaint; restore possession.",
+    "ur": "ممفت Ombudsperson شکایت؛ قبضہ واپسی۔"
+   },
+   "sourceId": "src-punjab-women-property-2021"
+  },
+  {
+   "name": "Prevention of Anti-Women Practices Act, 2011 (PPC s.498-A)",
+   "note": {
+    "en": "Depriving a woman of inheritance may be criminal — verify exact text on Pakistan Code / with a lawyer (figures not quoted here).",
+    "ur": "خاتون کو وراثت سے محروم کرنا جرم ہو سکتا ہے — بالکل متن Pakistan Code / وکیل سے تصدیق کریں (یہاں عدد نہیں)۔"
+   },
+   "sourceId": "src-qanoon-women-inheritance"
+  }
+ ]
+}

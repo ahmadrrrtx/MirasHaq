@@ -13,8 +13,8 @@ export default function Splash() {
     const total = reduce ? 350 : 1400;
     setPhase('show');
     const t1 = window.setTimeout(() => setPhase('out'), total - 280);
-    const t2 = window.setTimeout(() => { setPhase('hidden'); window.dispatchEvent(new Event('mh:splash-end')); }, total);
-    const skip = () => { setPhase('out'); window.dispatchEvent(new Event('mh:splash-end')); };
+    const t2 = window.setTimeout(() => { setPhase('hidden'); (window as Window & { __mhSplashDone?: boolean }).__mhSplashDone = true; window.dispatchEvent(new Event('mh:splash-end')); }, total);
+    const skip = () => { setPhase('out'); (window as Window & { __mhSplashDone?: boolean }).__mhSplashDone = true; window.dispatchEvent(new Event('mh:splash-end')); };
     window.addEventListener('pointerdown', skip);
     window.addEventListener('keydown', skip);
     return () => {

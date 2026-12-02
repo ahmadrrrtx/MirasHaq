@@ -11,9 +11,10 @@ import { parseWithChain } from '@/lib/llm/chain';
 import { agentSystemPrompt } from '@/lib/llm/agent-prompt';
 import { extractFiles, MAX_FILES, MAX_B64_CHARS, type FilePart } from '@/lib/llm/vision';
 import {
-  searchStatutes, detectFlow, detectAnatomy, looksLikeFacts,
+  searchStatutes, detectFlow, detectAnatomy, looksLikeFacts, buildLegalAidContext,
   MODE_CONFIG, normalizeMode, type StatuteHit, type ThinkMode
 } from '@/lib/agent-search';
+import { detectApplication, detectLegalAid, buildFallbackDraft, type Draft, type AppKind } from '@/lib/applications';
 import { createAgentStreamParser } from '@/lib/llm/stream-format';
 import sourcesPkg from '@k/sources.json';
 import { DICT, type Lang } from '@/lib/i18n';
@@ -283,6 +284,119 @@ async function streamQaCall(
   return 'offline';
 }
 
+// ── Ready-to-send application drafts (sprint-3) ──────────────────────────────
+type DraftFill = { body: string; missing: string[] } | null;
+
+function serializeTemplate(kind: AppKind): string {
+  const parts = [
+    `TITLE: ${kind.title.en}`,
+    `WHEN: ${kind.when.en}`,
+    `TO:\n${kind.to.en}`,
+    `SUBJECT:\n${kind.subject.en}`,
+    ...kind.sections.map((s) => `${s.heading.en}\n${s.body.en}`),
+    `PROCESS NOTE: ${kind.processNote.en}`
+  ];
+  return parts.join('\n---\n');
+}
+
+/** LLM fill (temp 0, official structure kept, no invented facts) → null on failure. */
+async function draftCall(kind: AppKind, convo: string, locale: Lang | 'roman'): Promise<{ fill: DraftFill; provider: 'gemini' | 'groq' | null }> {
+  const ur = locale === 'ur';
+  const prompt =
+    'You are preparing a ready-to-send application for a Pakistani user. ' +
+    'Fill ONLY with facts present in the conversation. Keep every heading exactly as given. ' +
+    'Each unfilled slot stays as [___]. Never invent names, CNIC numbers, dates, money, or law sections. ' +
+    (ur ? 'Write the body in natural Roman Urdu; keep official headings exactly as given. ' : '') +
+    'Return ONLY JSON {"body":"<full application text>","missing":["<short description of each remaining slot>"]}.\n\n' +
+    'TEMPLATE:\n' + serializeTemplate(kind) + '\n\nCONVERSATION:\n' + convo.slice(-3000);
+
+  const gemKey = process.env.GEMINI_API_KEY;
+  if (gemKey) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 16_000);
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.8-flash'}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0, maxOutputTokens: 3000, responseMimeType: 'application/json' }
+          }),
+          signal: ctrl.signal
+        }
+      );
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+        const raw = data.candidates?.[0]?.content?.parts?.map((x) => x.text ?? '').join('') ?? '';
+        const fill = parseDraftFill(raw);
+        if (fill) return { fill, provider: 'gemini' };
+      }
+    } catch { /* next */ }
+  }
+
+  const groqKey = process.env.GROQ_API_KEY;
+  if (groqKey) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25_000);
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+          temperature: 0,
+          max_tokens: 3000,
+          response_format: { type: 'json_object' },
+          messages: [{ role: 'user', content: prompt }]
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+        const fill = parseDraftFill(data.choices?.[0]?.message?.content ?? '');
+        if (fill) return { fill, provider: 'groq' };
+      }
+    } catch { /* offline next */ }
+  }
+  return { fill: null, provider: null };
+}
+
+function parseDraftFill(raw: string): DraftFill {
+  try {
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+    const parsed = JSON.parse(cleaned) as { body?: unknown; missing?: unknown };
+    if (typeof parsed.body !== 'string' || parsed.body.trim().length < 200) return null;
+    const missing = Array.isArray(parsed.missing)
+      ? parsed.missing.filter((x): x is string => typeof x === 'string').slice(0, 20)
+      : [];
+    return { body: parsed.body.trim().slice(0, 14000), missing };
+  } catch {
+    return null;
+  }
+}
+
+function composeDraft(kind: AppKind, fill: DraftFill, locale: Lang | 'roman'): Draft {
+  const lang = locale === 'ur' ? 'ur' : 'en';
+  const base = fill
+    ? { kindId: kind.id, title: kind.title[lang], when: kind.when[lang], processNote: kind.processNote[lang], body: fill.body, missing: fill.missing }
+    : (() => { const f = buildFallbackDraft(kind, lang); return { kindId: f.kindId, title: f.title, when: f.when, processNote: f.processNote, body: f.body, missing: f.missing }; })();
+  return {
+    ...base,
+    missing: base.missing.length ? base.missing : ['[___]'],
+    disclaimer: 'Educational draft — not legal advice. Verify facts and confirm the current official format before sending.'
+  };
+}
+
+function draftFollowUps(locale: Lang | 'roman'): string[] {
+  return locale === 'ur'
+    ? ['ڈرافٹ میں چیک کریں: کیا سارے [___] بھر گئے؟', 'اگلا قدم: دفتر میں جمع کریں، یا عدالت مدنی کے بارے میں پوچھیں؟']
+    : ['Check the draft — are all [___] filled in?', 'Next step: submit it, or ask about the civil-court route?'];
+}
+
 function offlineReply(
   locale: Lang | 'roman',
   flow: ReturnType<typeof detectFlow>,
@@ -379,6 +493,9 @@ export async function POST(req: Request) {
   const anatomy = !flow ? detectAnatomy(convo) : null;
   const cfg = MODE_CONFIG[mode];
   const hits = searchStatutes(convo, cfg.k);
+  const appKind = detectApplication(convo);
+  const aidBlock = detectLegalAid(convo) ? '\n\n' + buildLegalAidContext(locale === 'ur' ? 'ur' : 'en') : '';
+  const ctxBlock = buildContext(locale, mode, flow, anatomy, hits) + aidBlock;
 
   // priority: rights flow / anatomy answers beat fact-parsing
   const factsLikely = looksLikeFacts(convo) && !anatomy && !flow;
@@ -413,6 +530,33 @@ export async function POST(req: Request) {
           } catch { /* closed */ }
         };
         try {
+          if (appKind) {
+            emit({ type: 'status', phase: 'retrieving', found: 0, flow: null, mode });
+            emit({ type: 'status', phase: 'thinking', found: 1, flow: null, mode });
+            emit({
+              type: 'thinking',
+              delta: locale === 'ur'
+                ? 'آفیشل ٹیمپلیٹ سے ڈرافٹ تیار ہو رہا ہے — صرف معلومات کی گفتگو سے بھری جائے گی۔'
+                : 'Preparing the draft from the official template — filling only facts from our conversation.'
+            });
+            const { fill, provider } = await draftCall(appKind, convo, locale);
+            const draft = composeDraft(appKind, fill, locale);
+            emit({ type: 'status', phase: 'answering', found: 1, flow: null, mode, kind: 'draft' });
+            const lines = draft.body.split('\n');
+            for (const l of lines) {
+              emit({ type: 'answer', delta: l + '\n' });
+              await new Promise((r) => setTimeout(r, 18));
+            }
+            const draftCitations = appKind.sourceIds.map((id) => ({ ref: sourceById(id)?.title ?? id, sourceId: id }));
+            emit({
+              type: 'done', kind: 'draft', draft,
+              followUps: draftFollowUps(locale),
+              citations: draftCitations,
+              sources: resolveSources(draftCitations),
+              provider: provider ?? 'offline', fileRead, extracted
+            });
+            return;
+          }
           if (factsLikely) {
             emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: null, mode });
             const parsed = await parseWithChain({ rawTranscript: convo, locale: locale === 'roman' ? 'roman' : locale });
@@ -426,12 +570,12 @@ export async function POST(req: Request) {
             } else {
               // fall back to a grounded reply
               emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-              await streamQaCall(buildContext(locale, mode, flow, anatomy, hits), lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
+              await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
             }
             return;
           }
           emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-          await streamQaCall(buildContext(locale, mode, flow, anatomy, hits), lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
+          await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
         } catch {
           emit({ type: 'error', code: 'internal' });
         } finally {
@@ -440,6 +584,19 @@ export async function POST(req: Request) {
       }
     });
     return new Response(stream, { headers: sseHeaders });
+  }
+
+  // ── non-stream: application draft ──
+  if (appKind) {
+    const { fill, provider } = await draftCall(appKind, convo, locale);
+    const draft = composeDraft(appKind, fill, locale);
+    const draftCitations = appKind.sourceIds.map((id) => ({ ref: sourceById(id)?.title ?? id, sourceId: id }));
+    return NextResponse.json({
+      kind: 'draft', draft,
+      followUps: draftFollowUps(locale),
+      sources: resolveSources(draftCitations),
+      provider: provider ?? 'offline', fileRead, extracted
+    });
   }
 
   // ── non-stream: facts → engine (never LLM math) ──
@@ -456,8 +613,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const contextBlock = buildContext(locale, mode, flow, anatomy, hits);
-  const qa = await qaCall(contextBlock, lastUser, locale);
+  const qa = await qaCall(ctxBlock, lastUser, locale);
   if (qa) {
     return NextResponse.json({
       kind: 'reply', reply: qa.reply,

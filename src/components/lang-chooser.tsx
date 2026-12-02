@@ -13,8 +13,10 @@ export default function LangChooser() {
     if (chosen) return;
     let done = false;
     const open = () => { if (!done) { done = true; setShow(true); } };
+    // Splash may already be done (late mount / warm reload) — open instantly.
+    if ((window as Window & { __mhSplashDone?: boolean }).__mhSplashDone) { open(); return; }
     window.addEventListener('mh:splash-end', open);
-    const fallback = window.setTimeout(open, 2600);
+    const fallback = window.setTimeout(open, 1500);
     return () => {
       window.removeEventListener('mh:splash-end', open);
       window.clearTimeout(fallback);

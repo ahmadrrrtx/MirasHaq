@@ -14,14 +14,16 @@ import { useLang } from '@/components/lang';
 import { REL_LABELS } from '@/lib/labels';
 import type { HeirGraph } from '@/engine/types';
 
+type DraftMeta = { kindId: string; title: string; processNote: string; disclaimer: string; missing: string[]; body?: string };
 type Msg = {
   role: 'agent' | 'user';
   text: string;
   files?: string[];
-  kind?: 'summary' | 'error' | 'reply';
+  kind?: 'summary' | 'error' | 'reply' | 'draft';
   thinking?: string;
   sources?: { id: string; title: string; url: string }[];
   followUps?: string[];
+  draft?: DraftMeta;
 };
 type PendingFile = { name: string; mime: string; b64: string };
 type ThinkMode = 'quick' | 'deep' | 'research';
@@ -55,6 +57,64 @@ function renderMd(text: string): ReactNode[] {
   });
 }
 
+type DocLabels = { badge: string; copy: string; copied: string; download: string; slots: (n: number) => string };
+
+/* Ready-to-send application document card — plan-agent-application §3 */
+function DocCard({ text, title, processNote, disclaimer, missingCount, streaming, labels }: {
+  text: string;
+  title: string;
+  processNote: string;
+  disclaimer: string;
+  missingCount: number;
+  streaming?: boolean;
+  labels: DocLabels;
+}) {
+  const [copied, setCopied] = useState(false);
+  const parts = text.split(/\[___\]/);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch { /* clipboard denied */ }
+  };
+  const download = () => {
+    try {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mirashaq-application.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch { /* ignore */ }
+  };
+  return (
+    <div className="doccard">
+      <div className="dc-head">
+        <span className="dc-badge">{labels.badge}</span>
+        {title && <span className="dc-title">{title}</span>}
+        {streaming && <span className="dc-live" aria-hidden>●</span>}
+      </div>
+      <div className="dc-paper">
+        {parts.map((seg, i) => (
+          <span key={i}>
+            {i > 0 && <span className="mh-slot">[___]</span>}
+            {seg}
+          </span>
+        ))}
+      </div>
+      {missingCount > 0 && <p className="dc-slots">{labels.slots(missingCount)}</p>}
+      {processNote && <p className="dc-note">{processNote}</p>}
+      <div className="dc-actions">
+        <button type="button" onClick={() => void copy()} className="dc-btn">{copied ? labels.copied : labels.copy}</button>
+        <button type="button" onClick={download} className="dc-btn ghost">{labels.download}</button>
+      </div>
+      {disclaimer && <p className="dc-disc">{disclaimer}</p>}
+    </div>
+  );
+}
+
 export default function AgentPage() {
   const router = useRouter();
   const { t, lang } = useLang();
@@ -70,6 +130,7 @@ export default function AgentPage() {
   const [lastGraph, setLastGraph] = useState<HeirGraph | null>(null);
   const [listening, setListening] = useState(false);
   const [notice, setNotice] = useState('');
+  const [draftDoc, setDraftDoc] = useState(false); // server marked this turn as a document draft
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<{ start(): void; stop(): void; onresult: unknown; onerror: unknown; onend: unknown } | null>(null);
@@ -84,17 +145,7 @@ export default function AgentPage() {
       const saved = localStorage.getItem(MODE_KEY);
       if (saved === 'quick' || saved === 'deep' || saved === 'research') setMode(saved);
     } catch { /* default deep */ }
-    try {
-      const raw = sessionStorage.getItem(CHAT_KEY);
-      if (raw) {
-        const data = JSON.parse(raw) as { msgs?: Msg[] } | Msg[];
-        const list = Array.isArray(data) ? data : data.msgs;
-        if (Array.isArray(list) && list.length) {
-          setMsgs(list);
-          return;
-        }
-      }
-    } catch { /* fresh */ }
+    // Fresh chat every open (plan-agent-application §3): greet anew, no thread restore.
     setMsgs([{ role: 'agent', text: t.agent.greeting }]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -202,6 +253,7 @@ export default function AgentPage() {
     setLastGraph(null);
     setLive(null);
     setBusy(false);
+    setDraftDoc(false);
     setPending([]);
     setNotice('');
     try { sessionStorage.removeItem(CHAT_KEY); } catch { /* ignore */ }
@@ -221,6 +273,7 @@ export default function AgentPage() {
     setPending([]);
     setNotice('');
     setBusy(true);
+    setDraftDoc(false);
     setLive({ phase: 'retrieving', found: 0, flow: null, thinking: '', answer: '' });
 
     const history = [...msgs, { role: 'user' as const, text: display }]
@@ -284,6 +337,7 @@ export default function AgentPage() {
           try { ev = JSON.parse(line.slice(6)) as Record<string, unknown>; } catch { continue; }
 
           if (ev.type === 'status') {
+            if (ev.kind === 'draft') setDraftDoc(true);
             setLive((L) => L && {
               ...L,
               phase: String(ev.phase ?? L.phase),
@@ -307,6 +361,15 @@ export default function AgentPage() {
               const g = ev.graph as HeirGraph;
               setLastGraph(g);
               finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g) };
+            } else if (kind === 'draft' && ev.draft) {
+              const d = ev.draft as DraftMeta;
+              finalMsg = {
+                role: 'agent',
+                kind: 'draft',
+                text: d.body ?? '',
+                draft: d,
+                followUps: ev.followUps as string[] | undefined
+              };
             } else {
               setLive((L) => {
                 const answer = (L?.answer || '').trim();
@@ -465,6 +528,17 @@ export default function AgentPage() {
                         <p className="mb-1 text-xs opacity-70">📎 {m.files.join(', ')}</p>
                       )}
 
+                      {m.kind === 'draft' && m.draft ? (
+                        <DocCard
+                          text={m.text}
+                          title={m.draft.title}
+                          processNote={m.draft.processNote}
+                          disclaimer={m.draft.disclaimer}
+                          missingCount={m.draft.missing?.length ?? 0}
+                          labels={{ badge: t.agent.draftBadge, copy: t.agent.copy, copied: t.agent.copied, download: t.agent.download, slots: t.agent.draftSlots }}
+                        />
+                      ) : null}
+
                       {m.thinking && (
                         <details className="mb-2 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-2.5 py-1.5 text-[12px] text-[color:var(--ink-2)]">
                           <summary className="cursor-pointer select-none text-[11px] font-semibold text-[#0f766e]">
@@ -558,8 +632,21 @@ export default function AgentPage() {
                           {live.thinking}
                         </p>
                       )}
-                      {live.answer ? (
-                        <div className="space-y-1">{renderMd(live.answer)}</div>
+                      {live.answer && draftDoc ? (
+                        <DocCard
+                          text={live.answer}
+                          title=""
+                          processNote=""
+                          disclaimer=""
+                          missingCount={0}
+                          streaming
+                          labels={{ badge: t.agent.draftBadge, copy: t.agent.copy, copied: t.agent.copied, download: t.agent.download, slots: t.agent.draftSlots }}
+                        />
+                      ) : live.answer ? (
+                        <div className="space-y-1">
+                          {renderMd(live.answer)}
+                          <span className="mh-caret" aria-hidden>\u258d</span>
+                        </div>
                       ) : (
                         <div className="flex gap-1 py-1" aria-hidden>
                           {[0, 1, 2].map((d) => (
@@ -681,6 +768,24 @@ export default function AgentPage() {
           <p className="mt-1.5 text-center text-[10px] text-[color:var(--ink-3)]">{t.agent.disclaimer}</p>
         </div>
       </div>
+      <style jsx global>{`
+        .doccard { display: flex; flex-direction: column; gap: 0.5rem; min-width: min(34rem, 62vw); max-width: 100%; }
+        .dc-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .dc-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: #0f4c46; color: #fff; padding: 0.15rem 0.55rem; border-radius: 999px; }
+        .dc-title { font-size: 12.5px; font-weight: 700; color: #0f4c46; }
+        .dc-live { color: #14b8a6; animation: mhblink 1s steps(1) infinite; }
+        .dc-paper { background: #fffef9; border: 1px solid #e5ded0; border-radius: 10px; padding: 0.85rem 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; line-height: 1.65; color: #1f2937; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow: auto; }
+        .mh-slot { background: rgba(245, 158, 11, 0.28); border-radius: 4px; padding: 0 3px; font-weight: 700; color: #92400e; }
+        .mh-caret { display: inline-block; margin-left: 1px; animation: mhblink 1s steps(1) infinite; color: #0f4c46; font-weight: 700; }
+        @keyframes mhblink { 50% { opacity: 0; } }
+        .dc-slots { font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; border-radius: 8px; padding: 0.3rem 0.55rem; }
+        .dc-note { font-size: 11.5px; color: #4b5563; font-style: italic; }
+        .dc-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .dc-btn { font-size: 12px; font-weight: 700; background: #0f4c46; color: #fff; border-radius: 8px; padding: 0.4rem 0.85rem; transition: background 0.15s; }
+        .dc-btn:hover { background: #0b3b36; }
+        .dc-btn.ghost { background: #fff; color: #0f4c46; border: 1px solid rgba(15, 76, 70, 0.35); }
+        .dc-disc { font-size: 10.5px; color: #9ca3af; }
+      `}</style>
     </Shell>
   );
 }

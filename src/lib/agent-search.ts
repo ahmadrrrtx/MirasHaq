@@ -211,3 +211,30 @@ export const MODE_CONFIG: Record<ThinkMode, { k: number; excerpt: number; tokens
 export function normalizeMode(x: unknown): ThinkMode {
   return x === 'quick' || x === 'research' ? x : 'deep';
 }
+
+// [LEGAL AID] context — helplines, NGOs, regional complaint routes (knowledge/legal-aid.json).
+import aidPkg from '@k/legal-aid.json';
+
+type Aid = typeof aidPkg & {
+  helplines: { id: string; label: { en: string; ur: string }; number: string; sourceId: string }[];
+  orgs: { id: string; name: string; help: { en: string; ur: string }; contact: string | null; sourceId: string }[];
+  routes: { id: string; region: string; label: { en: string; ur: string }; how: { en: string; ur: string }; contact: string | null; sourceId: string }[];
+};
+const AID = aidPkg as Aid;
+
+/** Compact block appended to buildContext when the user asks about help/offices/NGOs. */
+export function buildLegalAidContext(locale: 'en' | 'ur' = 'en'): string {
+  const L = locale === 'ur' ? 'ur' : 'en';
+  const src = new Set<string>();
+  const hl = AID.helplines.map((h) => { src.add(h.sourceId); return `- ${h.label[L]}: ${h.number}`; }).join('\n');
+  const orgs = AID.orgs.map((o) => { src.add(o.sourceId); return `- ${o.name}${o.contact ? ` (${o.contact})` : ''} — ${o.help[L]}`; }).join('\n');
+  const routes = AID.routes.map((r) => { src.add(r.sourceId); return `- [${r.region}] ${r.label[L]} → ${r.how[L]}${r.contact ? ` | ${r.contact}` : ''}`; }).join('\n');
+  return [
+    '[LEGAL AID — verified helplines, NGOs and complaint routes; mention these when the user asks where to go or who can help]',
+    `Helplines:\n${hl}`,
+    `Organisations:\n${orgs}`,
+    `Routes:\n${routes}`,
+    `sourceIds: ${Array.from(src).join(', ')}`,
+    'Always say: free routes first (ombudsperson), lawyer for civil court; this is educational guidance, not legal advice.'
+  ].join('\n\n');
+}

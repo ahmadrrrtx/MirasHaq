@@ -14,7 +14,7 @@ const en = {
     n1: 'Educational guidance only — not legal advice. Official confirmation required.',
     n2: 'This is an independent platform — not affiliated with any government body.',
     n3: 'No CNIC, documents or audio are stored; cases stay on your device.',
-    t1: '15 sourced citations · fetched dates shown',
+    t1: '20 sourced citations · fetched dates shown',
     t2: 'Deterministic engine · 36 tested vectors',
     t3: 'Engine v0.1.0 · disclaimer v1',
     t4: 'Last reviewed: 1 Dec 2026',
@@ -255,7 +255,7 @@ const en = {
       'Property wapis chahiye, kis kaam aaye?',
       'Legal notice kaise bhejte hain?',
       'Succession certificate kaise banta hai?',
-      'Bank account release kaise hoga?'
+      'Bank account release kaise hoga?', 'Mere liye ombudsperson complaint ka draft banao'
     ],
     modeQuick: 'Quick', modeDeep: 'Deep', modeResearch: 'Research',
     modeQuickTip: 'Ek law, seedha jawab',
@@ -264,6 +264,11 @@ const en = {
     lawsChecked: '{n} qanoon check hue',
     stopGen: 'Rokain',
     browseLaws: 'Qanoon parhein →'
+    ,draftBadge: 'READY DRAFT',
+    copy: 'Copy application',
+    copied: 'Copied ✓',
+    download: 'Download .txt',
+    draftSlots: (n: number) => `${n} slot${n === 1 ? '' : 's'} still need your details — look for [___]`
   },
   laws: {
     title: 'Pakistani Laws',
@@ -301,7 +306,7 @@ const ur: Dict = {
     n1: 'صرف تعلیمی رہنمائی — قانونی مشورہ نہیں۔ سرکاری تصدیق لازمی ہے۔',
     n2: 'یہ مستقل پلیٹ فارم ہے — کسی سرکاری ادارے سے وابستہ نہیں۔',
     n3: 'کوئی سی آی سی، دستاویز یا آواز محفوظ نہیں؛ کیس صرف آپ کی ڈیوائس پر۔',
-    t1: '15 ماخذ-والے حوالے · تاریخیں موجود',
+    t1: '20 ماخذ-والے حوالے · تاریخیں موجود',
     t2: 'محدد انجن · 36 ٹیسٹ ویکٹرز',
     t3: 'انجن v0.1.0 · ڈسکلیمر v1',
     t4: 'آخری جانچ: 1 دسمبر 2026',
@@ -542,7 +547,7 @@ const ur: Dict = {
       'جائیداد واپس چاہیے، کیا کرنا ہوگا؟',
       'قانونی نوٹس کیسے بھیجتے ہیں؟',
       'جاویدانی سرٹیفکیٹ کیسے بنتا ہے؟',
-      'بینک اکاؤنٹ کیسے ریلیز ہوگا؟'
+      'بینک اکاؤنٹ کیسے ریلیز ہوگا؟', 'Ombudsperson شکایت کا ڈرافٹ بناؤ'
     ],
     modeQuick: 'فوری', modeDeep: 'گہرا', modeResearch: 'تحقیق',
     modeQuickTip: 'ایک قانون، براہ راست جواب',
@@ -551,6 +556,11 @@ const ur: Dict = {
     lawsChecked: '{n} قوانین چیک ہوئیں',
     stopGen: 'روکیں',
     browseLaws: 'قوانین پڑھیں →'
+    ,draftBadge: 'تیار ڈرافٹ',
+    copy: 'درخواست کاپی کریں',
+    copied: 'کاپی ہو گیا ✓',
+    download: 'ڈاؤن لوڈ .txt',
+    draftSlots: (n: number) => `${n} خانے ابھی آپ کی تفصیلات چاہتے ہیں — [___] دیکھیں`
   },
   laws: {
     title: 'پاکستانی قوانین',
