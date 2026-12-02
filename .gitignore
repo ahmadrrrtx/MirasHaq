@@ -25,3 +25,7 @@ coverage/
 research/datasets/
 __pycache__/
 *.pyc
+
+# Vercel CLI link config (project ids, not secrets)
+.vercel/
+.vercel

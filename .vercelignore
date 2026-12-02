@@ -1,0 +1,16 @@
+# Deploy upload excludes (keep the CLI bundle lean + never ship secrets)
+node_modules
+.next
+.git
+.vercel
+.env
+.env.*
+!.env.example
+research/datasets
+coverage
+*.log
+__pycache__
+**/__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
