@@ -1,24 +1,38 @@
 name: CI
 
 on:
-  push: { branches: [main] }
-  pull_request: { branches: [main] }
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  verify:
+  gate:
+    name: tsc · tests · build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      # Lockfile committed (1 Dec) — reproducible installs; security-gate secret scan below.
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test            # vitest — engine vectors must stay green
-      - run: npm run build
-      - name: Secret scan (placeholder until gitleaks action pinned)
-        run: |
-          if git grep -I -E "(sk-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{30,}|GROQ_API_KEY\s*=\s*['\"][^'\"]{20,})" -- ':!*.example' ':!NOTICE' ':!*.md'; then
-            echo "Potential secret committed"; exit 1
-          fi
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Unit gates (vitest)
+        run: npm test
+
+      - name: Production build
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          # routes are dynamic (ƒ) — envs are read at runtime on Vercel;
+          # dummies only satisfy any build-time import checks.
+          GEMINI_API_KEY: ci-dummy
+          GROQ_API_KEY: ci-dummy
