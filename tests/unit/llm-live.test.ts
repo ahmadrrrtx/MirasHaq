@@ -1,10 +1,14 @@
 // LIVE smoke against real Gemini + Groq keys (from .env.local → ~/.secrets).
-// Skips automatically when keys absent (CI). Never logs key material.
+// Skips automatically when keys absent — or when only CI dummy keys are set.
+// Never logs key material.
 import { describe, it, expect } from 'vitest';
 import { parseWithChain, __resetBreaker } from '@/lib/llm/chain';
 
-const hasGemini = !!process.env.GEMINI_API_KEY;
-const hasGroq = !!process.env.GROQ_API_KEY;
+// CI sets `ci-dummy` placeholders so provider-selection tests see a key, but
+// no real API call may be made from runners — treat those as "absent".
+const usable = (v?: string) => !!v && !v.startsWith('ci-');
+const hasGemini = usable(process.env.GEMINI_API_KEY);
+const hasGroq = usable(process.env.GROQ_API_KEY);
 
 describe.skipIf(!hasGemini && !hasGroq)('LLM chain LIVE smoke', () => {
   it.skipIf(!hasGemini)('Gemini extracts a graph from Roman Urdu', async () => {
