@@ -17,6 +17,11 @@ jobs:
     name: tsc · tests · build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # dummy keys so the provider chain selects gemini/groq instead of the
+      # offline fallback (injection tests assert provider === 'gemini').
+      GEMINI_API_KEY: ci-dummy
+      GROQ_API_KEY: ci-dummy
     steps:
       - uses: actions/checkout@v4
 
