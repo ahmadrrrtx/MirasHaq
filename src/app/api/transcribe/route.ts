@@ -11,7 +11,8 @@ const rateLimit = createRateLimit(5, 60_000); // 5 req/min/IP on STT
 const LANG_HINT: Record<string, string> = {
   ur: 'Urdu (Nastaliq script).',
   roman: 'Roman Urdu (Urdu words in Latin letters).',
-  en: 'English.'
+  en: 'English.',
+  auto: 'Undetermined — detect whether it is Urdu (Nastaliq script), Roman Urdu, or English, and transcribe accordingly.'
 };
 
 export async function POST(req: Request) {
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'file_too_large', maxBytes: MAX_BYTES }, { status: 413 });
   }
   const lang = typeof form.get('lang') === 'string' ? String(form.get('lang')) : 'roman';
-  const hint = LANG_HINT[lang] ?? LANG_HINT.roman;
+  const hint = LANG_HINT[lang] ?? LANG_HINT.auto;
 
   // ── 1) Gemini audio input (credit-linked project key, server-side only) ──
   const gemKey = process.env.GEMINI_API_KEY;
