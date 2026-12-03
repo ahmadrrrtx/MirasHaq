@@ -471,3 +471,35 @@ moved on through four commits and three red Deploy jobs.
    certificate (contents of the petition), Succession Act, 1925". **Console errors:
    0** across home, agent, hisse, drafts, guides, laws, sources.
 7. **Gates** — tsc 0 · vitest 488/488 · CI run on `main` green (gate + deploy).
+
+---
+
+## Entry 023 — Phase 6.5B, clarity pass (2026-12-04)
+
+**Homepage rebuilt around one question and one action.** Plain-language hero with a
+single filled CTA ("Start — tell us what happened" → `/agent?intent=guided`), four
+situation cards that deep-link an agent intent, how-it-works, what-you-get, and the
+trust block (source chips + fetch dates, "AI never calculates shares", privacy, engine
+version, disclaimer) moved below the fold. Nav slimmed to Agent / Calculator / Drafts /
+Guides plus one Library menu; footer still lists every destination.
+
+**Agent first run + rail.** Three choices instead of a blank chat; guided intake with a
+"Question N of ~6" chip, chip answers, back/skip, and only missing facts; persistent
+Facts → Shares → Process → Papers rail where a step lights only when the thing exists
+(facts = case, shares = engine Σ=1, process = route pane opened, papers = draft
+generated); Fast answer / Full case modes with Write a guide behind Advanced; tool cards
+collapsed to one human line; exactly one next step per reply; confirm gate retitled
+"Check these facts before we prepare your papers".
+
+**Drafts gallery** now states who needs it, what you get, office, fee and time from the
+template pack, with "Fill before filing" wherever the pack is silent.
+
+**Providers:** Groq leads, Gemini is the fallback (`LLM_PROVIDER_ORDER` overrides). The
+production Gemini credential is free tier (20/day) and 429s most of the day — measured
+from the API's own `quotaId`, not assumed. Engine math, masking and draft legal content
+untouched.
+
+**Evidence:** 19/19 in `scripts/smoke-6.5b.mjs` against production · Lighthouse a11y 100
+/ 97 / 100 / 96 on home / agent / hisse / drafts · tsc clean · **489/489 unit tests**
+(engine vectors 57, golden 52, drafts 51 unchanged) · 0 console errors · 360px no
+horizontal overflow · Urdu RTL correct. Merged as `7930be2`; CI gate + deploy green.
