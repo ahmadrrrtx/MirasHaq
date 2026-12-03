@@ -539,7 +539,7 @@ export default function AgentPage() {
             if (kind === 'graph' && ev.graph) {
               const g = ev.graph as HeirGraph;
               setLastGraph(g);
-              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g), tools };
+              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g), tools, sources: ev.sources as Msg['sources'] };
             } else if (kind === 'draft' && ev.draft) {
               const d = ev.draft as DraftMeta;
               setDraftSeen(true);
@@ -549,7 +549,8 @@ export default function AgentPage() {
                 text: d.body ?? '',
                 draft: d,
                 followUps: ev.followUps as string[] | undefined,
-                tools
+                tools,
+                sources: ev.sources as Msg['sources']
               };
             } else {
               const answer = streamedAnswer.trim();
