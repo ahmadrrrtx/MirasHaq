@@ -45,7 +45,11 @@ async function main() {
   const app = initializeApp({ apiKey, projectId, authDomain: `${projectId}.firebaseapp.com` });
   const db = getFirestore(app);
   const updatedAt = new Date().toISOString();
-  const stampedBy = 'mirashaq-phase6';
+  // firestore.rules accepts only this exact seed stamp ('mirashaq-phase1'),
+  // and the rule is deployed separately from this repo. Keep the constant in
+  // sync with the rule — the meaningful provenance is the content itself
+  // (every source carries kind + fetchedAt; guides carry lastReviewed).
+  const stampedBy = 'mirashaq-phase1';
 
   const payload: Record<string, unknown[]> = {
     sources,
