@@ -7,7 +7,7 @@
 import { NextResponse } from 'next/server';
 import { createRateLimit } from '@/lib/rate-limit';
 import { heirGraphSchema } from '@/lib/schemas';
-import { parseWithChain } from '@/lib/llm/chain';
+import { parseWithChain, maskPii } from '@/lib/llm/chain';
 import { agentSystemPrompt } from '@/lib/llm/agent-prompt';
 import { extractFiles, MAX_FILES, MAX_B64_CHARS, type FilePart } from '@/lib/llm/vision';
 import {
@@ -20,6 +20,18 @@ import sourcesPkg from '@k/sources.json';
 import { DICT, type Lang } from '@/lib/i18n';
 
 const rateLimit = createRateLimit(10, 60_000);
+
+/** R2: mask CNIC/mobile-like patterns before ANY provider/detection path sees text.
+ * Logs only the event + pattern count — never the number itself. */
+const PII_RE = /\b\d{5}-\d{7}-\d{1}\b|\b\d{13}\b|\b03\d{9}\b/g;
+function sanitizeForPrompt(text: string, ctx: string): string {
+  const out = maskPii(text);
+  const hits = text.match(PII_RE);
+  if (hits && hits.length > 0) {
+    console.log(JSON.stringify({ evt: 'pii_masked', ctx, patterns: hits.length, ts: new Date().toISOString() }));
+  }
+  return out;
+}
 
 type ClientMsg = { role: 'user' | 'agent'; text: string };
 type Source = { id: string; publisher: string; title: string; url: string; fetchedAt: string };
@@ -457,6 +469,8 @@ export async function POST(req: Request) {
         .map((m) => m as Partial<ClientMsg>)
         .filter((m): m is ClientMsg => (m.role === 'user' || m.role === 'agent') && typeof m.text === 'string')
     : [];
+  // R2 enforce server-side (even if the client is tampered): mask BEFORE lastUser/convo/prompt use.
+  for (const m of messages) m.text = sanitizeForPrompt(m.text, 'agent.message');
   const userTurns = messages.filter((m) => m.role === 'user');
   const lastUser = userTurns[userTurns.length - 1]?.text?.trim() ?? '';
   if (lastUser.length < 1 || lastUser.length > 4000) {
@@ -483,7 +497,8 @@ export async function POST(req: Request) {
     if (out) {
       fileRead = 'ok';
       extracted = out;
-      convo = `${convo}\n\n[Attached files — extracted facts]\n${out}`.slice(0, 5500);
+      // extracted facts come from model OCR — mask again before they join any prompt path
+      convo = sanitizeForPrompt(`${convo}\n\n[Attached files — extracted facts]\n${out}`.slice(0, 5500), 'agent.extracted');
     } else {
       fileRead = 'failed';
     }

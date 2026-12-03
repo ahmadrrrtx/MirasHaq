@@ -163,7 +163,7 @@ export const en = {
     faq: [
       { q: 'Is this a government website?', a: 'No. MirasHaq is an independent educational platform — not affiliated with NADRA, any court, or any government body. It links to official sources so you can confirm everything yourself.' },
       { q: 'Is this legal advice?', a: 'No — educational guidance only. Contested or large estates should go to a lawyer; some routes go to the ombudsperson (see Rights).' },
-      { q: 'Do you store my family’s data?', a: 'No accounts, no servers for case data. Saved cases live in your browser on this device only. CNIC-like numbers are masked before any AI call.' }
+      { q: 'Do you store my family’s data?', a: 'No — case data never leaves your device: saved cases live in this browser (localStorage) only. The server stores public legal content (sources, guides) and anonymous usage counters — never case data. CNIC-like numbers are masked SERVER-side before every AI call, even if the client is tampered with.' }
     ],
     projectHead: 'Project',
     project: 'Built for Buildathon ’26 (Google Cloud credits proof attached in submission). Engine: vendored islamic-utils (MIT, attribution in NOTICE) + Pakistan-specific patches. Full docs live in the repository.',
