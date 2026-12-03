@@ -6,14 +6,30 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLang } from '@/components/lang';
+import { IconMenu } from '@/components/icons';
 
 export type Crumb = { label: string; labelUr?: string; href?: string };
 
-const NAV: { href: string; key: 'home' | 'agent' | 'calculator' | 'guides' | 'rights' | 'laws' | 'sources' | 'demo' | 'about' }[] = [
+// Phase 6.5B nav slimming: four primary destinations, everything reference-y
+// folded into one "Library" menu (LibraryItem[] below). The full list is still
+// reachable from the footer, so nothing was removed from the site.
+const NAV: { href: string; key: 'home' | 'agent' | 'calculator' | 'guides' }[] = [
   { href: '/', key: 'home' },
   { href: '/agent', key: 'agent' },
   { href: '/hisse', key: 'calculator' },
-  { href: '/guides', key: 'guides' },
+  { href: '/guides', key: 'guides' }
+];
+
+const LIBRARY: { href: string; key: 'rights' | 'laws' | 'sources' | 'about' }[] = [
+  { href: '/rights', key: 'rights' },
+  { href: '/laws', key: 'laws' },
+  { href: '/sources', key: 'sources' },
+  { href: '/about', key: 'about' }
+];
+
+// Footer keeps every destination (no dead ends).
+const FOOTER_LINKS: { href: string; key: 'home' | 'agent' | 'calculator' | 'guides' | 'rights' | 'laws' | 'sources' | 'demo' | 'about' }[] = [
+  ...NAV,
   { href: '/rights', key: 'rights' },
   { href: '/laws', key: 'laws' },
   { href: '/sources', key: 'sources' },
@@ -75,32 +91,131 @@ function SearchBox() {
   );
 }
 
-/* ————— sticky main nav ————— */
+/* ————— sticky main nav (slim) ————— */
 function MainNav() {
   const pathname = usePathname();
   const { t, lang } = useLang();
+  const [libOpen, setLibOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const isUr = lang === 'ur';
+  const inLibrary = LIBRARY.some((l) => pathname.startsWith(l.href));
+
+  // Close both menus on navigation.
+  useEffect(() => { setLibOpen(false); setMobileOpen(false); }, [pathname]);
+
   return (
     <nav aria-label={t.navAria.main} className="sticky top-0 z-40 border-t border-white/10 bg-[#0f4c46] shadow-sm">
-      <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 py-1 sm:px-4">
-        {NAV.map((item) => {
-          const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? 'page' : undefined}
+      <div className="mx-auto flex max-w-5xl items-center gap-1 px-2 py-1 sm:px-4">
+        {/* desktop / tablet primary links */}
+        <div className="hidden items-center gap-1 sm:flex">
+          {NAV.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`whitespace-nowrap rounded px-3 py-2 text-sm font-medium transition ${
+                  active ? 'bg-white text-[#0f4c46]' : 'text-white/90 hover:bg-white/15 hover:text-white'
+                }`}
+              >
+                {t.shell[item.key]}
+              </Link>
+            );
+          })}
+
+          {/* Library — one menu for Rights / Laws / Sources / About */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setLibOpen((v) => !v)}
+              aria-expanded={libOpen}
+              aria-haspopup="true"
+              data-testid="nav-library"
               className={`whitespace-nowrap rounded px-3 py-2 text-sm font-medium transition ${
-                active ? 'bg-white text-[#0f4c46]' : 'text-white/90 hover:bg-white/15 hover:text-white'
+                inLibrary ? 'bg-white text-[#0f4c46]' : 'text-white/90 hover:bg-white/15 hover:text-white'
               }`}
             >
-              {t.shell[item.key]}
-            </Link>
-          );
-        })}
+              {lang === 'ur' ? 'لائبریری' : lang === 'roman' ? 'Library' : 'Library'} <span aria-hidden="true">▾</span>
+            </button>
+            {libOpen && (
+              <>
+                <div className="fixed inset-0 z-40" onClick={() => setLibOpen(false)} aria-hidden />
+                <ul className="absolute end-0 z-50 mt-1 w-52 overflow-hidden rounded-xl border border-[color:var(--line)] bg-white py-1 shadow-xl">
+                  {LIBRARY.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className={`block px-3 py-2 text-sm text-[color:var(--ink)] hover:bg-[#e6f2f1] hover:text-[#0f4c46] ${isUr ? 'nastaliq' : ''}`}
+                      >
+                        {t.shell[l.key]}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/report" className={`block px-3 py-2 text-sm text-[color:var(--ink)] hover:bg-[#e6f2f1] hover:text-[#0f4c46] ${isUr ? 'nastaliq' : ''}`}>
+                      {t.shell.demo}
+                    </Link>
+                  </li>
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* mobile: four primary links scroll, Library opens a sheet */}
+        <div className="flex flex-1 items-center gap-1 overflow-x-auto sm:hidden">
+          {NAV.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`whitespace-nowrap rounded px-2.5 py-1.5 text-[13px] font-medium ${
+                  active ? 'bg-white text-[#0f4c46]' : 'text-white/90'
+                }`}
+              >
+                {t.shell[item.key]}
+              </Link>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          aria-label={lang === 'ur' ? 'لائبریری کھولیں' : 'Open library'}
+          aria-expanded={mobileOpen}
+          data-testid="nav-mobile-menu"
+          className="rounded px-2.5 py-1.5 text-white/90 sm:hidden"
+        >
+          <IconMenu width={18} height={18} />
+        </button>
+
         <span className="ms-auto hidden items-center gap-1 pl-2 sm:flex" role="group" aria-label={t.shell.language}>
           <LangMini />
         </span>
       </div>
+
+      {/* mobile library sheet */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 sm:hidden" role="dialog" aria-modal="true" aria-label={lang === 'ur' ? 'لائبریری' : 'Library'}>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-bold text-[#12211f]">{lang === 'ur' ? 'لائبریری' : 'Library'}</span>
+              <button type="button" onClick={() => setMobileOpen(false)} aria-label={t.agent?.close ?? 'Close'} className="rounded-full border border-[color:var(--line)] px-2.5 py-1 text-xs">✕</button>
+            </div>
+            <ul className="divide-y divide-[color:var(--line)]">
+              {[...LIBRARY, { href: '/report', key: 'demo' as const }].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={`block py-2.5 text-[15px] text-[color:var(--ink)] ${isUr ? 'nastaliq' : ''}`}>{t.shell[l.key]}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
@@ -137,7 +252,7 @@ export function Shell({ children, crumbs }: { children: ReactNode; crumbs?: Crum
       {/* Masthead */}
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-4">
-          <Link href="/" className="flex items-center gap-3" aria-label="MirasHaq">
+          <Link href="/" className="flex items-center gap-3">
             <Image src="/icon-192.png" alt="" width={64} height={64} priority className="h-16 w-16" />
             <span>
               <span className="block text-2xl font-semibold tracking-tight text-[#1a1a1a]">MirasHaq</span>
@@ -177,7 +292,7 @@ export function Shell({ children, crumbs }: { children: ReactNode; crumbs?: Crum
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-wide text-white/70">{t.shell.quickLinks}</h2>
             <ul className="mt-2 space-y-1.5 text-sm">
-              {NAV.slice(0, 5).map((n) => (
+              {FOOTER_LINKS.map((n) => (
                 <li key={n.href}><Link href={n.href} className="text-white/90 underline-offset-2 hover:underline">{t.shell[n.key]}</Link></li>
               ))}
             </ul>

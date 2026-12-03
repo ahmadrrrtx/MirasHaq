@@ -160,7 +160,20 @@ const ADAPTERS: Record<string, (i: ChainInput) => Promise<string | null>> = {
   gemini: callGemini,
   groq: callGroq
 };
-const ORDER: ProviderId[] = ['gemini', 'groq', 'cerebras', 'openrouter', 'offline'];
+// Phase 6.5B: Groq leads, Gemini is the fallback. The Gemini credential in use is
+// free tier (20 requests/day) and spends most of the day at 429; Groq answers
+// reliably, so it goes first. Both remain in the chain — an outage on either still
+// walks to the next provider and finally to the offline deterministic floor.
+// Order is overridable with LLM_PROVIDER_ORDER (comma-separated) without a deploy.
+function providerOrder(): ProviderId[] {
+  const raw = process.env.LLM_PROVIDER_ORDER;
+  const fallback: ProviderId[] = ['groq', 'gemini', 'cerebras', 'openrouter', 'offline'];
+  if (!raw) return fallback;
+  const parsed = raw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) as ProviderId[];
+  const known = parsed.filter((p) => fallback.includes(p));
+  if (!known.includes('offline')) known.push('offline');
+  return known.length > 1 ? known : fallback;
+}
 
 /**
  * Walk the provider chain until one returns parseable text.
@@ -169,7 +182,7 @@ const ORDER: ProviderId[] = ['gemini', 'groq', 'cerebras', 'openrouter', 'offlin
 export async function parseWithChain(input: ChainInput): Promise<ChainResult> {
   const started = Date.now();
   const safeInput: ChainInput = { ...input, rawTranscript: maskPii(input.rawTranscript) };
-  for (const provider of ORDER) {
+  for (const provider of providerOrder()) {
     if (provider === 'offline') break;
     if (isOpen(provider)) continue;
     const adapter = ADAPTERS[provider];

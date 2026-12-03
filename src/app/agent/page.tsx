@@ -13,9 +13,12 @@ import { AgentShell } from '@/components/app-shell';
 import { Workspace, type WsTab } from '@/components/workspace';
 import { ToolCard, type ToolCall } from '@/components/tool-card';
 import { StepTracker, DEEP_STEPS, RESEARCH_STEPS } from '@/components/step-tracker';
+import { GuidedIntake } from '@/components/guided-intake';
+import { CaseRail } from '@/components/case-rail';
+import { AGENT_UI } from '@/lib/agent-copy';
 import { GuideDraftPanel } from '@/components/guide-draft';
 import { useLang } from '@/components/lang';
-import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose, IconDraft } from '@/components/icons';
+import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose, IconDraft, IconCase, IconShares } from '@/components/icons';
 import { DocCard } from '@/components/doc-card';
 import { VoiceMic } from '@/components/voice-mic';
 import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
@@ -76,6 +79,10 @@ export default function AgentPage() {
   const router = useRouter();
   const { t, lang } = useLang();
   const ur = lang === 'ur';
+  // Phase 6.5B helper: pick the copy for the current language.
+  const isUr = lang === 'ur';
+  const cA = (x: { en: string; ur: string; roman: string }) =>
+    (lang === 'ur' ? x.ur : lang === 'roman' ? x.roman : x.en);
 
   const [msgs, setMsgs] = useState<Msg[]>(() => [{ role: 'agent', text: t.agent.greeting }]);
   const [input, setInput] = useState('');
@@ -95,6 +102,12 @@ export default function AgentPage() {
   const [atBottom, setAtBottom] = useState(true);
   const [micOk, setMicOk] = useState(true);
   const [voiceLang, setVoiceLang] = useState<'auto' | 'ur' | 'roman' | 'en'>('auto');
+  // Phase 6.5B — first-run choices, guided intake, advanced-mode disclosure.
+  const [intakeOpen, setIntakeOpen] = useState(false);
+  const [advanced, setAdvanced] = useState(false);
+  const [railCurrent, setRailCurrent] = useState<'facts' | 'shares' | 'process' | 'papers' | undefined>(undefined);
+  // Process/Papers light up only when the corresponding pane was really opened (R4).
+  const [routeSeen, setRouteSeen] = useState(false);
   // Phase-3 workspace state (plan-agent-workspace §2/§5)
   const [wsOpen, setWsOpen] = useState(false);       // mobile bottom sheet
   const [wsTab, setWsTab] = useState<WsTab>('case');
@@ -147,7 +160,9 @@ export default function AgentPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const showWelcome = msgs.length <= 1 && !busy && !live;
+  // Phase 6.5B: the first-run screen is a genuine first run — once a case exists or
+  // the intake produced a message, the chat (and its next-step button) takes over.
+  const showWelcome = msgs.length <= 1 && !busy && !live && !lastGraph && !intakeOpen;
 
   /* restore conversation + think mode */
   useEffect(() => {
@@ -397,6 +412,78 @@ export default function AgentPage() {
     addMsg({ role: 'agent', text: t.ws.demoLoaded, tools: [tool] });
   }
 
+  /* ————— Phase 6.5B: guided intake + intents ————— */
+  // The intake hands over a graph the user assembled by tapping; shares come from
+  // the same computeShares the calculator uses (never from the model).
+  function onIntakeComplete({ graph }: { graph: HeirGraph }) {
+    setIntakeOpen(false);
+    let out: ReportOutput | null = null;
+    try { out = computeShares(graph); } catch { out = null; }
+    setLastGraph(graph);
+    setSharesOut(out);
+    setConfirmed(false);
+    setDemoLoaded(false);
+    setRailCurrent('shares');
+    setWsTab('shares');
+    setWsOpen(true);
+    const heirs = graph.heirs.reduce((a, h) => a + h.count, 0);
+    const sum = out
+      ? out.shares.filter((r) => !r.blocked && r.fraction).reduce((a, r) => a + (r.fraction ? r.fraction.n / r.fraction.d : 0), 0)
+      : 0;
+    const tool: ToolCall = {
+      name: 'faraid_engine.compute',
+      detail: `${graph.heirs.length} heirs, Σ=${Math.abs(sum - 1) < 1e-9 ? '1' : sum.toFixed(3)}`,
+      ok: Math.abs(sum - 1) < 1e-9
+    };
+    setEngineTool(tool);
+    addMsg({
+      role: 'agent',
+      kind: 'summary',
+      text: summaryFor(graph),
+      tools: [tool]
+    });
+    setNotice(lang === 'en'
+      ? `Noted: ${heirs} heir${heirs === 1 ? '' : 's'} across ${graph.assets.length} asset${graph.assets.length === 1 ? '' : 's'}. Shares below.`
+      : lang === 'ur'
+        ? `${heirs} وارث، ${graph.assets.length} جائیداد — حصے نیچے ہیں۔`
+        : `${heirs} waris, ${graph.assets.length} jaidad — hisse neeche hain.`);
+  }
+
+  function startIntake() {
+    setIntakeOpen(true);
+    setRailCurrent('facts');
+    setMsgs([]);
+  }
+
+  // /agent?intent=… deep links from the homepage situation cards.
+  useEffect(() => {
+    const intent = new URLSearchParams(window.location.search).get('intent');
+    if (!intent) return;
+    if (intent === 'guided') { setIntakeOpen(true); setRailCurrent('facts'); setMsgs([]); return; }
+    if (intent === 'get_share' || intent === 'challenge_transfer' || intent === 'papers') {
+      const ask: Record<string, Record<'en' | 'ur' | 'roman', string>> = {
+        get_share: {
+          en: 'A relative is holding the whole estate and will not divide it. What are my first steps to claim my share?',
+          ur: 'ایک رشتہ دار پوری جائیداد روکے بیٹھا ہے اور تقسیم نہیں کرتا۔ اپنا حصہ لینے کے لیے پہلے قدم کیا ہیں؟',
+          roman: 'Aik rishtedar poori jaidad rokay baitha hai aur taqseem nahi karta. Apna hissa lene ke liye pehle qadam kya hain?'
+        },
+        challenge_transfer: {
+          en: 'Property was sold or gifted without all the heirs agreeing. Can that transfer be challenged, and how?',
+          ur: 'جائیداد سب وارثوں کی رضامندی کے بغیر بیچی یا ہبہ کی گئی۔ کیا یہ منتقلی چیلنج ہو سکتی ہے اور کیسے؟',
+          roman: 'Jaidad sab warison ki razamandi ke baghair bechi ya hiba ki gayi. Kya yeh muntaqili challenge ho sakti hai aur kaise?'
+        },
+        papers: {
+          en: 'Which papers do I need to claim my share, and which office do I go to first?',
+          ur: 'اپنا حصہ لینے کے لیے کون سے کاغذات چاہیے، اور سب سے پہلے کس دفتر جانا ہے؟',
+          roman: 'Apna hissa lene ke liye kaun se kaghazat chahiye, aur sab se pehle kis daftar jana hai?'
+        }
+      };
+      const q = ask[intent]?.[lang as 'en' | 'ur' | 'roman'] ?? ask[intent]?.en;
+      if (q) { setInput(q); setRailCurrent('facts'); }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function openSource(id: string) {
     setHighlightSourceId(id);
     setWsTab('sources');
@@ -437,6 +524,8 @@ export default function AgentPage() {
     setLawSeen(false);
     setVerifySeen(false);
     setWsTab('case');
+    setRouteSeen(false);
+    setRailCurrent(undefined);
     try { sessionStorage.removeItem(CHAT_KEY); } catch { /* ignore */ }
   }
 
@@ -622,6 +711,35 @@ export default function AgentPage() {
     }
   }
 
+  /* ————— Phase 6.5B: rail state + one suggested next step per answer ————— */
+  // Every flag below comes from real state, never from optimism (R4).
+  const railDone = useMemo<Partial<Record<'facts' | 'shares' | 'process' | 'papers', boolean>>>(() => {
+    const sharesOk = !!sharesOut && (() => {
+      try {
+        const sum = sharesOut.shares
+          .filter((r) => !r.blocked && r.fraction)
+          .reduce((a, r) => a + (r.fraction ? r.fraction.n / r.fraction.d : 0), 0);
+        return Math.abs(sum - 1) < 1e-9;
+      } catch { return false; }
+    })();
+    return {
+      facts: !!lastGraph,
+      shares: sharesOk,
+      process: sharesOk && routeSeen,
+      papers: draftSeen || artifacts.some((a) => a.kind === 'draft')
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastGraph, sharesOut, routeSeen, draftSeen, artifacts]);
+
+  /** The single next step offered under an agent reply (G3). */
+  function nextStep(): { label: string; tab: WsTab; testId: string } | null {
+    if (!lastGraph) return { label: cA(AGENT_UI.choiceGuided), tab: 'case', testId: 'next-guided' };
+    if (!railDone.shares) return { label: cA(AGENT_UI.nextShares), tab: 'shares', testId: 'next-shares' };
+    if (!railDone.process) return { label: cA(AGENT_UI.nextProcess), tab: 'route', testId: 'next-process' };
+    if (!railDone.papers) return { label: cA(AGENT_UI.nextPapers), tab: 'drafts', testId: 'next-papers' };
+    return { label: cA(AGENT_UI.nextDraft), tab: 'drafts', testId: 'next-drafts' };
+  }
+
   const modeBtn = (m: ThinkMode, icon: ReactNode, label: string, tip: string) => (
     <button
       key={m}
@@ -639,8 +757,10 @@ export default function AgentPage() {
     </button>
   );
 
-  const modeLabel = mode === 'quick' ? t.agent.modeQuick : mode === 'research' ? t.agent.modeResearch : t.agent.modeDeep;
-  const modeTip = mode === 'quick' ? t.agent.modeQuickTip : mode === 'research' ? t.agent.modeResearchTip : t.agent.modeDeepTip;
+  // Phase 6.5B: plain words in the UI (Fast answer / Full case / Write a guide).
+  // The internal ids stay quick/deep/research so the API contract is untouched.
+  const modeLabel = mode === 'quick' ? cA(AGENT_UI.modeFast) : mode === 'research' ? cA(AGENT_UI.modeWrite) : cA(AGENT_UI.modeFull);
+  const modeTip = mode === 'quick' ? cA(AGENT_UI.modeFastTip) : mode === 'research' ? cA(AGENT_UI.modeWriteTip) : cA(AGENT_UI.modeFullTip);
 
   const sidebar = (
     <div className="flex h-full flex-col gap-3 overflow-y-auto p-3">
@@ -785,15 +905,76 @@ export default function AgentPage() {
           </div>
         </header>
 
+        {/* Phase 6.5B — persistent case rail: Facts → Shares → Process → Papers */}
+        <CaseRail
+          done={railDone}
+          current={railCurrent}
+          onOpen={(tab) => {
+            setWsTab(tab);
+            setWsOpen(true);
+            if (tab === 'route') setRouteSeen(true);
+          }}
+        />
+
         {/* messages / welcome */}
         <div ref={scrollRef} onScroll={onMsgScroll} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+          {intakeOpen && (
+            <div className="mx-auto mb-4 max-w-xl">
+              <GuidedIntake onComplete={onIntakeComplete} onCancel={() => setIntakeOpen(false)} />
+            </div>
+          )}
           {showWelcome ? (
-            <div className="mx-auto flex max-w-xl flex-col items-center pt-6 text-center sm:pt-12">
-              <Image src="/icon-192.png" alt="" width={72} height={72} className="h-16 w-16 rounded-2xl shadow-lg" />
-              <h1 className="mt-4 text-2xl font-bold tracking-tight text-[color:var(--brand-navy)] sm:text-3xl">{t.agent.title}</h1>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--ink-2)]">{t.agent.welcomeTag}</p>
+            <div className="mx-auto flex max-w-xl flex-col items-center pt-4 text-center sm:pt-8">
+              <Image src="/icon-192.png" alt="" width={60} height={60} className="h-14 w-14 rounded-2xl shadow-lg" />
+              <h1 className="mt-3 text-xl font-bold tracking-tight text-[color:var(--brand-navy)] sm:text-2xl">{cA(AGENT_UI.firstRunTitle)}</h1>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[color:var(--ink-2)]">{cA(AGENT_UI.firstRunSub)}</p>
 
-              <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
+              {/* Phase 6.5B first run: three big choices, never a blank chat. */}
+              <div className="mt-5 grid w-full gap-2" data-testid="first-run-choices">
+                <button
+                  type="button"
+                  data-testid="first-run-guided"
+                  onClick={() => startIntake()}
+                  className="flex items-center gap-3 rounded-2xl border-2 border-[#0f4c46] bg-[#0f4c46] px-4 py-3.5 text-start text-white shadow-sm transition hover:bg-[#0b3b36]"
+                >
+                  <IconCase width={20} height={20} />
+                  <span className="min-w-0">
+                    <span className={`block text-[15px] font-bold ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceGuided)}</span>
+                    <span className={`block text-[11.5px] text-white/80 ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceGuidedSub)}</span>
+                  </span>
+                </button>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    data-testid="first-run-calc"
+                    onClick={() => router.push('/hisse')}
+                    className="flex items-center gap-2.5 rounded-2xl border border-[color:var(--line)] bg-white px-4 py-3 text-start shadow-sm transition hover:border-[#0f4c46]"
+                  >
+                    <IconShares width={18} height={18} />
+                    <span className="min-w-0">
+                      <span className={`block text-[14px] font-bold text-[color:var(--brand-navy)] ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceCalc)}</span>
+                      <span className={`block text-[11px] text-[color:var(--ink-3)] ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceCalcSub)}</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="demo-btn-welcome"
+                    onClick={() => { if (!busy) { loadDemo(); setRailCurrent('shares'); } }}
+                    className="flex items-center gap-2.5 rounded-2xl border border-[color:var(--line)] bg-white px-4 py-3 text-start shadow-sm transition hover:border-[#0f4c46]"
+                  >
+                    <IconEngine width={18} height={18} />
+                    <span className="min-w-0">
+                      <span className={`block text-[14px] font-bold text-[color:var(--brand-navy)] ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceDemo)}</span>
+                      <span className={`block text-[11px] text-[color:var(--ink-3)] ${isUr ? 'nastaliq' : ''}`}>{cA(AGENT_UI.choiceDemoSub)}</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <p className={`mt-5 w-full text-start text-[11px] font-bold uppercase tracking-wide text-[color:var(--ink-3)] ${isUr ? 'nastaliq' : ''}`}>
+                {cA(AGENT_UI.examplesTitle)}
+              </p>
+              <div className="mt-2 grid w-full gap-2 sm:grid-cols-2">
                 {t.agent.examples.map((ex) => (
                   <button
                     key={ex}
@@ -806,32 +987,21 @@ export default function AgentPage() {
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <button
-                  type="button"
-                  data-testid="demo-btn-welcome"
-                  onClick={() => { if (!busy) loadDemo(); }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
-                >
-                  <IconEngine width={15} height={15} /> {t.ws.demoBtn}
-                </button>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]">
                 <button
                   type="button"
                   data-testid="ask-draft"
                   onClick={() => router.push('/drafts')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0f4c46]/40 px-5 py-2.5 text-sm font-semibold text-[color:var(--brand-navy)] transition hover:bg-white"
+                  className="font-semibold text-[#0f4c46] underline underline-offset-2"
                 >
-                  <IconDraft width={15} height={15} /> {t.drafts.askAgent}
+                  {t.drafts.askAgent}
                 </button>
-                <Link
-                  href="/laws"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0f4c46]/40 px-5 py-2.5 text-sm font-semibold text-[color:var(--brand-navy)] transition hover:bg-white"
-                >
-                  <IconBook width={15} height={15} /> {t.agent.browseLaws}
+                <Link href="/laws" className="font-semibold text-[#0f4c46] underline underline-offset-2">
+                  {t.agent.browseLaws}
                 </Link>
               </div>
 
-              <p className="mt-6 text-[11px] text-[color:var(--ink-3)]">
+              <p className="mt-4 text-[11px] text-[color:var(--ink-3)]">
                 {t.agent.localeNote} · {t.agent.disclaimer}
               </p>
             </div>
@@ -936,19 +1106,35 @@ export default function AgentPage() {
 
                       {m.kind === 'summary' && (
                         <div className="mt-3 flex flex-wrap gap-2">
-                          <button
-                            type="button"
-                            onClick={confirmGraph}
-                            className="rounded-lg bg-[#0f4c46] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0b3b36]"
-                          >
-                            {t.agent.confirmCta}
-                          </button>
                           <Link
                             href="/hisse"
                             className="rounded-lg border border-[#0f4c46]/40 px-3 py-2 text-xs font-medium text-[#0f4c46] hover:bg-white"
                           >
                             {t.agent.editCta}
                           </Link>
+                        </div>
+                      )}
+
+                      {/* G3: every agent reply ends with exactly ONE suggested next step.
+                          It walks the rail: facts → shares → process → papers. */}
+                      {m.role === 'agent' && i === msgs.length - 1 && !busy && !live && nextStep() && (
+                        <div className="mt-2.5" data-testid="reply-next">
+                          <button
+                            type="button"
+                            data-testid={nextStep()!.testId}
+                            onClick={() => {
+                              const n = nextStep();
+                              if (!n) return;
+                              if (n.tab === 'case' && !lastGraph) { startIntake(); return; }
+                              setWsTab(n.tab);
+                              setWsOpen(true);
+                              if (n.tab === 'route') setRouteSeen(true);
+                              setRailCurrent(n.tab === 'case' ? 'facts' : n.tab === 'shares' ? 'shares' : n.tab === 'route' ? 'process' : 'papers');
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0f4c46] bg-[#e6f2f1] px-3 py-1.5 text-[12px] font-bold text-[#0f4c46] transition hover:bg-[#d3e8e5]"
+                          >
+                            {nextStep()!.label} <span aria-hidden="true">→</span>
+                          </button>
                         </div>
                       )}
                     </div>
@@ -1067,12 +1253,22 @@ export default function AgentPage() {
         <div className="border-t border-[color:var(--line)] bg-[color:var(--brand-paper)]/95 px-4 py-3 backdrop-blur sm:px-6">
           {/* thinking mode + pending files */}
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            {/* Phase 6.5B: two plain-word modes; "Write a guide" lives under Advanced. */}
             <span className="me-1 text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">
-              {ur ? 'سوچ' : 'Think'}
+              {ur ? 'جواب کی قسم' : lang === 'roman' ? 'Jawab ki qism' : 'Answer type'}
             </span>
-            {modeBtn('quick', <IconBolt width={13} height={13} />, t.agent.modeQuick, t.agent.modeQuickTip)}
-            {modeBtn('deep', <IconLens width={13} height={13} />, t.agent.modeDeep, t.agent.modeDeepTip)}
-            {modeBtn('research', <IconBook width={13} height={13} />, t.agent.modeResearch, t.agent.modeResearchTip)}
+            {modeBtn('quick', <IconBolt width={13} height={13} />, cA(AGENT_UI.modeFast), cA(AGENT_UI.modeFastTip))}
+            {modeBtn('deep', <IconLens width={13} height={13} />, cA(AGENT_UI.modeFull), cA(AGENT_UI.modeFullTip))}
+            <button
+              type="button"
+              onClick={() => setAdvanced((v) => !v)}
+              aria-expanded={advanced}
+              data-testid="mode-advanced"
+              className="rounded-full border border-[color:var(--line)] bg-white px-2 py-0.5 text-[10px] font-semibold text-[color:var(--ink-3)] hover:border-[#0f4c46]"
+            >
+              {cA(AGENT_UI.modeAdvanced)} {advanced ? '−' : '+'}
+            </button>
+            {advanced && modeBtn('research', <IconBook width={13} height={13} />, cA(AGENT_UI.modeWrite), cA(AGENT_UI.modeWriteTip))}
             <span className="hidden text-[10px] text-[color:var(--ink-3)] sm:inline">— {modeTip}</span>
             <select
               value={voiceLang}
