@@ -1,12 +1,12 @@
 {
  "_meta": {
-  "builtAt": "2026-12-02",
+  "builtAt": "2026-12-01",
   "generatedBy": "groq qwen/qwen3.8-27b, temperature 0 (one-shot + number-preservation fix pass, LC-checked)",
   "sourceId": "src-dataset-paklaw",
   "basedOn": "knowledge/statutes-index.json",
-  "note": "Plain-language study notes — NOT an official translation and NOT legal advice. Original English statute text is authoritative.",
+  "note": "Plain-language study notes - NOT an official translation and NOT legal advice. Entries added in Phase 6 (succession, LA&SC 2020, provincial women's property Acts, IDA 2005, Guardians and Wards 1890, TPA s.53A) summarise the official English text, each anchored to its own sourceId in the index; the PDF on /laws is authoritative. Five TPA definitional entries (ss.1-5) were retired with the ss.1-19 trim on /laws.",
   "disclaimer": "Educational guidance only — not legal advice. Confirm officially before acting.",
-  "count": 43
+  "count": 68
  },
  "entries": [
   {
@@ -258,62 +258,6 @@
    "summary_ur": "جس شخص نے کسی عورت کی عزت کو نقصان پہنچانے کے لیے لفظ یا اشارہ کیا، اسے سزا دی جائے گی۔"
   },
   {
-   "key": "tpa|1",
-   "heading_roman": "Short Title and Commencement",
-   "heading_ur": "مختصر عنوان اور آغاز",
-   "summary_en": "This section names the law as the Transfer of Property Act, 1882, and states it came into force on July 1, 1882. It allows provincial governments to extend or exempt parts of the Act via official notification.",
-   "summary_roman": "Is section ka naam Transfer of Property Act, 1882 hai aur yeh 1 July 1882 ko qaim hua. Yeh provincial governments ko notification ke zariye Act ko extend ya exempt karne ki ijazat deta hai.",
-   "summary_ur": "اس سیکشن کا نام ٹرانسفر آف پروپرٹی ایکٹ، 1882 ہے اور یہ 1 جولائی 1882 کو نافذ ہوا۔ یہ صوبائی حکومتوں کو نوٹیفکیشن کے ذریعے ایکٹ کو پھیلا یا مستثنیٰ کرنے کی اجازت دیتا ہے۔"
-  },
-  {
-   "key": "tpa|17",
-   "heading_roman": "Direction for accumulation",
-   "heading_ur": "جمع کرنے کی ہدایت",
-   "summary_en": "Accumulating income for longer than the transferor's life or eighteen years is void beyond that limit, and property must be disposed of as if the period had elapsed.",
-   "summary_roman": "Transferor ki zindagi ya asra saal se zyada waqt tak income jama karna batil hai, aur property us waqt khatam hone par hi dispose hogi.",
-   "summary_ur": "ٹرانسفرر کی زندگی یا اٹھارہ سال سے زیادہ وقت تک انکم جمع کرنا باطل ہے، اور پراپرٹی اس وقت ختم ہونے پر ہی ڈسپوز ہوگی۔"
-  },
-  {
-   "key": "tpa|18",
-   "heading_roman": "Public benefit transfer",
-   "heading_ur": "عوامی فائدے کے لیے منتقلی",
-   "summary_en": "Exempts transfers made for public benefit in religion, knowledge, commerce, health, or safety from the restrictions found in sections 14, 16, and 17.",
-   "summary_roman": "Jo property transfer dyan, ilm, tijarat, sehat ya security ke liye kare, us par sections 14, 16 aur 17 ki qaiden nahi lagti. Yeh transfer aam logon ke faide ke liye hai.",
-   "summary_ur": "جو پراپرٹی ٹرانسفر دین، علم، تجارت، صحت یا سیکیورٹی کے لیے کرے، اس پر سیکشنز 14، 16 اور 17 کی قیدیں نہیں لگتی۔ یہ ٹرانسفر عام لوگوں کے فائدے کے لیے ہے۔"
-  },
-  {
-   "key": "tpa|2",
-   "heading_roman": "Repeal and savings",
-   "heading_ur": "منسوخیت اور تحفظات",
-   "summary_en": "This section repeals specific enactments listed in the Schedule. It saves existing contracts, rights, and liabilities that are consistent with the Act or arose before it came into force, ensuring they remain valid.",
-   "summary_roman": "Yeh section Schedule mein zikr kiye gaye kanoon ko mansookh karta hai. Yeh un ahdaas, huqooq aur zimmedariyon ko mehfooz rakhta hai jo is Act se mutabiq hain ya is se pehle banaye gaye the.",
-   "summary_ur": "یہ سیکشن شیڈول میں ذکر کیے گئے قوانین کو منسوخ کرتا ہے۔ یہ ان معاہدوں، حقوق اور ذمہ داریوں کو محفوظ رکھتا ہے جو اس ایکٹ سے مطابقت رکھتے ہیں یا اس سے پہلے بنائے گئے تھے۔"
-  },
-  {
-   "key": "tpa|3",
-   "heading_roman": "Interpretation clause",
-   "heading_ur": "تشریحی دفعہ",
-   "summary_en": "Defines 'immovable property' excluding crops, and 'attested' as signed by two or more witnesses who saw the executant sign or acknowledge the signature.",
-   "summary_roman": "Is section 'immovable property' aur 'attested' ki tafseel deta hai, jismein do ya zyada gawahon ki shart hai jo sign dekh kar ya tasdeeq kar ke sign karte hain.",
-   "summary_ur": "اس سیکشن 'اموو ایبل پراپرٹی' اور 'اتیسٹڈ' کی تفصیل دیتا ہے، جس میں دو یا زیادہ گواہوں کی شرط ہے جو سائن دیکھ کر یا تصدیق کر کے سائن کرتے ہیں۔"
-  },
-  {
-   "key": "tpa|4",
-   "heading_roman": "Relation to other Acts",
-   "heading_ur": "دیگر ایکٹس سے تعلق",
-   "summary_en": "Chapters relating to contracts in this Act are part of the Contract Act, 1872. Specific sections are read as supplemental to the Registration Act, 1908, linking property transfers to contract and registration laws.",
-   "summary_roman": "Is Act ke contract se mutaliq chapters Contract Act, 1872 ka hissa hain. Kuch sections Registration Act, 1908 ke tamam karne wale hisse ke tor par parhe jayenge, jo property transfer ko contract aur registration laws se jorta hai.",
-   "summary_ur": "اس ایکٹ کے معاہدوں سے متعلق ابواب کنٹریکٹ ایکٹ، 1872 کا حصہ ہیں۔ کچھ دفعات رجسٹریشن ایکٹ، 1908 کے مكمّل کرنے والے حصے کے طور پر پڑھی جائیں گی، جو املاک کی منتقلی کو معاہدے اور رجسٹریشن قوانین سے جوڑتا ہے۔"
-  },
-  {
-   "key": "tpa|5",
-   "heading_roman": "Transfer of property definition",
-   "heading_ur": "ملک منتقل کرنے کی تعریف",
-   "summary_en": "Defines 'transfer of property' as an act by a living person conveying property to themselves or others. 'Living person' includes companies and associations, subject to existing laws.",
-   "summary_roman": "Is section mein 'property transfer' ki tafseel di gayi hai. Yeh kisi zinda shakhs ka amal hai jo apni ya doosron ko property deta hai. 'Zinda shakhs' mein companies aur associations bhi shamil hain.",
-   "summary_ur": "اس سیکشن میں 'پراپرٹی ٹرانسفر' کی تفصیل دی گئی ہے۔ یہ کسی زندہ شخص کا عمل ہے جو اپنی یا دوسروں کو پراپرٹی دیتا ہے۔ 'زندہ شخص' میں کمپنیاں اور ایسوسی ایشنز بھی شامل ہیں۔"
-  },
-  {
    "key": "tpa|52",
    "heading_roman": "Transfer during pending suit",
    "heading_ur": "قائم مقدمے میں منتقلی",
@@ -352,6 +296,262 @@
    "summary_en": "After principal money is due, the mortgagor can redeem the mortgage by paying the mortgagee-money and requiring delivery of deeds, possession, or re-transfer of property.",
    "summary_roman": "Principal money due hone ke baad, mortgagor mortgagee-money de kar mortgage redeem kar sakta hai, aur deeds, possession ya property wapas mangwa sakta hai.",
    "summary_ur": "پرنسپل منی ڈیو ہونے کے بعد، مورٹیگیور مورٹیگی منی دے کر مورٹیج ریڈیم کر سکتا ہے، اور ڈیڈز، پوزیشن یا پراپرٹی واپس منگوا سکتا ہے۔"
+  },
+  {
+   "key": "succ|370",
+   "heading_roman": "Certificate only for debts and securities",
+   "heading_ur": "شاملہ صرف واجبات و اسناد",
+   "summary_en": "Only the District Judge grants a succession certificate. It covers debts and securities only, never immovable property.",
+   "summary_roman": "Succession certificate sirf District Judge deta hai. Yeh sirf qarz aur securities ke liye hai, zameen ke liye nahi.",
+   "summary_ur": "سرٹیفکیٹ صرف ڈسٹرکٹ جج جاری کرتا ہے۔ یہ صرف قرض اور اسناد کے لیے ہے، زمین کے لیے نہیں۔"
+  },
+  {
+   "key": "succ|371",
+   "heading_roman": "Which court hears the petition",
+   "heading_ur": "دائرہ اختیار",
+   "summary_en": "The petition goes to the District Judge of the district where the deceased lived at death, or where the property is.",
+   "summary_roman": "Petition us zile ke District Judge ke paas jati hai jahan marhoom rehta tha ya jahan jaidad hai.",
+   "summary_ur": "درخواست اُس ضلع کے ڈسٹرکٹ جج کو جاتی ہے جہاں مرحوم رہتا تھا یا جائیداد ہے۔"
+  },
+  {
+   "key": "succ|372",
+   "heading_roman": "What the petition must state",
+   "heading_ur": "درخواست کے مندرجات",
+   "summary_en": "The petition states the death, the residence, the debts and securities and their value, the petitioner's right and why no nearer heir objects. A false statement is punishable.",
+   "summary_roman": "Petition mein wafat, rehaish, qarz aur securities ki qeemat, haq aur qareebi waris ka aitraz na hone ki bat likhi jati hai. Jhooti bayan saza ke qabil hai.",
+   "summary_ur": "درخواست میں وفات، رہائش، قرض و اسناد کی قیمت، حق اور قریبی وارث کے اعتراض نہ ہونے کا بیان ہوتا ہے۔ جھوٹا بیان قابلِ سزا ہے۔"
+  },
+  {
+   "key": "succ|373",
+   "heading_roman": "Summary enquiry, not a title trial",
+   "heading_ur": "خلاصہ تحقیقات",
+   "summary_en": "The court issues notice to interested persons and decides the claim summarily. It decides who may collect, not who owns.",
+   "summary_roman": "Adalat mutaaliq afraad ko notice deti hai aur dawe ka summary faisla karti hai. Yeh tay karti hai wasooli kaun kare, milkiyat nahi.",
+   "summary_ur": "عدالت متعلقہ افراد کو نوٹس دیتی ہے اور دعوے کا خلاصہ فیصلہ کرتی ہے۔ یہ طے کرتی ہے وصولی کون کرے، ملکیت نہیں۔"
+  },
+  {
+   "key": "succ|375",
+   "heading_roman": "Bond before the certificate",
+   "heading_ur": "ضمانت",
+   "summary_en": "Before granting, the judge takes a bond to account for what is collected and to indemnify anyone injured. That is why a bank can rely on it.",
+   "summary_roman": "Certificate se pehle judge bond leta hai ke wasooli ka hisab de ga aur kisi mutasira ko muawza de ga. Isi wajah se bank is par bharosa karta hai.",
+   "summary_ur": "سرٹیفکیٹ سے پہلے جج ضمانت لیتا ہے کہ وصولی کا حساب دے گا اور متاثرہ کو معاوضہ دے گا۔ اسی وجہ سے بینک بھروسا کرتا ہے۔"
+  },
+  {
+   "key": "succ|380",
+   "heading_roman": "One certificate, whole country",
+   "heading_ur": "اثر پورے ملک میں",
+   "summary_en": "A certificate granted by a District Judge is conclusive throughout Pakistan, except for debts and securities situated outside the granting province.",
+   "summary_roman": "District Judge ka certificate poore Pakistan mein mani jata hai, sirf us soobe se bahar ki securities mustasna hain.",
+   "summary_ur": "ڈسٹرکٹ جج کا سرٹیفکیٹ پورے پاکستان میں معتبر ہے، صرف جاری کرنے والے صوبے سے باہر کی اسناد مستثنیٰ ہیں۔"
+  },
+  {
+   "key": "succ|381",
+   "heading_roman": "Payment to the named person is a discharge",
+   "heading_ur": "ادائیگی اور بریت",
+   "summary_en": "A payment or transfer to the person named in the certificate fully discharges the payer. It does not decide shares between heirs.",
+   "summary_roman": "Certificate mein named shakhs ko adaigi dene wale ko poori chhoot deti hai. Warison ke hisson ka faisla yeh nahi karta.",
+   "summary_ur": "سرٹیفکیٹ میں درج شخص کو ادائیگی ادا کرنے والے کو مکمل بریت دیتی ہے۔ ورثہ کے حصوں کا فیصلہ یہ نہیں کرتا۔"
+  },
+  {
+   "key": "succ|383",
+   "heading_roman": "When it can be revoked",
+   "heading_ur": "منسوخی",
+   "summary_en": "A certificate can be revoked if it was obtained by fraud or suppression, or if a court later holds the person not entitled.",
+   "summary_roman": "Certificate fraud ya chhupane se mila ho, ya baad mein adalat na-ahl qarar de, to mansookh ho sakta hai.",
+   "summary_ur": "سرٹیفکیٹ دھوکے یا چھپانے سے ملا ہو، یا بعد میں عدالت نااہل قرار دے، تو منسوخ ہو سکتا ہے۔"
+  },
+  {
+   "key": "succ|384",
+   "heading_roman": "Appeal to the High Court",
+   "heading_ur": "اپیل",
+   "summary_en": "An appeal against granting, refusing or revoking a certificate lies to the High Court.",
+   "summary_roman": "Certificate dene, na dene ya mansookh karne ke khilaf appeal High Court mein hoti hai.",
+   "summary_ur": "سرٹیفکیٹ دینے، نہ دینے یا منسوخ کرنے کے خلاف اپیل ہائی کورٹ میں ہوتی ہے۔"
+  },
+  {
+   "key": "succ|192",
+   "heading_roman": "Property wrongly held after a death",
+   "heading_ur": "ناجائز قبضہ",
+   "summary_en": "Where someone holds property of a person who died without right, or is about to seize it, an application lies to the District Judge.",
+   "summary_roman": "Jo shakhs marhoom ki jaidad na-haq hold kare ya qabza karne wala ho, us ke khilaf District Judge mein application hoti hai.",
+   "summary_ur": "جو شخص مرحوم کی جائیداد ناحق رکھے یا قبضہ کرنے والا ہو، اُس کے خلاف ڈسٹرکٹ جج میں درخواست ہوتی ہے۔"
+  },
+  {
+   "key": "succ|195",
+   "heading_roman": "Curator to protect the property",
+   "heading_ur": "کیوریٹر",
+   "summary_en": "Pending decision the court may appoint a curator, with or without bond, to take charge and account for the property.",
+   "summary_roman": "Faisle tak adalat curator muqarrar kar sakti hai jo jaidad ki hifazat kare aur hisab de.",
+   "summary_ur": "فیصلے تک عدالت کیوریٹر مقرر کر سکتی ہے جو جائیداد کی حفاظت کرے اور حساب دے۔"
+  },
+  {
+   "key": "succ|205",
+   "heading_roman": "Six months from the death",
+   "heading_ur": "چھ ماہ کی میعاد",
+   "summary_en": "An application under this Part cannot be entertained after six months from the death. After that only a suit remains.",
+   "summary_roman": "Wafat ke chhe maheene baad is hisse ki application nahi suni jati. Phir sirf mokadma bachta hai.",
+   "summary_ur": "وفات کے چھ ماہ بعد اس حصے کی درخواست نہیں سنی جاتی۔ پھر صرف مقدمہ باقی رہتا ہے۔"
+  },
+  {
+   "key": "succ|208",
+   "heading_roman": "A civil suit is never barred",
+   "heading_ur": "سول مقدمہ محفوظ",
+   "summary_en": "Nothing in this Part bars a separate civil suit for possession or declaration. The summary remedy is an addition.",
+   "summary_roman": "Yeh hissa alag civil mokadme ko nahi rokta. Summary raasta izafi hai.",
+   "summary_ur": "یہ حصہ الگ سول مقدمے کو نہیں روکتا۔ خلاصہ راستہ اضافی ہے۔"
+  },
+  {
+   "key": "succ|209",
+   "heading_roman": "Final on possession, not on title",
+   "heading_ur": "قبضے کا حتمی فیصلہ",
+   "summary_en": "A decision on possession under this Part is final and no appeal lies, but it does not decide title.",
+   "summary_roman": "Is hisse ka qabze ka faisla final hai aur appeal nahi hoti, magar milkiyat tay nahi karta.",
+   "summary_ur": "اس حصے کا قبضے کا فیصلہ حتمی ہے اور اپیل نہیں ہوتی، مگر ملکیت طے نہیں کرتا۔"
+  },
+  {
+   "key": "lasc|3",
+   "heading_roman": "NADRA can issue the certificate",
+   "heading_ur": "نادرا سے اجرا",
+   "summary_en": "Letters of administration and succession certificates may be issued through NADRA's unit on the basis of the family registration record, in the Islamabad Capital Territory.",
+   "summary_roman": "NADRA ka unit family record ki bunyad par letters of administration aur succession certificate jari kar sakta hai, Islamabad Capital Territory mein.",
+   "summary_ur": "نادرا کا یونٹ خاندانی ریکارڈ کی بنیاد پر خطِ مجازت اور جانشینی سرٹیفکیٹ جاری کر سکتا ہے، اسلام آباد کیپٹل ٹیریٹری میں۔"
+  },
+  {
+   "key": "lasc|6",
+   "heading_roman": "Notice period and same legal effect",
+   "heading_ur": "نوٹس اور قانونی اثر",
+   "summary_en": "The application is published for objections and applicants give biometrics; the certificate has the same effect as one under the Succession Act, 1925.",
+   "summary_roman": "Application par aitraz ke liye ishtihar hota hai aur biometric diya jata hai; certificate ka asar 1925 ke qanoon wale certificate jaisa hai.",
+   "summary_ur": "درخواست پر اعتراض کے لیے اشتہار ہوتا ہے اور بائیو میٹرک دیا جاتا ہے؛ سرٹیفکیٹ کا اثر 1925 کے قانون والے سرٹیفکیٹ جیسا ہے۔"
+  },
+  {
+   "key": "lasc|10",
+   "heading_roman": "Contested cases go back to court",
+   "heading_ur": "متنازع کیس عدالت",
+   "summary_en": "Where there is a factual controversy the unit declines and the applicant goes to the court route.",
+   "summary_roman": "Jahan waqai tanaza ho wahan unit inkar karta hai aur applicant adalat jata hai.",
+   "summary_ur": "جہاں واقعی تنازع ہو وہاں یونٹ انکار کرتا ہے اور درخواست دہندہ عدالت جاتا ہے۔"
+  },
+  {
+   "key": "tpa|53A",
+   "heading_roman": "Part performance",
+   "heading_ur": "جزوی تعمیل",
+   "summary_en": "Where a written and signed contract exists and the buyer has possession and is willing to perform, the seller cannot enforce rights against him.",
+   "summary_roman": "Jahan likha aur signed contract ho aur kharidar qabze mein ho aur apna hissa nibhane ko tayyar ho, wahan baichne wala us ke khilaf haq nahi jata sakta.",
+   "summary_ur": "جہاں تحریری اور دستخط شدہ معاہدہ ہو اور خریدار قبضے میں ہو اور اپنا حصہ نبھانے کو تیار ہو، وہاں بیچنے والا اُس کے خلاف حق نہیں جتا سکتا۔"
+  },
+  {
+   "key": "ida|3",
+   "heading_roman": "Illegal dispossession is an offence",
+   "heading_ur": "جرم",
+   "summary_en": "Dispossessing a person of immovable property, or remaining in possession without lawful authority, is punishable with imprisonment up to ten years with fine and compensation.",
+   "summary_roman": "Kisi ko ghair manqoola jaidad se be-dakhl karna ya bila haq qabza rakhna das saal tak qaid, jurmana aur muawze ke qabil hai.",
+   "summary_ur": "کسی کو غیر منقولہ جائیداد سے بے دخل کرنا یا بلا حق قبضہ رکھنا دس سال تک قید، جرمانہ اور معاوضے کے قابل ہے۔"
+  },
+  {
+   "key": "ida|4",
+   "heading_roman": "Sessions Court, on the victim's complaint",
+   "heading_ur": "سماعت اور شکایت",
+   "summary_en": "The offence is tried by the Sessions Court and begins on the complaint of the person dispossessed, not on a police report.",
+   "summary_roman": "Jurm Sessions Court mein chalta hai aur shuru us shakhs ki shikayat par hota hai jise be-dakhl kiya gaya, police report par nahi.",
+   "summary_ur": "جرم سیشن عدالت میں چلتا ہے اور اُس شخص کی شکایت پر شروع ہوتا ہے جسے بے دخل کیا گیا، پولیس رپورٹ پر نہیں۔"
+  },
+  {
+   "key": "ida|7",
+   "heading_roman": "Interim eviction",
+   "heading_ur": "عبوری بے دخلی",
+   "summary_en": "On a prima facie view the court may order interim eviction of the occupant and restore possession to the complainant.",
+   "summary_roman": "Prima facie nazar mein adalat qabiz ki interim be-dakhli aur shikayat kuninda ko qabza wapas dene ka hukm de sakti hai.",
+   "summary_ur": "ابتدائی نظر میں عدالت قابض کی عبوری بے دخلی اور شکایت کنندہ کو قبضہ واپس دینے کا حکم دے سکتی ہے۔"
+  },
+  {
+   "key": "ida|8A",
+   "heading_roman": "Appeal within thirty days",
+   "heading_ur": "اپیل کی میعاد",
+   "summary_en": "An appeal against a final order lies to the High Court within thirty days.",
+   "summary_roman": "Final hukm ke khilaf tees din mein High Court mein appeal hoti hai.",
+   "summary_ur": "حتمی حکم کے خلاف تیس دن میں ہائی کورٹ میں اپیل ہوتی ہے۔"
+  },
+  {
+   "key": "wpra-pb|4",
+   "heading_roman": "A woman's complaint about her property",
+   "heading_ur": "شکایت کا حق",
+   "summary_en": "A woman deprived of ownership or possession of her property may complain to the Ombudsperson where no court case over that property is pending.",
+   "summary_roman": "Jo khatoon apni jaidad ki milkiyat ya qabze se mahroom ho, Ombudsperson ko shikayat kar sakti hai jab us jaidad par adalati case na chal raha ho.",
+   "summary_ur": "جو خاتون اپنی جائیداد کی ملکیت یا قبضے سے محروم ہو، محتسب کو شکایت کر سکتی ہے جب اُس جائیداد پر عدالتی مقدمہ نہ چل رہا ہو۔"
+  },
+  {
+   "key": "wpra-pb|5",
+   "heading_roman": "Deputy Commissioner enquiry and compliance",
+   "heading_ur": "حکم اور تعمیل",
+   "summary_en": "The Ombudsperson may direct the Deputy Commissioner or a private person to restore possession or title, and the Deputy Commissioner reports compliance within seven days.",
+   "summary_roman": "Ombudsperson Deputy Commissioner ya kisi shakhs ko qabza ya milkiyat wapas dene ka hukm de sakti hai, aur Deputy Commissioner saat din mein compliance report deta hai.",
+   "summary_ur": "محتسب ڈپٹی کمشنر یا کسی شخص کو قبضہ یا ملکیت واپس دینے کا حکم دے سکتی ہے، اور ڈپٹی کمشنر سات دن میں تعمیل رپورٹ دیتا ہے۔"
+  },
+  {
+   "key": "wpra-pb|6",
+   "heading_roman": "Reference to the civil court",
+   "heading_ur": "سول عدالت کو ریفرنس",
+   "summary_en": "Where detailed evidence or intricate adjudication is needed, the Ombudsperson sends a reference to the civil court, heard as a civil suit.",
+   "summary_roman": "Jahan tafseeli shahadat ya mushkil faisla darkar ho, Ombudsperson civil court ko reference bhejti hai, jo civil suit ki tarah suna jata hai.",
+   "summary_ur": "جہاں تفصیلی شہادت یا مشکل فیصلہ درکار ہو، محتسب سول عدالت کو ریفرنس بھیجتی ہے، جو سول سوٹ کی طرح سنا جاتا ہے۔"
+  },
+  {
+   "key": "wpra-pb|8",
+   "heading_roman": "Rent for the lost period",
+   "heading_ur": "کرایہ",
+   "summary_en": "On conclusion the Ombudsperson may direct the person who deprived her to pay the market rent for the whole period she was kept out.",
+   "summary_roman": "Ikhtitam par Ombudsperson mahroom karne wale ko poori muddat ka bazari kiraya dene ka hukm de sakti hai.",
+   "summary_ur": "اختتام پر محتسب محروم کرنے والے کو پوری مدت کا بازاری کرایہ دینے کا حکم دے سکتی ہے۔"
+  },
+  {
+   "key": "wpra-pb|11",
+   "heading_roman": "No injunction against the forum",
+   "heading_ur": "امتناعی پر پابندی",
+   "summary_en": "No court may question an action taken under the Act or grant an injunction against proceedings before the Ombudsperson.",
+   "summary_roman": "Koi adalat is qanoon ke amal ko challange nahi kar sakti aur na Ombudsperson ki karrawai par injunction de sakti hai.",
+   "summary_ur": "کوئی عدالت اس قانون کے عمل کو چیلنج نہیں کر سکتی اور نہ محتسب کی کارروائی پر حکمِ امتناعی دے سکتی ہے۔"
+  },
+  {
+   "key": "wpra-kp|4",
+   "heading_roman": "Complaint in Khyber Pakhtunkhwa",
+   "heading_ur": "شکایت",
+   "summary_en": "Any woman deprived of ownership or possession of her property may complain to the Ombudsperson where no court proceedings are pending.",
+   "summary_roman": "KP mein jo khatoon milkiyat ya qabze se mahroom ho, Ombudsperson ko shikayat kar sakti hai jab adalati karrawai na chal rahi ho.",
+   "summary_ur": "خیبرپختونخوا میں جو خاتون ملکیت یا قبضے سے محروم ہو، محتسب کو شکایت کر سکتی ہے جب عدالتی کارروائی نہ چل رہی ہو۔"
+  },
+  {
+   "key": "wpra-kp|8",
+   "heading_roman": "Appeal within forty-five days",
+   "heading_ur": "اپیل",
+   "summary_en": "An aggrieved person may appeal an Ombudsperson order to the Peshawar High Court within forty-five days.",
+   "summary_roman": "Mutassira shakhs Ombudsperson ke hukm ke khilaf pentalees din mein Peshawar High Court mein appeal kar sakta hai.",
+   "summary_ur": "متاثرہ شخص محتسب کے حکم کے خلاف پینتالیس دن میں پشاور ہائی کورٹ میں اپیل کر سکتا ہے۔"
+  },
+  {
+   "key": "gw|7",
+   "heading_roman": "Court appoints a guardian",
+   "heading_ur": "سرپرست کی تقرری",
+   "summary_en": "Where a minor has no guardian, or the guardian is unfit, the court may appoint or declare a guardian of the person or property.",
+   "summary_roman": "Jahan na-baligh ka koi sarparast na ho ya sarparast na-ahl ho, adalat us ke jism ya jaidad ka sarparast muqarrar kar sakti hai.",
+   "summary_ur": "جہاں نابالغ کا کوئی سرپرست نہ ہو یا سرپرست نااہل ہو، عدالت اُس کے جسم یا جائیداد کا سرپرست مقرر کر سکتی ہے۔"
+  },
+  {
+   "key": "gw|17",
+   "heading_roman": "Welfare of the minor first",
+   "heading_ur": "بھلائی مقدم",
+   "summary_en": "In choosing a guardian the court is guided by the welfare of the minor, and may consider age, sex, the proposed guardian's character and the minor's wishes.",
+   "summary_roman": "Sarparast chunte waqt adalat na-baligh ki bhalai dekhti hai, aur umar, jins, sarparast ke kirdar aur bachhe ki khwahish par ghaur kar sakti hai.",
+   "summary_ur": "سرپرست چنتے وقت عدالت نابالغ کی بھلائی دیکھتی ہے، اور عمر، جنس، سرپرست کے کردار اور بچے کی خواہش پر غور کر سکتی ہے۔"
+  },
+  {
+   "key": "gw|39",
+   "heading_roman": "Removal of a guardian",
+   "heading_ur": "سرپرست کی برطرفی",
+   "summary_en": "A guardian may be removed for abuse of trust, neglect or ill-treatment, and must then deliver up the property and account for it.",
+   "summary_roman": "Sarparast ko aymen ki dur-upyog, ghaflat ya bad-suluki par hata diya jata hai, phir jaidad hawale kar ke hisab dena hota hai.",
+   "summary_ur": "سرپرست کو امانت کے غلط استعمال، غفلت یا بدسلوکی پر ہٹایا جا سکتا ہے، پھر جائیداد حوالے کر کے حساب دینا ہوتا ہے۔"
   }
  ]
 }

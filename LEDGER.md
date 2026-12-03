@@ -369,3 +369,54 @@ _Updated: 1 Dec 2026 (night) · ED_
 **Gates:** tsc ✓ · lint ✓ · vitest **289/289 · 20 files** · next build ✓ (32 pages, `/hisse-agent`
 29.1 kB) · security-gate §5 (no innerHTML) ✓. Local build OOM episode: stray `next dev`+orphan
 `next build` killed, `.next` cleaned, heap capped1400MB — box is only2GB.
+
+---
+
+### Entry 021 — 3 Dec · PHASE 6 — Content, legal corpus, research-mode drafting
+**Scope (client brief §1–5).** Guide schema upgrade + 3 flagship guides, laws-page expansion with
+official PDFs, sources hygiene (legal / commentary / OBSERVED / engineering), all EN + Urdu,
+source-stamped, seeded through the same bundle → Firestore path.
+
+1. **Guide schema** (`src/lib/guides.ts` + `knowledge/guide-flagships.json`) — `depth`, `lastReviewed`,
+   `overview`, `whoFor` (incl. an explicit **not for** list), `legalBasis`, `stepsDetail`
+   (office · token/“have with you” · fees · timeline · per-step sourceIds), `checklist`,
+   `costs` (STATUTORY vs OBSERVED + `unverified` flag), `pitfalls`, `faq`, `relatedDrafts`, `sources`.
+   Renderer `src/components/guide-body.tsx` rewritten section-by-section with per-claim provenance
+   chips (`sourceId · fetchedAt`), a print-checklist button, and no emoji.
+2. **Three flagship guides, full depth** — `sc-certificate` (NADRA SFU route, s.370/372/375/380/383 +
+   LA&SC 2020 s.6/9/10), `intiqal-punjab` (tehsil mutation under PLRA, MFLO s.4 pre-deceased child,
+   SC directions on FRC + female-heir notice), `women-remedies` (**new**) — the four doors
+   (Ombudsperson under Punjab Act X/2021 & KP Act XLIV/2019, IDA 2005, Succession Act Part VII
+   six-month route, civil suit) with the Punjab vacancy answered honestly: post vacant May 2025 →
+   Dr Najma Afzal Khan appointed 8 Apr 2026 **under the harassment Act** after LHC intervention,
+   4,000+ inheritance claims pending, LHC ultra-vires on the parallel-regime provisions.
+   Other 7 guides: schema shell + checklists + related drafts, labelled
+   "depth upgrade in progress" (no padding).
+3. **Laws page** — added **Succession Act 1925** (Part X ss.370–384 + Part VII ss.192–209),
+   **LA&SC Act 2020** (ss.3,4,6,9,10), **Punjab Act X/2021** (ss.2,4,5,6,7,8,9,11), **KP Act XLIV/2019**
+   (ss.1,2,4,5,6,7,8,9,13), **IDA 2005** (ss.3–8A), **Guardians & Wards 1890** (ss.7,12,17,19,24,25,39),
+   TPA **s.53A**; trimmed TPA ss.1–19 filler. Official PDF links (SJA/Succession, Pakistan Code TPA +
+   LA&SC portal, Punjab Code, KP Code, IDA, G&W, NADRA). Every row carries `sourceId` + `fetchedAt` +
+   `verbatim`, and non-verbatim rows are labelled **"summary of official text — not an official
+   translation"** in EN and Urdu. Corpus 663 → 697 rows with a `provenance` + `selection` block.
+4. **Sources hygiene** — `kind` on all 47 sources: 11 legal · 27 commentary · 2 OBSERVED (Reddit,
+   explicitly "never used as a legal basis") · 1 dataset · 3 engineering (MDN). Sources page groups by
+   kind and ambers anything older than 90 days. **SC date fixed**: the brief's "SC 15 Nov 2026" was the
+   Dawn publication date — judgment *Mst. Meraj Bibi v. Mst. Zar Gula*, **C.A. 909/2013**, Larger Bench,
+   announced **13 Nov 2026** at Lahore; case name/number found, so no UNVERIFIED badge is needed.
+   Punjab vacancy re-dated 1 Dec 2026 with two-office nuance (status + "still" kept for the gate).
+5. **Research mode = guide drafting (never auto-publish)** — `src/lib/guides/draft-pipeline.ts`
+   (deterministic outline → retrieval from the bundled pack → prompt carrying **only** passages →
+   sentence-level citation gate: unknown tag, unknown source id, and any number absent from the
+   cited passage are all flagged) + `POST /api/agent {guideDraft}` (separate 4/min limiter,
+   temperature 0, offline floor) + `GuideDraftPanel` in `/agent` research mode: outline, passage list,
+   per-claim CITED/UNSOURCED badges, a human-review checkbox that gates a local `.md` export, and a
+   note stating the guide bundle is never written by the endpoint.
+6. **Gates** — tsc 0 · vitest **488/488** (27 files: +28 phase6-content, +14 phase6-draft-pipeline) ·
+   Playwright **35/35 + 9 phase6** · next build 0 (23 pages, 10 SSG guides) · UI emoji 0 (also stripped
+   the pre-existing ones in report/rights/home/i18n) · corpus provenance gate green · "s.372" search → successor
+   row verified.
+
+**Screenshots:** `docs/screenshots/phase6-01…09` (flagship top, checklist, intiqal steps, women costs,
+related drafts, laws s.372 + provenance, sources split, research panel, drafted claims with review gate).
+**Open for client:** GO on PR `phase/6-content`.

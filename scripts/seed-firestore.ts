@@ -2,7 +2,11 @@
 // Usage:  npx -y tsx scripts/seed-firestore.ts
 // Needs:  NEXT_PUBLIC_FIREBASE_API_KEY + NEXT_PUBLIC_FIREBASE_PROJECT_ID (or GCP_PROJECT_ID)
 //         in .env.local, and firestore.rules deployed (content writes allowed for seed stamp).
-// Writes: content/{sources,guides,templates,laws} = { items, updatedAt, seededBy }.
+// Writes: content/{sources,guides,templates,laws,draft_templates} = { items, updatedAt, seededBy }.
+// Phase 6: guide documents now carry the full flagship schema (overview, legal basis, steps
+// with office/token/timeline, checklist, STATUTORY vs OBSERVED costs, pitfalls, FAQ, related
+// drafts, per-claim sourceIds, lastReviewed) and every source carries kind: legal | commentary
+// | observed | dataset | engineering. Re-running this seed is what publishes reviewed content.
 import { readFileSync, existsSync } from 'node:fs';
 // Load .env.local (symlink to the secrets file) without adding a dotenv dependency:
 for (const p of ['.env.local', '.env']) {
@@ -41,7 +45,7 @@ async function main() {
   const app = initializeApp({ apiKey, projectId, authDomain: `${projectId}.firebaseapp.com` });
   const db = getFirestore(app);
   const updatedAt = new Date().toISOString();
-  const stampedBy = 'mirashaq-phase1';
+  const stampedBy = 'mirashaq-phase6';
 
   const payload: Record<string, unknown[]> = {
     sources,

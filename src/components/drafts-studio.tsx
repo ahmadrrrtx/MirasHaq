@@ -145,6 +145,18 @@ export function DraftsStudio({ templates }: { templates: DraftTemplate[] }) {
     setStored(loadCase());
   }, []);
 
+  // Deep link from a guide's "related drafts" section: /drafts?template=<id>
+  // Only highlights + scrolls to the card — starting a draft still needs a case
+  // and the explicit pick + human-review tick, so nothing is auto-generated.
+  const [deepLink, setDeepLink] = useState<string | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('template');
+    if (!id || !templates.some((x) => x.id === id)) return;
+    setDeepLink(id);
+    const el = document.querySelector(`[data-testid="tpl-${id}"]`);
+    if (el) el.scrollIntoView({ block: 'center' });
+  }, [templates]);
+
   const hasCase = !!stored;
   const slotReport = useMemo(() => {
     if (!tpl || !stored) return null;
@@ -265,7 +277,11 @@ export function DraftsStudio({ templates }: { templates: DraftTemplate[] }) {
               <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{d.galleryTitle}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {templates.map((x) => (
-                  <article key={x.id} data-testid={`tpl-${x.id}`} className="flex flex-col rounded-xl border border-[color:var(--line)] bg-white p-4 shadow-sm">
+                  <article
+                    key={x.id}
+                    data-testid={`tpl-${x.id}`}
+                    className={`flex flex-col rounded-xl border bg-white p-4 shadow-sm ${deepLink === x.id ? 'border-[#0f4c46] ring-2 ring-[#0f4c46]/25' : 'border-[color:var(--line)]'}`}
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-sm font-bold leading-snug text-[color:var(--brand-navy)]">{x.title_en}</h3>
                       <span className="shrink-0 rounded-full border border-[#0f4c46]/30 bg-[#e6f2f1] px-2 py-0.5 text-[9px] font-bold text-[#0f4c46]">v{x.version}</span>
