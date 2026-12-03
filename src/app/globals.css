@@ -105,6 +105,13 @@ html[lang='ur'] h1.nastaliq, html[lang='ur'] h2.nastaliq, html[lang='ur'] .nasta
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 7px; color: #444; word-break: break-all; }
 }
 
+/* Phase-5 Share Sheet: screen shows the app, print shows only the sheets. */
+.print-only { display: none; }
+@media print {
+  .print-only { display: block !important; }
+  .screen-only { display: none !important; }
+}
+
 /* Phase 2 — push-to-talk waveform pulse (voice-mic listening state) */
 @keyframes mh-wave {
   0%, 100% { transform: scaleY(0.35); }

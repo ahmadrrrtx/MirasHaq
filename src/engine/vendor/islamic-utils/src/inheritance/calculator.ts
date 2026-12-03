@@ -155,18 +155,29 @@ export function computeInheritance(
   allTrace.push(...conflictValidation.trace);
 
   if (!conflictValidation.result.valid) {
-    return failure(
-      Errors.internal(
-        `CRITICAL: Multiple special cases detected: ${conflictValidation.result.activeCases.join(', ')}. This indicates a bug in the rule system.`
-      )
-    );
+    // LOCAL PATCH (MirasHaq 3 Dec 2026): mushtarakah implies a kalalah graph
+    // with uterine siblings, so that pair legitimately co-occurs — proceed and
+    // let detectSpecialCase's priority order pick mushtarakah. Any other
+    // multi-case conflict is still the upstream hard failure.
+    const active = conflictValidation.result.activeCases;
+    const compatiblePair =
+      active.length === 2 &&
+      ((active.includes('mushtarakah') && active.includes('kalalah_uterine')) ||
+        (active.includes('mushtarakah') && active.includes('umariyatayn')));
+    if (!compatiblePair) {
+      return failure(
+        Errors.internal(
+          `CRITICAL: Multiple special cases detected: ${active.join(', ')}. This indicates a bug in the rule system.`
+        )
+      );
+    }
   }
 
   // ─────────────────────────────────────────────────────────────────────────
   // Step 5: Apply hijab (exclusion)
   // ─────────────────────────────────────────────────────────────────────────
 
-  const hijabResult = applyHijab(input.heirs, flags);
+  const hijabResult = applyHijab(input.heirs, flags, policy);
   allTrace.push(...hijabResult.trace);
 
   const activeHeirs = hijabResult.activeHeirs;

@@ -12,7 +12,7 @@ export type Crumb = { label: string; labelUr?: string; href?: string };
 const NAV: { href: string; key: 'home' | 'agent' | 'calculator' | 'guides' | 'rights' | 'laws' | 'sources' | 'demo' | 'about' }[] = [
   { href: '/', key: 'home' },
   { href: '/agent', key: 'agent' },
-  { href: '/hisse-agent', key: 'calculator' },
+  { href: '/hisse', key: 'calculator' },
   { href: '/guides', key: 'guides' },
   { href: '/rights', key: 'rights' },
   { href: '/laws', key: 'laws' },

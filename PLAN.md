@@ -126,7 +126,7 @@
 |8.1| `sitemap.ts` + `robots.ts` + OG/twitter metadata (+OG image reuse `icon-512.png`) | `src/app/sitemap.ts`, `robots.ts`, `layout.tsx` | `/sitemap.xml` 200, contains all routes; validators pass | 20|
 |8.2| **P18 "Load demo case"** button on /agent + /flow (uses `DEMO_GRAPH`) | `agent/page.tsx`, `flow/page.tsx` | offline (airplane mode) demo works end-to-end | 15|
 |8.3| A11y/mobile pass: 360px sweep of key pages, RTL chat/draft check, focus order, contrast fixes | pages touched in 3–7 | checklist doc green; axe/manual notes in report | 30|
-|8.4| Eval evidence pack: run suite → save `docs/eval-report.md` (counts, vectors list, oracle output) | `docs/eval-report.md` (new) | contains289+ counts + 36 vector ids + oracle result | 10|
+|8.4| Eval evidence pack: run suite → save `docs/eval-report.md` (counts, vectors list, oracle output) | `docs/eval-report.md` (new) | contains289+ counts + 67 vector ids + oracle result | 10|
 |8.5| README: architecture diagram (ASCII fine) + **credits-usage section** (link credits-proof, health endpoint) | `README.md` | section exists per brief wording | 15|
 |8.6| Final: full gate (tsc+test+build), **human-approved** repo flip to PUBLIC (P14 — needs your click/OK), production deploy + smoke, video = human | — | CI green badge; prod URL smoke 200s; `git log` scan re-run clean | 30|
 - **Rollback:** public flip is one GitHub toggle; everything else revert-safe.

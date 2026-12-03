@@ -18,7 +18,7 @@ import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDow
 import { DocCard } from '@/components/doc-card';
 import { VoiceMic } from '@/components/voice-mic';
 import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
-import { saveCase } from '@/lib/case-store';
+import { saveCase, loadCase } from '@/lib/case-store';
 import { REL_LABELS } from '@/lib/labels';
 import type { HeirGraph, ReportOutput } from '@/engine/types';
 import { computeShares, ENGINE_VERSION } from '@/engine/faraid';
@@ -103,6 +103,24 @@ export default function AgentPage() {
   useEffect(() => {
     if (factsState.heirs.length > 0 || lastGraph) saveCase(factsState, lastGraph);
   }, [factsState, lastGraph]);
+  // Phase-5: hydrate the case handed over by /hisse (Send to Agent). Runs once
+  // on mount AFTER the guarded save above, so an empty open never wipes a case.
+  useEffect(() => {
+    const stored = loadCase();
+    if (stored?.graph && stored.graph.heirs.length > 0) {
+      setLastGraph(stored.graph);
+      setFactsState((prev) => (prev.heirs.length > 0 ? prev : stored.facts));
+    }
+    const pendingGraph = sessionStorage.getItem('mirashaq:graph');
+    if (pendingGraph && !stored?.graph) {
+      try {
+        const g = JSON.parse(pendingGraph) as HeirGraph;
+        if (g?.heirs?.length) setLastGraph(g);
+      } catch { /* corrupt */ }
+      sessionStorage.removeItem('mirashaq:graph');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [confirmed, setConfirmed] = useState(false);
   const [sharesOut, setSharesOut] = useState<ReportOutput | null>(null);
   const [engineTool, setEngineTool] = useState<ToolCall | null>(null);
@@ -301,7 +319,7 @@ export default function AgentPage() {
   function confirmGraph() {
     if (!lastGraph) return;
     sessionStorage.setItem('mirashaq:pending', JSON.stringify(lastGraph));
-    router.push('/flow');
+    router.push('/hisse');
   }
 
   /* ————— Phase-3 workspace wiring ————— */
@@ -925,7 +943,7 @@ export default function AgentPage() {
                             {t.agent.confirmCta}
                           </button>
                           <Link
-                            href="/flow"
+                            href="/hisse"
                             className="rounded-lg border border-[#0f4c46]/40 px-3 py-2 text-xs font-medium text-[#0f4c46] hover:bg-white"
                           >
                             {t.agent.editCta}

@@ -344,7 +344,7 @@ export default function HisseAgentPage() {
               <button type="button" onClick={reset} className="rounded-lg border border-[color:var(--line)] px-3.5 py-2 text-xs font-semibold text-[color:var(--ink-2)] hover:border-[#0f4c46]">
                 {tH.startOver}
               </button>
-              <Link href="/flow" className="rounded-lg border border-[#0f4c46]/40 px-3.5 py-2 text-xs font-medium text-[#0f4c46] hover:bg-teal-50">
+              <Link href="/hisse" className="rounded-lg border border-[#0f4c46]/40 px-3.5 py-2 text-xs font-medium text-[#0f4c46] hover:bg-teal-50">
                 {tH.ctaFlow} →
               </Link>
             </div>

@@ -124,7 +124,7 @@ export function calculateFurudh(
 function calculateSingleFurudh(
   heir: HeirInput,
   flags: DerivedFlags,
-  _policy: InheritancePolicy,
+  policy: InheritancePolicy,
   allHeirs: HeirInput[]
 ): FurudhShareResult | null {
   const type = heir.type;
@@ -248,6 +248,27 @@ function calculateSingleFurudh(
     }
 
     case HeirType.GRANDFATHER_PATERNAL: {
+      // LOCAL PATCH (MirasHaq 3 Dec 2026): Hanafi LIKE_FATHER — grandfather
+      // standing in place of an absent father with siblings present takes the
+      // father's bundle: 1/6 fixed + residue (siblings excluded in hijab).
+      if (
+        policy.grandfatherMode === 'LIKE_FATHER' &&
+        !flags.HAS_FATHER &&
+        flags.HAS_SIBLINGS_TOTAL > 0
+      ) {
+        if (flags.HAS_SON) {
+          notes.push('Hanafi LIKE_FATHER: with son1/6 only, siblings excluded');
+          return { heirType: type, share: FRACTION.SIXTH, category: ShareCategory.FURUDH, isAsabah: false, notes };
+        }
+        notes.push('Hanafi LIKE_FATHER:1/6 + residue, excludes siblings');
+        return {
+          heirType: type,
+          share: FRACTION.SIXTH,
+          category: ShareCategory.FURUDH_AND_ASABAH,
+          isAsabah: true,
+          notes
+        };
+      }
       // Similar to father but with policy consideration
       if (flags.HAS_SON) {
         notes.push('With son: 1/6 (furudh only)');

@@ -392,7 +392,7 @@ export function applyUmariyatayn(heirs: HeirInput[], _flags: DerivedFlags): Spec
 export function applyMushtarakah(
   heirs: HeirInput[],
   _flags: DerivedFlags,
-  _policy: InheritancePolicy
+  policy: InheritancePolicy
 ): SpecialCaseApplication {
   const trace: InheritanceTraceStep[] = [];
   const shares = new Map<HeirType, Fraction>();
@@ -401,27 +401,34 @@ export function applyMushtarakah(
   shares.set(HeirType.HUSBAND, FRACTION.HALF);
   shares.set(HeirType.MOTHER, FRACTION.SIXTH);
 
-  // Combined 1/3 for all siblings (uterine + full)
+  // Combined 1/3 for siblings
   const uterineCount =
     getHeirCount(heirs, HeirType.BROTHER_UTERINE) + getHeirCount(heirs, HeirType.SISTER_UTERINE);
   const fullCount =
     getHeirCount(heirs, HeirType.BROTHER_FULL) + getHeirCount(heirs, HeirType.SISTER_FULL);
   const totalSiblings = uterineCount + fullCount;
 
-  // Each sibling gets 1/3 ÷ totalSiblings
-  const siblingShare = fraction(1, 3 * totalSiblings);
+  // LOCAL PATCH (MirasHaq 3 Dec 2026): honour mushtarakahPolicy.
+  // STANDARD = Hanafi/ Hanbali: only uterine siblings share the 1/3, full
+  // siblings get nothing. UMAR (upstream default) = Maliki/Shafi'i: all
+  // siblings share equally.
+  const hanafi = policy.mushtarakahPolicy === 'STANDARD';
+  const sharingSiblings = hanafi ? uterineCount : totalSiblings;
+  // finalShare is the TYPE's collective slice (count is applied by callers via
+  // perPersonValue) — weight each type by its own headcount over the sharers.
+  const typeShare = (count: number): Fraction =>
+    sharingSiblings > 0 ? fraction(count, 3 * sharingSiblings) : fraction(0, 1);
 
-  if (getHeirCount(heirs, HeirType.BROTHER_UTERINE) > 0) {
-    shares.set(HeirType.BROTHER_UTERINE, siblingShare);
-  }
-  if (getHeirCount(heirs, HeirType.SISTER_UTERINE) > 0) {
-    shares.set(HeirType.SISTER_UTERINE, siblingShare);
-  }
-  if (getHeirCount(heirs, HeirType.BROTHER_FULL) > 0) {
-    shares.set(HeirType.BROTHER_FULL, siblingShare);
-  }
-  if (getHeirCount(heirs, HeirType.SISTER_FULL) > 0) {
-    shares.set(HeirType.SISTER_FULL, siblingShare);
+  const bUterine = getHeirCount(heirs, HeirType.BROTHER_UTERINE);
+  const sUterine = getHeirCount(heirs, HeirType.SISTER_UTERINE);
+  const bFull = getHeirCount(heirs, HeirType.BROTHER_FULL);
+  const sFull = getHeirCount(heirs, HeirType.SISTER_FULL);
+
+  if (bUterine > 0) shares.set(HeirType.BROTHER_UTERINE, typeShare(bUterine));
+  if (sUterine > 0) shares.set(HeirType.SISTER_UTERINE, typeShare(sUterine));
+  if (!hanafi) {
+    if (bFull > 0) shares.set(HeirType.BROTHER_FULL, typeShare(bFull));
+    if (sFull > 0) shares.set(HeirType.SISTER_FULL, typeShare(sFull));
   }
 
   trace.push({
@@ -432,9 +439,13 @@ export function applyMushtarakah(
     value: {
       husband: '1/2',
       mother: '1/6',
-      siblings: `1/3 shared equally among ${totalSiblings} siblings`,
+      siblings: hanafi
+        ? `1/3 shared among ${uterineCount} uterine siblings (Hanafi STANDARD: full siblings take nothing)`
+        : `1/3 shared equally among ${totalSiblings} siblings`,
     },
-    formula: 'Full siblings join uterine siblings in 1/3 share',
+    formula: hanafi
+      ? 'Hanafi: only uterine siblings share the third'
+      : 'Full siblings join uterine siblings in 1/3 share',
   });
 
   return {

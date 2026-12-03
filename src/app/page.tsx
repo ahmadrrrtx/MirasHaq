@@ -26,7 +26,7 @@ export default function Home() {
 
   function loadCase(c: SavedCase) {
     sessionStorage.setItem('mirashaq:pending', JSON.stringify(c.graph));
-    router.push('/flow');
+    router.push('/hisse');
   }
   function deleteCase(id: string) {
     const next = cases.filter((c) => c.id !== id);
@@ -55,7 +55,7 @@ export default function Home() {
             <Link href="/agent" className="rounded-xl bg-[#0f4c46] px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#0b3b36]">
               🤖 {t.home.ctaAgent}
             </Link>
-            <Link href="/flow" className="rounded-xl border border-gray-300 bg-white px-5 py-3.5 text-sm font-medium text-[#1a1a1a] transition hover:border-[#0f766e]">
+            <Link href="/hisse" className="rounded-xl border border-gray-300 bg-white px-5 py-3.5 text-sm font-medium text-[#1a1a1a] transition hover:border-[#0f766e]">
               {t.home.ctaFlow}
             </Link>
           </div>

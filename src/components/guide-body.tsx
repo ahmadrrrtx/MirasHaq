@@ -76,7 +76,7 @@ export default function GuideBody({ guide }: { guide: Guide }) {
 
         <nav className="mt-6 flex items-center justify-between text-sm" aria-label="Guide pagination">
           <Link href="/guides" className="text-[#0f766e] hover:underline">{t.guides.prev}</Link>
-          <Link href="/flow" className="text-[#0f766e] hover:underline">{t.guides.next}</Link>
+          <Link href="/hisse" className="text-[#0f766e] hover:underline">{t.guides.next}</Link>
         </nav>
       </article>
     </Shell>

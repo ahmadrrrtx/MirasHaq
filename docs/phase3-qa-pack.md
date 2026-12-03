@@ -29,7 +29,7 @@
 
 2. **Why is it worth building?** 10,000+ inheritance cases filed in Punjab since 2021 with 4,000+ pending while the ombudsperson office sat vacant; KP restored Rs4.10B to women in one year — the state is already spending treasure on this failure. Families pay observed Rs150k society fees in confusion and wait months on court dates. A 3-day-buildable agent turns days of counter-hopping into a 10-minute sourced plan, with post-event life (diaspora PoA flows).
 
-3. **Why hard to replicate with a basic AI wrapper?** (1) Unit-tested deterministic faraid engine (36 vectors) — LLMs hallucinate aul/radd/hijab. (2) Province × asset × dispute routing matrix reconciling conflicting official sources (PLRA vs general guides — we show both with a resolution rule). (3) Rights rules keyed to the SC's 15 Nov 2026 orders + provincial ombudsperson statutes with exact timelines. (4) Source-date trust layer on every card. (5) Provider-chain + offline terminal so the core never depends on any vendor. A wrapper can chat; it cannot ship this.
+3. **Why hard to replicate with a basic AI wrapper?** (1) Unit-tested deterministic faraid engine (67 vectors) — LLMs hallucinate aul/radd/hijab. (2) Province × asset × dispute routing matrix reconciling conflicting official sources (PLRA vs general guides — we show both with a resolution rule). (3) Rights rules keyed to the SC's 15 Nov 2026 orders + provincial ombudsperson statutes with exact timelines. (4) Source-date trust layer on every card. (5) Provider-chain + offline terminal so the core never depends on any vendor. A wrapper can chat; it cannot ship this.
 
 ## Pre-mortem drills (RT — say these out loud)
 

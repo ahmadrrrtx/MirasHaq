@@ -2,20 +2,33 @@
 // faraid-engine-verification skill: this suite must stay green on every engine change.
 import { describe, it, expect } from 'vitest';
 import vectorsJson from '../vectors/classic.json';
+import phase5Json from '../vectors/phase5.json';
 import { computeShares, heirGender } from '@/engine/faraid';
 import type { HeirGraph, Heir } from '@/engine/types';
 
 type Vector = {
   id: string;
   kind: string;
+  title?: string;
   deceasedGender: 'M' | 'F';
   heirs: { rel: string; count: number }[];
   expected: { rel: string; n: number; d: number }[];
   blocked?: { rel: string; reason: string }[];
   preRadd?: { rel: string; n: number; d: number }[];
+  mfloS4?: boolean;
 };
 
-const suite = vectorsJson as unknown as { vectors: Vector[] };
+const classic = vectorsJson as unknown as { vectors: Vector[] };
+const phase5 = phase5Json as unknown as { vectors: Vector[] };
+
+// Fraction-kinds from both files (waterfall vectors are asserted in phase5-calc.test.ts)
+const suite = {
+  vectors: [
+    ...classic.vectors,
+    ...phase5.vectors.filter((v) => v.kind !== 'waterfall')
+  ]
+};
+export const TOTAL_VECTOR_COUNT = classic.vectors.length + phase5.vectors.length;
 
 function toGraph(v: Vector): HeirGraph {
   const heirs: Heir[] = v.heirs.map((h) => ({
@@ -30,11 +43,12 @@ function toGraph(v: Vector): HeirGraph {
     heirs,
     assets: [{ id: 'a1', type: 'bank', label: 'seed', valuePkr: 720_000 }],
     estate: {},
-    jurisdiction: 'PUNJAB'
+    jurisdiction: 'PUNJAB',
+    ...(v.mfloS4 !== undefined ? { mfloS4: v.mfloS4 } : {})
   };
 }
 
-describe('engine × seed vectors (V1–V3)', () => {
+describe(`engine × seed vectors (${classic.vectors.length} classic + ${phase5.vectors.filter((v) => v.kind !== 'waterfall').length} phase-5 fraction)`, () => {
   for (const v of suite.vectors) {
     it(`${v.id}: ${v.id === 'V2' ? 'hijab blocks full brother' : v.id === 'V3' ? 'radd gives residue to sole husband' : 'classic split matches law-paper fractions'}`, () => {
       const report = computeShares(toGraph(v));

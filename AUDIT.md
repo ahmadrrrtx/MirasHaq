@@ -77,11 +77,12 @@ tests. **LLM never computes shares** (R1 holds: parse only, engine does math; in
 `parseWithChain`** (`chain.ts:171`). **Not applied** on `/api/agent` QA, draft, or
 file-extraction prompt paths (see P2).
 
-### The "36 vectors"
+### The vector suite (67)
 `tests/vectors/classic.json` → `_meta.count = 36` (provenance: hand_verified /
-upstream_vector / oracle_only; "all awarded fractions must sum to exactly 1"). Driven by
-`tests/unit/engine-vectors.test.ts` (37 tests) + `tests/unit/vectors.test.ts` (38) +
-`tests/unit/upstream/golden.test.ts` (52).
+upstream_vector / oracle_only; "all awarded fractions must sum to exactly 1") plus
+`tests/vectors/phase5.json` (31: special classical + MFLO s.4 + waterfall) = **67 total**.
+Driven by `tests/unit/engine-vectors.test.ts` + `tests/unit/phase5-calc.test.ts` +
+`tests/unit/vectors.test.ts` + `tests/unit/upstream/golden.test.ts`.
 
 ### How drafts render today
 `/api/agent` `composeDraft` (route.ts ~L425) → SSE `kind:'draft'` → client
@@ -122,14 +123,14 @@ checklist, no per-draft statute refs in body (source chips only, from `kind.sour
 | **P6** Confirm gate promised, not implemented | **NOT-FOUND (implemented, thin)** | Low | `confirmGraph()` `page.tsx:263-267` → sessionStorage → `/flow`; CTA rendered `:719-722`; i18n `confirmTitle/confirmNotice` (`i18n.ts:98-102`). It's a one-click pass-through, not a fact-review checklist — upgrade optional in Phase 3 |
 | **P7** Drafts hollow skeletons | **CONFIRMED** | High | Fill exists (`draftCall` LLM + `buildFallbackDraft`), but: no statute refs in body, no attachment list, no verification checklist, EN-only headings with Roman-Urdu body for `ur` locale (`route.ts:346-350` — **Urdu script body not produced**), download = **.txt only** (`doc-card.tsx:25-31`), no A4 print layout. `knowledge/applications.json` = 5 kinds |
 | **P8** Voice broken; replace with MediaRecorder→server | **CONFIRMED** | High | Client = Web Speech only (`agent/page.tsx:107,205-206`; no MediaRecorder/getUserMedia hits in src/app). **Server route ready and unused**: `src/app/api/transcribe/route.ts` (Groq whisper-large-v3-turbo, 4MB, 5/min, server key, `fallback:'web_speech'`) |
-| **P9** Calculator gaps | **CONFIRMED** | High | No waterfall (funeral→debts→wasiyyat≤⅓ display): flow only has debts/wasiyyah inputs + summary (`flow/page.tsx:27-280`); **no MFLO s.4 toggle** (grep MFLO/orphan in flow/report/hisse = 0); no hajb explanations (grep = 0); 36 vectors ✓ (classic.json); report has `window.print()` (`report/page.tsx:485-491`) = browser PDF only; **no send-to-agent handoff** (grep push('/agent') in flow/hisse = 0) |
+| **P9** Calculator gaps | **CONFIRMED** | High | No waterfall (funeral→debts→wasiyyat≤⅓ display): flow only has debts/wasiyyah inputs + summary (`flow/page.tsx:27-280`); **no MFLO s.4 toggle** (grep MFLO/orphan in flow/report/hisse = 0); no hajb explanations (grep = 0); 67 vectors ✓ (classic.json + phase5.json); report has `window.print()` (`report/page.tsx:485-491`) = browser PDF only; **no send-to-agent handoff** (grep push('/agent') in flow/hisse = 0) |
 | **P10** Guides thin | **CONFIRMED** | Medium | `src/lib/guides.ts`: each guide = intro + steps + feeNote + caveat + sourceIds (+ some helpline rows). **Missing:** legal-basis section, official-step citations per step, printable doc checklist, statutory-vs-observed fee labels, pitfalls, FAQ, related draft templates, review date (Urdu intro/steps exist ✓) |
 | **P11** Laws page filler; Succession Act etc. missing | **CONFIRMED** | High | Page `ACTS` = mflo/tpa/lim/ppc only (`laws/page.tsx:31-36`); corpus `knowledge/statutes-index.json` = PPC 500 + TPA 124 + Limitation 28 + MFLO 11 = 663 — **zero Succession Act 1925, zero women's-property acts, zero Punjab LA&SC Act** |
 | **P12** Sources hygiene | **CONFIRMED** | Critical (R4) | `knowledge/sources.json`: 32 sources incl. **2× Reddit, 2× MDN, TextIntoAudio** mixed with statutes; `src-dawn-sc-2026` = Dawn article only, **no case citation**; **"15 Nov 2026" date wrong — judgment announced 13 Nov 2026, C.A. No. 909/2013** (see research/05 §g) [CONTRADICTION]; Punjab vacancy wording missing LHC-suspension + Apr-2026 appointment (research/05 §d) [CONTRADICTION]; KP "active" missing PHC Dec-2025 scope limit |
 | **P13** Routing/meta/404/sitemap | **PARTIAL** | Medium | Crawl: **0 dead internal links** (45/45 200) ✓; `not-found.tsx` ✓; **but** `/sitemap.xml` 404, `/robots.txt` 404, `layout.tsx:8-16` metadata has **no openGraph/twitter**, `/favicon.ico` **500** (H1) |
 | **P14** Repo private → public after secret-scan | **CONFIRMED** | Medium | GitHub API: `private: true`; **history scan clean** (§2) → flip is a human-approved action (memory: human-only decision) |
 | **P15** No demo video; README w/ architecture + credits | **PARTIAL** | Medium | `README.md` exists (product facts, repo map, credits mention in Product facts line, links to agent.md + IMPLEMENTATION_PLAN.md ✓ exist); **demo video = human task**; credits section is one line, brief wants a section |
-| **P16** Eval evidence | **PARTIAL→mostly RESOLVED** | Low | Runnable suite = 289 tests incl. vectors 36 (`classic.json`) + golden 52 + injection/security/legal gates; **claim wording "36 tested vectors" is true**; missing: exported eval report artifact for judges |
+| **P16** Eval evidence | **PARTIAL→mostly RESOLVED** | Low | Runnable suite = 446+ tests incl. vectors 67 (`classic.json` 36 + `phase5.json` 31) + golden 52 + injection/security/legal gates; **claim wording "67 tested vectors" is true**; missing: exported eval report artifact for judges |
 | **P17** A11y/RTL/mobile | **PARTIAL** | Medium | `:focus-visible` block (`globals.css:25-26`), `dir="rtl"` for ur (`layout.tsx:24`), Nastaliq RTL font rule (`globals.css:13`), aria/role hits in agent (21). **Not verified:** 360px layouts, contrast audit, chat/draft RTL rendering, full keyboard pass (needs manual/e2e pass) |
 | **P18** No "Load demo case" button | **CONFIRMED** | Medium | `DEMO_GRAPH` exists (`lib/demo.ts`) and is the **default state of /report** (`report/page.tsx:141,151`) but **no button anywhere** to load it from /agent or /flow (grep = 0) — live-demo network-fail risk stands |
 
