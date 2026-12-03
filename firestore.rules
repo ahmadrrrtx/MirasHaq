@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Public legal content — world-readable, seed-only writes (seededBy stamp).
+    // Runtime falls back to bundled JSON if a doc is missing/invalid (R5).
+    match /content/{name} {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['items', 'updatedAt', 'seededBy'])
+        && request.resource.data.seededBy == 'mirashaq-phase1'
+        && request.resource.data.updatedAt is string;
+    }
+    // Anonymous counters — create-only, no PII fields possible (R2).
+    match /metrics/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['event', 'ts'])
+        && request.resource.data.event is string
+        && request.resource.data.event.size() <= 40
+        && request.resource.data.ts is int;
+      allow read, update, delete: if false;
+    }
+    // Everything else (any future case data) — denied by default (R2).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

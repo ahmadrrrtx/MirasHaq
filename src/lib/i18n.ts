@@ -164,7 +164,7 @@ const roman: Dict = {
     faq: [
       { q: 'Kya yeh sarkari website hai?', a: 'Nahi. MirasHaq mustaqil taleemi platform hai — NADRA, kisi adalat ya sarkari idare se wabasta nahi. Official sources par link deta hai taake aap khud confirm kar sakein.' },
       { q: 'Kya yeh qanooni mashwara hai?', a: 'Nahi — sirf taleemi rehnumai. Tanaqusi ya bare waseelay ke mamlat wakil ke paas jate hain; kuch raste ombudsperson ke paas (Haqooq dekhein).' },
-      { q: 'Kya aap family ka data rakhte hain?', a: 'Na accounts, na servers. Saved cases sirf aapke browser mein is device par. CNIC jaise number AI call se pehle mask hote hain.' }
+      { q: 'Kya aap family ka data rakhte hain?', a: 'Nahi — case data kabhi device se bahar nahi jata: saved cases sirf is browser (localStorage) mein. Server par sirf public qanooni content (sources, guides) aur anonymous counters jate hain — case data kabhi nahi. CNIC jaise number har AI call se pehle SERVER par mask hote hain, client chahe tamper ho.' }
     ],
     projectHead: 'Project',
     project: 'Buildathon ’26 ke liye banaya gaya (Google Cloud credits proof submission mein). Engine: vendored islamic-utils (MIT, NOTICE mein attribution) + Pakistan-specific patches. Poore docs repository mein.',
@@ -510,7 +510,7 @@ const ur: Dict = {
     faq: [
       { q: 'کیا یہ سرکاری ویب سائٹ ہے؟', a: 'نہیں۔ MirasHaq مستقل تعلیمی پلیٹ فارم ہے — NADRA، عدالت یا کسی سرکاری ادارے سے وابستہ نہیں۔ ہم سرکاری ماخذ سے جوڑتے ہیں تاکہ آپ خود تصدیق کر سکیں۔' },
       { q: 'کیا یہ قانونی مشورہ ہے؟', a: 'نہیں — صرف تعلیمی رہنمائی۔ جھگڑے والے یا بڑے وراثت کے وکیل سے جائیں؛ کچھ راستے ombudsperson کے پاس جاتے ہیں (حقوق دیکھیں)۔' },
-      { q: 'کیا آپ خاندان کا ڈیٹا رکھتے ہیں؟', a: 'کوئی اکاؤنٹ نہیں، کیس ڈیٹا کے لیے سرور نہیں۔ محفوظ کیس صرف اس براؤزر میں اسی ڈیوائس پر۔ سی آی سی جیسے نمبر AI سے پہلے mask ہوتے ہیں۔' }
+      { q: 'کیا آپ خاندان کا ڈیٹا رکھتے ہیں؟', a: 'نہیں — کیس ڈیٹا کبھی ڈیوائس سے باہر نہیں جاتا: محفوظ کیس صرف اس براؤزر (localStorage) میں۔ سرور پر صرف عام قانونی مواد (ماخذ، رہنمائیاں) اور گمنام کاؤنٹرز جاتے ہیں — کیس ڈیٹا کبھی نہیں۔ سی آی سی جیسے نمبر ہر AI کال سے پہلے سرور پر mask ہوتے ہیں، کلائنٹ چاہے تبدیل کیا گیا ہو۔' }
     ],
     projectHead: 'پروجیکٹ',
     project: 'Buildathon ’26 کے لیے بنایا گیا (Google Cloud credits کا ثبوت submission میں ہے)۔ انجن: vendored islamic-utils (MIT، NOTICE میں attribution) + پاکستانی اصلاحیں۔ مکمل دستاویزز ریپو میں ہیں۔',
