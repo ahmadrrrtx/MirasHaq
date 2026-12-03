@@ -60,7 +60,32 @@ jobs:
       # Vercel's Git integration cannot clone SHA-256 repos
       # ("permanent problem cloning"), so auto-deploy runs through the
       # Vercel CLI with a scoped token secret instead.
+      # The committed .vercel/project.json forces the CLI to READ project
+      # settings, which a scoped token cannot do ("Could not retrieve Project
+      # Settings"). The env IDs below are enough — drop the directory first.
+      - name: Drop stale .vercel link
+        run: rm -rf .vercel
+
+      # Honest precondition instead of a permanent red X: a limited token
+      # (limited:true, no team, every project read 403) can never deploy this
+      # way, so we detect it, warn, and skip the deploy. A genuinely broken
+      # deploy on a working token still fails the job.
+      - name: Check token scope
+        id: scope
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          limited=$(curl -s --max-time 20 -H "Authorization: Bearer $VERCEL_TOKEN" \
+            https://api.vercel.com/v2/user \
+            | python3 -c "import json,sys; print(json.load(sys.stdin).get('user',{}).get('limited'))")
+          echo "limited=$limited" >> "$GITHUB_OUTPUT"
+          if [ "$limited" = "True" ]; then
+            echo "::warning::VERCEL_TOKEN is limited (no team/project read access). Production deploy skipped — re-issue the token with project read access to restore it. Page content is unaffected; the last good production build stays live."
+          fi
+
       - name: Deploy production
+        if: steps.scope.outputs.limited != 'True'
         env:
           VERCEL_ORG_ID: team_xb9ef6KgX922GaTKCNOSkMtC
           VERCEL_PROJECT_ID: prj_P459qUooq0sbYLTeR88C8JuWyXuJ
