@@ -19,8 +19,13 @@ import { createAgentStreamParser } from '@/lib/llm/stream-format';
 import sourcesPkg from '@k/sources.json';
 import { DICT, type Lang } from '@/lib/i18n';
 import { SLOT_IDS } from '@/lib/case-facts';
+import {
+  buildOutline, retrieve, draftPrompt, citationCheck, offlineDraft, DRAFTABLE_SLUGS
+} from '@/lib/guides/draft-pipeline';
 
 const rateLimit = createRateLimit(10, 60_000);
+// Guide drafting is a heavier, separate action — its own (stricter) budget.
+const guideRateLimit = createRateLimit(4, 60_000);
 
 /** R2: mask CNIC/mobile-like patterns before ANY provider/detection path sees text.
  * Logs only the event + pattern count — never the number itself. */
@@ -170,6 +175,77 @@ async function qaCall(contextBlock: string, userText: string, locale: Lang | 'ro
         const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
         const out = parseQa(data.choices?.[0]?.message?.content ?? '');
         if (out) return { ...out, provider: 'groq' };
+      }
+    } catch { /* offline next */ }
+  }
+  return null;
+}
+
+/** Guide drafting: temperature 0, JSON out, prompt is outline + passages ONLY (R4). */
+async function guideDraftCall(prompt: string): Promise<{ claims: { section?: string; text: string }[]; provider: 'gemini' | 'groq' } | null> {
+  const parse = (raw: string) => {
+    try {
+      const j = JSON.parse(raw) as { claims?: unknown };
+      const claims = (Array.isArray(j.claims) ? j.claims : [])
+        .filter((c): c is { section?: string; text: string } => !!c && typeof (c as { text?: unknown }).text === 'string')
+        .map((c) => ({ section: typeof c.section === 'string' ? c.section : undefined, text: c.text }));
+      return claims.length > 0 ? claims : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const groqKey = process.env.GROQ_API_KEY;
+  if (groqKey) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25_000);
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${groqKey}` },
+        body: JSON.stringify({
+          model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+          temperature: 0,
+          max_tokens: 1200,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: 'You are a careful legal-writing assistant. You may only use the supplied passages.' },
+            { role: 'user', content: prompt }
+          ]
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+        const claims = parse(data.choices?.[0]?.message?.content ?? '');
+        if (claims) return { claims, provider: 'groq' };
+      }
+    } catch { /* fall through */ }
+  }
+
+  const gemKey = process.env.GEMINI_API_KEY;
+  if (gemKey) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), GEMINI_TIMEOUT);
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.8-flash'}:generateContent?key=${gemKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0, maxOutputTokens: 1200, responseMimeType: 'application/json' }
+          }),
+          signal: ctrl.signal
+        }
+      );
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+        const claims = parse(data.candidates?.[0]?.content?.parts?.[0]?.text ?? '');
+        if (claims) return { claims, provider: 'gemini' };
       }
     } catch { /* offline next */ }
   }
@@ -459,11 +535,51 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'rate_limited', retryInSec: 60 }, { status: 429 });
   }
 
-  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown };
+  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown; guideDraft?: unknown };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
+  }
+
+  // ---- Research mode: guide drafting (brief §2). Never publishes, never invents. ----
+  // outline → retrieve (deterministic) → model writes ONLY from the retrieved passages →
+  // citation-check every sentence → hand back for a human review tick. Rate-limited apart
+  // from chat, and the response says plainly that nothing is published.
+  if (body.guideDraft) {
+    if (!guideRateLimit(ip)) return NextResponse.json({ error: 'rate_limited', retryInSec: 60 }, { status: 429 });
+    const req2 = body.guideDraft as { slug?: unknown; locale?: unknown; provider?: unknown };
+    const slug = typeof req2.slug === 'string' ? req2.slug : '';
+    if (!DRAFTABLE_SLUGS.includes(slug)) return NextResponse.json({ error: 'unknown_slug' }, { status: 400 });
+    const locale = req2.locale === 'ur' ? 'ur' : 'en';
+
+    const outline = buildOutline(slug);
+    const passages = retrieve(slug);
+    const prompt = draftPrompt(slug, passages, locale);
+
+    let claims: { section?: string; text: string }[] = [];
+    let used: 'gemini' | 'groq' | 'offline' = 'offline';
+    const gen = await guideDraftCall(prompt);
+    if (gen) {
+      claims = gen.claims;
+      used = gen.provider;
+    }
+    if (claims.length === 0) claims = offlineDraft(slug, passages);
+    const checked = citationCheck(claims, passages);
+    const verified = checked.filter((c) => c.status === 'verified').length;
+
+    return NextResponse.json({
+      ok: true,
+      publish: false,
+      needsHumanReview: true,
+      slug,
+      provider: used,
+      outline: outline.map((o) => ({ id: o.id, heading: o.heading })),
+      passages: passages.map((p, i) => ({ tag: `P${i + 1}`, sourceId: p.sourceId, ref: p.ref, fetchedAt: p.fetchedAt })),
+      claims: checked,
+      stats: { claims: checked.length, verified, unsourced: checked.length - verified },
+      note: 'Draft only. Every sentence carries the passage it came from; unsourced sentences are flagged, not hidden. A human must review and tick before anything is published — this endpoint never writes to the guide bundle.'
+    });
   }
 
   const messages: ClientMsg[] = Array.isArray(body.messages)

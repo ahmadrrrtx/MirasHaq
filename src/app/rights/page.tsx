@@ -47,7 +47,7 @@ export default function RightsPage() {
               <p className="mt-2 text-sm font-medium text-gray-800">{j.headline}</p>
               <p className="mt-1 text-xs text-gray-600"><strong>Law:</strong> {j.law}</p>
               <p className="mt-1 text-xs text-gray-600">{j.cadence}</p>
-              {j.caveat && <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs leading-relaxed text-amber-800">⚠ {j.caveat}</p>}
+              {j.caveat && <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs leading-relaxed text-amber-800"><span className="font-semibold">Note: </span>{j.caveat}</p>}
               <div className="mt-2"><SourceChip sourceId={j.sourceId} /></div>
             </section>
           ))}

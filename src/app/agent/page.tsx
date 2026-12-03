@@ -13,6 +13,7 @@ import { AgentShell } from '@/components/app-shell';
 import { Workspace, type WsTab } from '@/components/workspace';
 import { ToolCard, type ToolCall } from '@/components/tool-card';
 import { StepTracker, DEEP_STEPS, RESEARCH_STEPS } from '@/components/step-tracker';
+import { GuideDraftPanel } from '@/components/guide-draft';
 import { useLang } from '@/components/lang';
 import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose, IconDraft } from '@/components/icons';
 import { DocCard } from '@/components/doc-card';
@@ -1025,6 +1026,14 @@ export default function AgentPage() {
         {notice && (
           <div className="mx-4 mb-1.5 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-3 py-1.5 text-xs text-[color:var(--ink-2)] sm:mx-6">
             {notice}
+          </div>
+        )}
+
+        {/* Phase-6 Research mode — guide drafting (outline → retrieve → draft → cite → review).
+            Never publishes: export is a local file and needs the human-review tick. */}
+        {mode === 'research' && (
+          <div className="border-t border-[color:var(--line)] bg-[color:var(--brand-paper)]/60 px-4 pt-3 sm:px-6">
+            <GuideDraftPanel />
           </div>
         )}
 

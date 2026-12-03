@@ -1,0 +1,373 @@
+{
+ "_meta": {
+  "product": "MirasHaq",
+  "builtAt": "2026-12-01",
+  "lastReviewed": "2026-12-01",
+  "generatedBy": "human-reviewed content pass (Phase 6), temperature 0 drafting + citation gate",
+  "readingLevel": "plain English, grade 8–9; Urdu mirror in Nastaliq",
+  "rules": [
+   "Every section carries sourceIds from knowledge/sources.json — legal-gate fails the build otherwise.",
+   "A fact that is not in an official source is either dropped or shown with unverified:true (amber badge).",
+   "Costs are split STATUTORY (fixed by an Act or rule) vs OBSERVED (community/society reported, varies by office).",
+   "Related drafts are real ids from knowledge/draft-templates.json — never a dead link.",
+   "Every guide states the date it was last reviewed; nothing here is legal advice."
+  ],
+  "note": "Guides are educational. They are not an official translation, not legal advice, and not a government service."
+ },
+ "guides": [
+  {
+   "slug": "sc-certificate",
+   "flagship": true,
+   "lastReviewed": "2026-12-01",
+   "title": "Succession Certificate or Letters of Administration — the NADRA route",
+   "titleUrdu": "جانشینی سرٹیفکیٹ یا خطِ مجازت — نادرا کا راستہ",
+   "summary": "When every heir agrees and the estate is uncontested, NADRA's Succession Facilitation Unit can issue the certificate instead of a court — a five-step process with a notice period between the application and the grant.",
+   "summaryUr": "جب ہر وارث راضی ہو اور جائیداد پر جھگڑا نہ ہو تو نادرا کی سہولت یونٹ عدالت کے بجائے سرٹیفکیٹ جاری کر سکتی ہے — پانچ مراحل، اور درخواست کے بعد ایک نوٹس کی مدت۔",
+   "overview": {
+    "en": "A succession certificate tells banks, companies and offices who may collect the money and securities of a person who died. Letters of administration do the same job where the deceased left property that needs an administrator. Both are about collecting what belonged to the deceased — neither one decides who owns the land. This guide covers the uncontested route: every legal heir agrees, the family tree is already registered with NADRA, and nobody disputes the assets. If any of those three things is missing, the same documents are used in a court petition instead, and the matter becomes the 'contested' route.",
+    "ur": "جانشینی سرٹیفکیٹ بتاتا ہے کہ فوت شدہ شخص کے روپے اور مالیاتی دستاویزات بینک، کمپنی یا دفتر سے کون وصول کر سکتا ہے۔ خطِ مجازت وہی کام کرتا ہے جب جائیداد کے انتظام کے لیے منتظم یا متولی کی ضرورت ہو۔ دونوں صرف وصولی کا اختیار دیتے ہیں — زمین کی ملکیت کا فیصلہ عدالت یا محکمہ مال کرتا ہے۔ یہ رہنمائی اُس راستے کے لیے ہے جہاں کوئی جھگڑا نہیں: تمام قانونی ورثہ راضی ہوں، خاندانی ریکارڈ نادرا میں رجسٹرڈ ہو، اور اثاثوں پر کوئی اعتراض نہ ہو۔ ان میں سے کوئی چیز غائب ہو تو یہی کاغذات عدالت کی درخواست میں استعمال ہوتے ہیں۔"
+   },
+   "whoFor": {
+    "list": [
+      "A widow, son or daughter collecting a bank balance, prize bonds, shares or a provident fund after a death in the family.",
+      "A family where all heirs agree and the Family Registration Certificate already lists everyone.",
+      "An overseas heir who wants to authorise one family member to collect, without flying home twice.",
+      "A society or company that has asked for a succession certificate before it will transfer anything."
+    ],
+    "notFor": "You do not need this route if the only asset is agricultural land and the land is being mutated directly at the tehsil under the Punjab Land Revenue Act — the certificate route does not cover immovable property at all. You also cannot use it where an heir disputes the family tree or a will is being claimed: that is a contested case and belongs in court.",
+    "listUr": [
+      "بیوہ، بیٹا یا بیٹی جو خاندان میں کسی کی وفات کے بعد بینک بیلنس، پرائز بانڈ، شیئر یا پروویڈنٹ فنڈ وصول کرنا چاہیں۔",
+      "وہ خاندان جہاں سب ورثہ راضی ہیں اور فیملی رجسٹریشن سرٹیفکیٹ میں سب کے نام موجود ہیں۔",
+      "بیرونِ ملک وارث جو کسی ایک فرد کو وصولی کا اختیار دینا چاہے، بغیر دو بار سفر کیے۔",
+      "سوسائٹی یا کمپنی جو منتقلی سے پہلے جانشینی سرٹیفکیٹ طلب کرے۔"
+    ],
+    "notForUr": "اگر واحد اثاثہ زراعتی زمین ہے اور محکمہ مال میں براہِ راست انتقال ہو رہا ہے تو یہ راستہ ضروری نہیں۔ سرٹیفکیٹ کا دائرہ غیر منقولہ جائیداد پر نہیں ہے۔ اگر کوئی وارث خاندانی فہرست یا وصیت پر اعتراض کرے تو یہ متنازع کیس ہے اور عدالت میں جائے گا۔"
+   },
+   "legalBasis": {
+    "en": "Two statutes work together. The Succession Act, 1925 (Part X, sections 370 to 384) is the original court route: the District Judge grants the certificate, a petition is filed under section 372 stating the date of death, the residence, the debts and securities, the petitioner's right and the absence of a nearer heir, and a bond is taken under section 375. The Letters of Administration and Succession Certificates Act, 2020 moved the uncontested part of that work to NADRA's Succession Facilitation Unit for the Islamabad Capital Territory, and Punjab, KP and Sindh have their own Acts on the same model. Section 6 of the 2020 Act gives the certificate the same legal effect as one issued under the 1925 Act, and section 10 sends contested cases back to the court. Section 380 of the 1925 Act makes one certificate effective across Pakistan, which is why a bank in Lahore does not ask for a second certificate from Karachi.",
+    "ur": "دو قانون مل کر کام کرتے ہیں۔ جانشینی قانون 1925 کا حصہ دہم (دفعات 370 تا 384) عدالت کا اصل راستہ ہے: ڈسٹرکٹ جج سرٹیفکیٹ جاری کرتا ہے، دفعہ 372 کے تحت درخواست میں تاریخِ وفات، رہائش، واجبات و اسناد، درخواست دہندہ کا حق اور کسی قریبی وارث کے نہ ہونے کا بیان ہوتا ہے، اور دفعہ 375 کے تحت ضمانت لی جاتی ہے۔ خطِ مجازت و جاویدانی سرٹیفکیٹ قانون 2020 نے غیر متنازع معاملات کا یہ کام نادرا کی سہولت یونٹ کو دیا (اسلام آباد کیپٹل ٹیریٹری کے لیے)، اور پنجاب، خیبرپختونخوا اور سندھ کے اپنے قوانین اسی طرز پر ہیں۔ قانون 2020 کی دفعہ 6 یہ سرٹیفکیٹ 1925 کے قانون والے سرٹیفکیٹ کے برابر قرار دیتی ہے، اور دفعہ 10 متنازع کیس عدالت بھیجتی ہے۔ 1925 کے قانون کی دفعہ 380 کے باعث ایک سرٹیفکیٹ پورے پاکستان میں چلتا ہے۔"
+   },
+   "steps": [
+    {
+     "office": "NADRA Succession Facilitation Unit (tehsil / district NADRA office)",
+     "token": "Walk-in application counter, or the SFU appointment slot where the office offers one",
+     "action": { "en": "File the application: the deceased's CNIC and death certificate, the Family Registration Certificate listing the heirs, your own CNIC, and a declaration of every asset and its value.", "ur": "درخواست جمع کریں: فوت شدہ کا شناختی کارڈ اور موت کا سرٹیفکیٹ، ورثہ کی فہرست والا فیملی رجسٹریشن سرٹیفکیٹ، اپنا شناختی کارڈ، اور ہر اثاثے اور اُس کی قیمت کا اعلان۔" },
+     "fees": "See statutory fees below — the fee is set by the rules to the 2020 Act, not by the office clerk",
+     "timeline": { "en": "Day 0 — application received and checked at the counter.", "ur": "دن 0 — کاؤنٹر پر درخواست وصول اور جانچ۔" },
+     "sourceIds": ["src-act2020-nadra", "src-nadra-sfu-official"]
+    },
+    {
+     "office": "Succession Facilitation Unit (record check)",
+     "token": "No separate token — the file number from step 1",
+     "action": { "en": "The Unit verifies your identity and the family record against NADRA's own database: does the FRC list exactly the heirs you named, are the CNICs live, does the death certificate match?", "ur": "یونٹ نادرا کے ریکارڈ سے آپ کی شناخت اور خاندانی ریکارڈ جانچتا ہے: کیا FRC میں وہی ورثہ ہیں جو آپ نے بتائے، شناختی کارڈ فعال ہیں، موت کا سرٹیفکیٹ میل کھاتا ہے؟" },
+     "fees": "Included in the application fee",
+     "timeline": { "en": "Usually within the first week — a mismatch here is the most common reason for a returned file.", "ur": "عموماً پہلے ہفتے میں — یہیں میل نہ کھانے پر فائل سب سے زیادہ واپس آتی ہے۔" },
+     "sourceIds": ["src-act2020-nadra"]
+    },
+    {
+     "office": "Succession Facilitation Unit (notice)",
+     "token": "File number",
+     "action": { "en": "The application is published for objections — a notice in a newspaper and on the Unit's web page, about fourteen days — so that anyone claiming a share, a will or a debt can appear.", "ur": "درخواست پر اعتراضات کے لیے اشتہار دیا جاتا ہے — اخبار میں اور یونٹ کے ویب صفحے پر، تقریباً چودہ دن — تاکہ کوئی حصہ دار، وصیت یا قرض کا دعویٰ کرنے والا سامنے آ سکے۔" },
+     "fees": "Advertisement cost is part of the notified fee",
+     "timeline": { "en": "About 14 days, and the clock only starts once the file is complete.", "ur": "تقریباً 14 دن، اور گھڑی فائل مکمل ہونے پر شروع ہوتی ہے۔" },
+     "sourceIds": ["src-act2020-nadra", "src-legum-punjab-act"]
+    },
+    {
+     "office": "Succession Facilitation Unit (biometrics)",
+     "token": "File number + every applicant present",
+     "action": { "en": "Every applicant completes biometric verification, and an overseas heir completes it at a Pakistani mission or through the Pak ID route rather than by sending a photocopy.", "ur": "ہر درخواست دہندہ بائیو میٹرک تصدیق مکمل کرتا ہے؛ بیرونِ ملک وارث پاکستانی سفارت خانے یا Pak ID کے ذریعے کرتا ہے، فوٹو کاپی بھیج کر نہیں۔" },
+     "fees": "No separate biometric charge at the Unit",
+     "timeline": { "en": "Same visit where possible.", "ur": "جہاں ممکن ہو اسی وزٹ میں۔" },
+     "sourceIds": ["src-act2020-nadra", "src-reddit-overseas"]
+    },
+    {
+     "office": "Succession Facilitation Unit (grant or refusal)",
+     "token": "File number",
+     "action": { "en": "If nothing is disputed, the certificate or letters of administration are issued. If the Unit finds a factual controversy — a minor heir, a claimed will, conflicting records — it declines and you file the section 372 petition in court instead.", "ur": "اگر کوئی جھگڑا نہ ہو تو سرٹیفکیٹ یا خطِ مجازت جاری ہو جاتا ہے۔ اگر یونٹ کو کوئی حقیقی تنازع ملے — نابالغ وارث، وصیت کا دعویٰ، متضاد ریکارڈ — تو وہ انکار کرتا ہے اور آپ عدالت میں دفعہ 372 کی درخواست دیتے ہیں۔" },
+     "fees": "Court route starts a fresh filing — see the court petition draft",
+     "timeline": { "en": "Grant after the notice period closes, if clean; refusal comes with reasons in writing, and those reasons decide your next step.", "ur": "نوٹس کی مدت ختم ہونے پر صاف فائل پر منظوری؛ انکار وجوہ کے ساتھ لکھا ملتا ہے، اور وہی وجوہ اگلا قدم طے کرتی ہیں۔" },
+     "sourceIds": ["src-act2020-nadra", "src-succession-act-1925"]
+    }
+   ],
+   "checklist": [
+    { "en": "Death certificate (union council / NADRA)", "ur": "موت کا سرٹیفکیٹ (یونین کونسل / نادرا)", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Family Registration Certificate listing every legal heir", "ur": "فیملی رجسٹریشن سرٹیفکیٹ جس میں تمام قانونی ورثہ درج ہوں", "sourceIds": ["src-nadra-succession"] },
+    { "en": "Deceased's CNIC or NICOP (a copy, plus the number in the application)", "ur": "فوت شدہ کا شناختی کارڈ یا نیکوپ (نقل، اور درخواست میں نمبر)", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "CNIC of every applicant heir", "ur": "ہر درخواست دہندہ وارث کا شناختی کارڈ", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Asset schedule: bank and account numbers, prize bonds, shares, provident fund, vehicle", "ur": "اثاثوں کی فہرست: بینک اور اکاؤنٹ نمبر، پرائز بانڈ، شیئر، پروویڈنٹ فنڈ، گاڑی", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Statement of any debt owed by the deceased", "ur": "فوت شدہ کے ذمے کسی قرض کا بیان", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "Written consent of every heir, or their presence for biometrics", "ur": "ہر وارث کی تحریری رضامندی، یا بائیو میٹرک کے لیے موجودگی", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Special power of attorney, embassy-attested, for an heir abroad", "ur": "بیرونِ ملک وارث کے لیے سفارت سے تصدیق شدہ خصوصی وکالت نامہ", "sourceIds": ["src-reddit-overseas"] },
+    { "en": "Court fee / stamp paper as the office directs (keep the receipt)", "ur": "عدالت یا دفتر کے بتائے مطابق فیس / اسٹامپ (رسید رکھیں)", "sourceIds": ["src-qanoon-succession"] }
+   ],
+   "costs": [
+    { "kind": "STATUTORY", "label": { "en": "Succession certificate fee — estate Rs 100,000 or more", "ur": "جانشینی سرٹیفکیٹ فیس — جائیداد 1 لاکھ یا زیادہ" }, "amount": "Rs 20,000", "sourceId": "src-act2020-nadra", "fetchedAt": "2026-12-01", "note": { "en": "Set by the rules to the 2020 Act; the Act itself fixes no figure.", "ur": "قانون 2020 کے قواعد سے مقرر؛ خود قانون میں کوئی رقم نہیں لکھی۔" } },
+    { "kind": "STATUTORY", "label": { "en": "Succession certificate fee — estate below Rs 100,000", "ur": "جانشینی سرٹیفکیٹ فیس — جائیداد 1 لاکھ سے کم" }, "amount": "Rs 10,000", "sourceId": "src-act2020-nadra", "fetchedAt": "2026-12-01" },
+    { "kind": "STATUTORY", "label": { "en": "Duplicate or amended certificate", "ur": "نقل یا ترمیم شدہ سرٹیفکیٹ" }, "amount": "Rs 5,000", "sourceId": "src-nadra-chatbot", "fetchedAt": "2026-12-01", "unverified": true, "note": { "en": "Reported figure — confirm at the counter before paying.", "ur": "بتائی گئی رقم — ادائیگی سے پہلے کاؤنٹر پر تصدیق کریں۔" } },
+    { "kind": "STATUTORY", "label": { "en": "Family Registration Certificate (the heir list itself)", "ur": "فیملی رجسٹریشن سرٹیفکیٹ (ورثہ کی فہرست)" }, "amount": "about Rs 1,000", "sourceId": "src-nadra-chatbot", "fetchedAt": "2026-12-01", "note": { "en": "Needed before the certificate application, so budget for it separately.", "ur": "سرٹیفکیٹ کی درخواست سے پہلے ضروری، اس لیے الگ بجٹ رکھیں۔" } },
+    { "kind": "OBSERVED", "label": { "en": "Travel, copies, photographs, notary, lawyer's drafting (if used)", "ur": "سفر، نقول، تصاویر، نوٹری، وکیل کی ڈرافٹنگ (اگر لی جائے)" }, "amount": "Varies — commonly a few thousand rupees per visit", "sourceId": "src-qanoon-succession", "fetchedAt": "2026-12-01", "note": { "en": "Observed practice, not a statutory fee. Nothing stops you filing yourself.", "ur": "عملی مشاہدہ، کوئی قانونی فیس نہیں۔ خود درخواست دینے پر کوئی پابندی نہیں۔" } }
+   ],
+   "pitfalls": [
+    { "en": "Assuming the certificate transfers the land. It does not — immovable property is mutated at the tehsil, and the certificate is about money and securities only.", "ur": "یہ سمجھنا کہ سرٹیفکیٹ زمین منتقل کر دیتا ہے۔ نہیں کرتا — زمین کا انتقال تحصیل میں ہوتا ہے، سرٹیفکیٹ صرف روپے اور اسناد کے لیے ہے۔", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "A stale FRC. If a daughter's CNIC was issued after the FRC was printed, her name can be missing and the whole application comes back.", "ur": "پرانا FRC۔ اگر بیٹی کا شناختی کارڈ FRC چھپنے کے بعد بنا تو اس کا نام غائب ہو سکتا ہے اور درخواست واپس آ جاتی ہے۔", "sourceIds": ["src-nadra-succession"] },
+    { "en": "One missing signature. Every heir signs, or appears for biometrics — a brother abroad who 'will send it later' stalls the file.", "ur": "ایک دستخط کی کمی۔ ہر وارث دستخط کرے یا بائیو میٹرک دے — بیرونِ ملک بھائی کا 'بعد میں بھیجوں گا' فائل روک دیتا ہے۔", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Under-declaring an asset to save a fee band. Section 372 of the 1925 Act makes a false averment punishable, and the certificate can be revoked under section 383.", "ur": "فیس بچانے کے لیے اثاثہ چھپانا۔ 1925 کے قانون کی دفعہ 372 جھوٹی شہادت کو قابلِ سزا رکھتی ہے، اور دفعہ 383 کے تحت سرٹیفکیٹ منسوخ ہو سکتا ہے۔", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "Treating the notice period as idle time. It is the objection window — if a relative has a genuine claim, this is where it surfaces, and hiding it delays you far more than disclosing it.", "ur": "نوٹس کی مدت کو خالی وقت سمجھنا۔ یہ اعتراض کی مدت ہے — اگر کسی رشتہ دار کا حقیقی دعویٰ ہو تو یہیں سامنے آتا ہے، اور چھپانے سے زیادہ دیر لگے گی۔", "sourceIds": ["src-act2020-nadra"] },
+    { "en": "Paying a touts' 'speed fee'. The fee is notified; nothing extra buys a shorter notice period.", "ur": "دلال کا 'تیز فیس' دینا۔ فیس نوٹیفائیڈ ہے؛ کوئی اضافی رقم نوٹس کی مدت کم نہیں کرتی۔", "sourceIds": ["src-act2020-nadra"] }
+   ],
+   "faq": [
+    { "q": { "en": "How long does it take?", "ur": "کتنا وقت لگتا ہے؟" }, "a": { "en": "The Act fixes a notice period of about fourteen days, and the rest is file checking and biometrics. A clean, complete file moves in weeks; a returned file restarts at the queue. Nobody can promise a fixed date, so do not accept one.", "ur": "قانون تقریباً چودہ دن کی نوٹس مدت مقرر کرتا ہے، باقی فائل کی جانچ اور بائیو میٹرک ہے۔ مکمل فائل ہفتوں میں آگے بڑھتی ہے؛ واپس آئی فائل قطار میں دوبارہ لگتی ہے۔ کوئی مقرر تاریخ کا وعدہ نہیں کر سکتا۔" }, "sourceIds": ["src-act2020-nadra"] },
+    { "q": { "en": "Do I need a lawyer?", "ur": "کیا وکیل ضروری ہے؟" }, "a": { "en": "Not for the uncontested Unit route — you file yourself with the FRC and the asset list. You do need help if the Unit declines and the matter goes to court under section 372.", "ur": "غیر متنازع یونٹ راستے کے لیے نہیں — آپ خود FRC اور اثاثوں کی فہرست کے ساتھ درخواست دیتے ہیں۔ ہاں، اگر یونٹ انکار کرے اور معاملہ دفعہ 372 کے تحت عدالت جائے تو مدد ضروری ہے۔" }, "sourceIds": ["src-succession-act-1925"] },
+    { "q": { "en": "Can one heir collect for everyone?", "ur": "کیا ایک وارث سب کے لیے وصول کر سکتا ہے؟" }, "a": { "en": "Yes, if the others give a written authority or power of attorney, and if the certificate is issued in the name of that person on their consent. Keep the distribution on paper afterwards — an unrecorded family settlement is what causes the next generation's dispute.", "ur": "ہاں، اگر باقی تحریری اختیار یا وکالت نامہ دیں اور سرٹیفکیٹ اُن کی رضامندی سے اُس شخص کے نام جاری ہو۔ تقسیم بعد میں کاغذ پر رکھیں — غیر تحریری خاندانی سمجھوتہ اگلی نسل کا جھگڑا بنتا ہے۔" }, "sourceIds": ["src-succession-act-1925", "src-litigation"] },
+    { "q": { "en": "What if the deceased lived in Sindh or abroad?", "ur": "اگر فوت شدہ سندھ یا بیرونِ ملک رہتا تھا؟" }, "a": { "en": "The 2020 Act is an Islamabad Capital Territory statute; provinces run their own versions and Sindh's rules differ, so the NADRA route may need a lawyer's filing there. Where the deceased lived abroad, the certificate is still obtained in Pakistan for Pakistani assets, and a foreign death certificate must be attested.", "ur": "قانون 2020 اسلام آباد کیپٹل ٹیریٹری کا قانون ہے؛ صوبوں کے اپنے قوانین ہیں اور سندھ کے قواعد مختلف ہیں، وہاں نادرا راستے کے لیے وکیل کی فائلنگ درکار ہو سکتی ہے۔ بیرونِ ملک رہنے والے کے لیے پاکستانی اثاثوں کا سرٹیفکیٹ پاکستان میں ہی ملتا ہے، اور غیر ملکی موت کا سرٹیفکیٹ تصدیق شدہ ہونا چاہیے۔" }, "sourceIds": ["src-act2020-nadra", "src-legum-punjab-act", "src-reddit-overseas"] },
+    { "q": { "en": "Is the certificate the same as a 'warasat' or 'warisana' document?", "ur": "کیا یہ سرٹیفکیٹ 'وراثت' یا 'وارثانہ' دستاویز جیسا ہے؟" }, "a": { "en": "No. A warisana / heirship document from the revenue office proves the family tree for land records. The succession certificate is about collecting money and securities. Families usually need both, for different assets.", "ur": "نہیں۔ محکمہ مال کا وارثانہ دستاویز زمین کے ریکارڈ کے لیے خاندانی رشتہ ثابت کرتا ہے۔ جانشینی سرٹیفکیٹ روپے اور اسناد کی وصولی کے لیے ہے۔ عموماً خاندان کو دونوں چاہیے، مختلف اثاثوں کے لیے۔" }, "sourceIds": ["src-plra-punjab", "src-succession-act-1925"] }
+   ],
+   "relatedDrafts": [
+    { "id": "nadra-sc-loa-pack", "why": { "en": "The application pack for step 1, pre-filled from your case facts.", "ur": "پہلا مرحلہ: آپ کے کیس کی تفصیلات سے بھرا ہوا درخواست پیک۔" } },
+    { "id": "succession-petition-372", "why": { "en": "Use this if the Unit declines — the court petition under section 372.", "ur": "اگر یونٹ انکار کرے تو یہ استعمال کریں — دفعہ 372 کے تحت عدالتی درخواست۔" } },
+    { "id": "intiqal-virasat-pack", "why": { "en": "If land is also involved, this is the mutation pack for the tehsil.", "ur": "اگر زمین بھی شامل ہو تو تحصیل کے لیے انتقال کا پیک۔" } }
+   ],
+   "sources": ["src-act2020-nadra", "src-nadra-sfu-official", "src-nadra-succession", "src-succession-act-1925", "src-legum-punjab-act", "src-punjablaws-act-list", "src-qanoon-succession", "src-reddit-overseas", "src-litigation"]
+  },
+  {
+   "slug": "intiqal-punjab",
+   "flagship": true,
+   "lastReviewed": "2026-12-01",
+   "title": "Intiqal-e-virasat — mutating inherited land in the Punjab",
+   "titleUrdu": "انتقالِ وراثت — پنجاب میں وراثتی زمین کی منتقلی",
+   "summary": "Land passes at the tehsil, not at NADRA. Here is the document set the patwari and tehsildar ask for, the order they ask for it, and the two places families lose months: the FRC/CNIC mismatch and the female-heir notice.",
+   "summaryUr": "زمین کا انتقال تحصیل میں ہوتا ہے، نادرا میں نہیں۔ یہاں وہ کاغذات ہیں جو پٹواری اور تحصیلدار طلب کرتے ہیں، اُن کی ترتیب، اور وہ دو جگہیں جہاں خاندان مہینے گنوا دیتا ہے۔",
+   "overview": {
+    "en": "Agricultural land in the Punjab is devolved by a mutation — intiqal-e-virasat — entered in the revenue record by the patwari or the tehsildar, and it is that entry, not a succession certificate, that changes who the register says owns the land. The mutation is an administrative act: it records the succession the law already worked out, based on the heir list and the death. This guide walks the Punjab tehsil sequence, explains which document proves what, and shows where the family must be complete and honest about daughters, widows and a second marriage. Where the family agrees, the mutation is a registration exercise. Where it does not, the tehsil is the wrong forum and the answer is partition or a declaration suit.",
+    "ur": "پنجاب میں زراعتی زمین کی منتقلی 'انتقالِ وراثت' سے ہوتی ہے — پٹواری یا تحصیلدار محکمہ مال کے ریکارڈ میں درج کرتا ہے، اور یہی اندراج، نہ کہ جانشینی سرٹیفکیٹ، طے کرتا ہے کہ رجسٹر کے مطابق زمین کا مالک کون ہے۔ انتقال ایک انتظامی عمل ہے: یہ اُس وراثت کو درج کرتا ہے جو قانون پہلے ہی طے کر چکا ہوتا ہے، ورثہ کی فہرست اور وفات کی بنیاد پر۔ یہ رہنمائی پنجاب کی تحصیل کی ترتیب بتاتی ہے، کون سا کاغذ کیا ثابت کرتا ہے، اور کہاں بیٹیوں، بیواؤں اور دوسری شادی کے بارے میں خاندان کو مکمل اور سچا ہونا ضروری ہے۔ جہاں خاندان متفق ہو وہاں انتقال اندراج کا کام ہے۔ جہاں نہ ہو، وہاں تحصیل غلط فورم ہے اور حل تقسیم یا اعلانِ حق کا مقدمہ ہے۔"
+   },
+   "whoFor": {
+    "list": [
+      "Heirs of a landowner who died in the Punjab, where the fard still shows the deceased's name.",
+      "A family that has an FRC and a death certificate and wants the register corrected at the tehsil.",
+      "A daughter or widow who is told 'we will do the mutation later' and wants to know what 'later' costs.",
+      "An overseas heir who needs to authorise a relative to attend the tehsil."
+    ],
+    "notFor": "Not for a case where a co-owner refuses to divide the land — that is a partition suit, and the revenue officer cannot decide a title dispute. Not for urban plots in a housing society, which transfer at the society's own desk, and not for land already sold by the deceased in his lifetime, which raises a separate question of the sale deed.",
+    "listUr": [
+      "پنجاب میں فوت شدہ زمیندار کے ورثہ، جہاں فرد میں اب بھی فوت شدہ کا نام ہے۔",
+      "وہ خاندان جس کے پاس FRC اور موت کا سرٹیفکیٹ ہے اور تحصیل میں ریکارڈ درست کروانا چاہتا ہے۔",
+      "بیٹی یا بیوہ جسے 'بعد میں انتقال کروا دیں گے' کہا جاتا ہے اور وہ جاننا چاہے کہ 'بعد' کی قیمت کیا ہے۔",
+      "بیرونِ ملک وارث جسے تحصیل میں حاضری کے لیے رشتہ دار کو اختیار دینا ہے۔"
+    ],
+    "notForUr": "یہ اُس کیس کے لیے نہیں جہاں شریکِ مالک زمین تقسیم کرنے سے انکار کرے — وہ تقسیم کا مقدمہ ہے، اور محکمہ مال ملکیت کا تنازع طے نہیں کر سکتا۔ نہ ہاؤسنگ سوسائٹی کے شہری پلاٹ کے لیے، جو سوسائٹی کے ڈیسک پر منتقل ہوتا ہے، نہ اُس زمین کے لیے جو فوت شدہ نے زندگی میں بیچ دی، جس کا سوال الگ ہے۔"
+   },
+   "legalBasis": {
+    "en": "The mutation runs under the Punjab Land Revenue Act, 1967 — the revenue officer records the succession reported to him, on the basis of the heir list, the death and any will. The Muslim Family Laws Ordinance, 1961, section 4, governs succession where a deceased Muslim leaves a widow and children: the children of a pre-deceased son or daughter take their parent's share as a residuary, which is the rule most often missed when a son died before his father. The Supreme Court's November 2026 judgment — Mst. Meraj Bibi v. Mst. Zar Gula, C.A. 909/2013 — tightened the practice around exactly this step: NADRA must obtain the FRC before a mutation is attested, notices must go to all heirs including daughters, and a woman revenue officer must be part of the process where the heirs include women. The same judgment held that the six-year limitation in Article 120 of the Limitation Act runs from the date the denial is brought home to the claimant, so a mutation that quietly left a daughter out does not become safe with the passage of years.",
+    "ur": "انتقال پنجاب لینڈ ریونیو ایکٹ 1967 کے تحت ہوتا ہے — محکمہ مال اُس وراثت کو درج کرتا ہے جو اُسے بتائی جائے، ورثہ کی فہرست، وفات اور وصیت کی بنیاد پر۔ مسلم فیملی لاز آرڈیننس 1961 کی دفعہ 4 اُس صورت میں وراثت طے کرتی ہے جب فوت شدہ مسلمان بیوہ اور اولاد چھوڑے: پہلے فوت ہونے والے بیٹے یا بیٹی کی اولاد اپنے والد یا والدہ کا حصہ بطورِ عصبہ لیتی ہے — یہی قاعدہ سب سے زیادہ چھوٹتا ہے جب بیٹا باپ سے پہلے فوت ہو۔ سپریم کورٹ کے نومبر 2026 کے فیصلے نے اسی مرحلے کو سخت کیا: نادرا انتقال کی تصدیق سے پہلے FRC لے، تمام ورثہ بشمول بیٹیوں کو نوٹس جائے، اور جہاں ورثہ میں خواتین ہوں وہاں خاتون ریونیو افسر شامل ہو۔ اسی فیصلے نے کہا کہ میعاد قانون کی دفعہ 120 کی چھ سالہ میعاد اُس دن سے چلتی ہے جب انکار کا علم دعویدار کو ہو، اس لیے بیٹی کو خاموشی سے چھوڑ دینے والا انتقال سال گزرنے سے محفوظ نہیں ہوتا۔"
+   },
+   "steps": [
+    {
+     "office": "Union council / NADRA — death certificate and FRC",
+     "token": "NADRA appointment or union council counter",
+     "action": { "en": "Register the death and pull a fresh Family Registration Certificate. Fresh matters: any child whose CNIC was issued after the last FRC print will be missing from it.", "ur": "وفات رجسٹر کریں اور تازہ FRC نکالیں۔ تازہ ضروری ہے: جس بچے کا شناختی کارڈ پرانے FRC کے بعد بنا وہ اُس میں نہیں ہوگا۔" },
+     "fees": "FRC fee, per NADRA schedule",
+     "timeline": { "en": "Days — do this before anything else, because every later step depends on the heir list.", "ur": "چند دن — سب سے پہلے یہ کریں، کیونکہ آگے ہر مرحلہ ورثہ کی فہرست پر منحصر ہے۔" },
+     "sourceIds": ["src-nadra-succession", "src-act2020-nadra"]
+    },
+    {
+     "office": "Tehsil — patwari / girdawar",
+     "token": "Written application, entered in the daily diary (roznamcha)",
+     "action": { "en": "Apply for intiqal-e-virasat with the death certificate, the FRC, the fard of the khasra numbers and the CNICs. The patwari reports the heir-wise shares and enters the application in the roznamcha.", "ur": "موت کے سرٹیفکیٹ، FRC، خسرہ نمبروں کا فرد اور شناختی کارڈز کے ساتھ انتقالِ وراثت کی درخواست دیں۔ پٹواری وارث کے حساب سے حصے رپورٹ کرتا ہے اور درخواست روزنامچہ میں درج کرتا ہے۔" },
+     "fees": "Mutation fee per the revenue schedule — ask for the schedule in writing",
+     "timeline": { "en": "Report usually within days of the entry.", "ur": "رپورٹ عموماً اندراج کے چند دن میں۔" },
+     "sourceIds": ["src-plra-punjab", "src-pakera-intiqal"]
+    },
+    {
+     "office": "Tehsil — revenue officer (naib tehsildar / tehsildar)",
+     "token": "Mutation number (mutation file)",
+     "action": { "en": "Notice goes to the recorded co-owners and to every heir on the FRC — including daughters and a widow, and including an heir who lives in another district. Where the heirs include women, a woman revenue officer takes part in the process.", "ur": "نوٹس ریکارڈ شدہ شریکِ مالک اور FRC کے ہر وارث کو جاتا ہے — بیٹیوں اور بیوہ سمیت، اور دوسرے ضلع میں رہنے والے وارث سمیت۔ جہاں ورثہ میں خواتین ہوں وہاں خاتون ریونیو افسر شامل ہوتی ہے۔" },
+     "fees": "No separate charge for the notice",
+     "timeline": { "en": "A notice period runs before attestation — attend or send your authorised representative.", "ur": "تصدیق سے پہلے نوٹس کی مدت چلتی ہے — خود جائیں یا مجاز نمائندہ بھیجیں۔" },
+     "sourceIds": ["src-dawn-sc-2026", "src-tribune-sc-case"]
+    },
+    {
+     "office": "Tehsil — tehsildar (attestation)",
+     "token": "Mutation number",
+     "action": { "en": "The mutation is attested and the shares are entered against each heir's name. Ask for the attested copy and check the arithmetic against the shares — an attested wrong entry is harder to fix than a draft one.", "ur": "انتقال کی تصدیق ہوتی ہے اور ہر وارث کے نام کے سامنے حصے درج ہوتے ہیں۔ تصدیق شدہ نقل لیں اور حساب حصوں سے ملائیں — غلط اندراج تصدیق کے بعد درست کرنا مشکل ہے۔" },
+     "fees": "Copy / attestation charges per tehsil schedule",
+     "timeline": { "en": "Same or next hearing, if nobody objects.", "ur": "اگر کوئی اعتراض نہ ہو تو اسی یا اگلی پیشی پر۔" },
+     "sourceIds": ["src-plra-punjab", "src-pakera-intiqal"]
+    },
+    {
+     "office": "Tehsil record room — fard",
+     "token": "Application for a fresh fard",
+     "action": { "en": "Obtain the updated fard and keep it with the attested mutation. The fard is the document banks, courts and buyers actually read.", "ur": "تازہ فرد حاصل کریں اور تصدیق شدہ انتقال کے ساتھ رکھیں۔ بینک، عدالت اور خریدار اصل میں فرد ہی پڑھتے ہیں۔" },
+     "fees": "Fard fee per schedule",
+     "timeline": { "en": "Same day to a few days.", "ur": "اسی دن سے چند دن۔" },
+     "sourceIds": ["src-plra-punjab"]
+    }
+   ],
+   "checklist": [
+    { "en": "Death certificate of the landowner", "ur": "زمیندار کا موت کا سرٹیفکیٹ", "sourceIds": ["src-plra-punjab"] },
+    { "en": "Fresh Family Registration Certificate (every heir, including daughters)", "ur": "تازہ فیملی رجسٹریشن سرٹیفکیٹ (بیٹیوں سمیت ہر وارث)", "sourceIds": ["src-dawn-sc-2026"] },
+    { "en": "Fard / jamabandi extract of the khasra numbers being mutated", "ur": "خسرہ نمبروں کا فرد / جمع بندی کا خلاصہ", "sourceIds": ["src-plra-punjab"] },
+    { "en": "CNIC copies of every heir, and of the deceased", "ur": "ہر وارث اور فوت شدہ کے شناختی کارڈ کی نقول", "sourceIds": ["src-plra-punjab"] },
+    { "en": "Written application for intiqal-e-virasat (with the roznamcha number)", "ur": "انتقالِ وراثت کی تحریری درخواست (روزنامچہ نمبر کے ساتھ)", "sourceIds": ["src-pakera-intiqal"] },
+    { "en": "Power of attorney for an heir who cannot attend (embassy-attested if abroad)", "ur": "حاضر نہ ہو سکنے والے وارث کا وکالت نامہ (بیرونِ ملک ہو تو سفارت سے تصدیق شدہ)", "sourceIds": ["src-reddit-overseas"] },
+    { "en": "Death certificate of any son or daughter who died before the landowner (for the grandchildren's share)", "ur": "باپ/ماں سے پہلے فوت ہونے والے بیٹے یا بیٹی کا موت کا سرٹیفکیٹ (پوتوں/نواسیوں کے حصے کے لیے)", "sourceIds": ["src-mflo-original"] },
+    { "en": "Any registered will, if one exists, and the heirs' consent to it", "ur": "اگر وصیت ہو تو رجسٹرڈ وصیت اور ورثہ کی رضامندی", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "Attested mutation copy + updated fard (the output you keep)", "ur": "تصدیق شدہ انتقال کی نقل اور تازہ فرد (یہ آپ کی محفوظ دستاویز)", "sourceIds": ["src-plra-punjab"] }
+   ],
+   "costs": [
+    { "kind": "STATUTORY", "label": { "en": "Mutation (intiqal) fee", "ur": "انتقال کی فیس" }, "amount": "Per the Punjab revenue schedule — depends on the area and the type of land", "sourceId": "src-plra-punjab", "fetchedAt": "2026-12-01", "note": { "en": "Ask the tehsil for the current schedule in writing; the figure is not the same in every district.", "ur": "تحصیل سے موجودہ شیڈول تحریری لیں؛ ہر ضلع میں رقم یکساں نہیں۔" } },
+    { "kind": "STATUTORY", "label": { "en": "Fard / copy charges", "ur": "فرد / نقل کی فیس" }, "amount": "Nominal, per tehsil schedule", "sourceId": "src-plra-punjab", "fetchedAt": "2026-12-01" },
+    { "kind": "STATUTORY", "label": { "en": "Family Registration Certificate", "ur": "فیملی رجسٹریشن سرٹیفکیٹ" }, "amount": "about Rs 1,000", "sourceId": "src-nadra-chatbot", "fetchedAt": "2026-12-01", "note": { "en": "Fee list effective 30 Aug 2026 — re-check before paying.", "ur": "فیس فہرست 30 اگست 2026 سے نافذ — ادائیگی سے پہلے دوبارہ چیک کریں۔" } },
+    { "kind": "OBSERVED", "label": { "en": "'Facilitation' payments asked for at the tehsil", "ur": "تحصیل میں مانگی جانے والی 'سہولت' کی رقم" }, "amount": "Not lawful — a demand, not a fee", "sourceId": "src-azamch-remedies", "fetchedAt": "2026-12-01", "note": { "en": "Ask for every charge on a receipt. If a demand has no receipt and no schedule entry, it is not a fee.", "ur": "ہر رقم کی رسید مانگیں۔ اگر مانگ کی کوئی رسید اور شیڈول میں اندراج نہ ہو تو وہ فیس نہیں۔" } }
+   ],
+   "pitfalls": [
+    { "en": "A daughter left off 'by mistake'. The Supreme Court's 2026 judgment treats this as the central abuse in mutation practice — and Article 120's six-year clock runs from when she learns of the denial, not from the mutation date.", "ur": "بیٹی کا 'غلطی سے' چھوٹ جانا۔ 2026 کے فیصلے نے اسی کو انتقال کی سب سے بڑی خرابی قرار دیا — اور دفعہ 120 کی چھ سالہ میعاد اُس وقت سے چلتی ہے جب اُسے انکار کا علم ہو، انتقال کی تاریخ سے نہیں۔", "sourceIds": ["src-tribune-sc-case", "src-dawn-sc-2026"] },
+    { "en": "Forgetting the grandchildren. If a son died before his father, his children take his share — the mutation must record them, and that needs his death certificate.", "ur": "پوتوں/نواسیوں کو بھول جانا۔ اگر بیٹا باپ سے پہلے فوت ہوا تو اُس کے بچے اُس کا حصہ لیتے ہیں — انتقال میں اُن کا اندراج ضروری ہے، اور اُس کے لیے بیٹے کا موت کا سرٹیفکیٹ چاہیے۔", "sourceIds": ["src-mflo-original"] },
+    { "en": "Signing a 'no objection' or a relinquishment to get the file moving. That signature can end the right it was meant to protect.", "ur": "فائل آگے بڑھانے کے لیے 'بے اعتراضی' یا دستبرداری پر دستخط کر دینا۔ یہ دستخط اُس حق کو ختم کر سکتے ہیں جسے بچانا مقصود تھا۔", "sourceIds": ["src-azamch-remedies"] },
+    { "en": "Relying on a succession certificate for land. The certificate covers money and securities; the land needs the mutation, and the two are separate files.", "ur": "زمین کے لیے جانشینی سرٹیفکیٹ پر انحصار۔ سرٹیفکیٹ روپے اور اسناد کے لیے ہے؛ زمین کو انتقال چاہیے، اور دونوں الگ فائلیں ہیں۔", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "Not attending the notice hearing and assuming the file will wait. Attestation can proceed on the record; an unattended objection window is how shares get recorded without you.", "ur": "نوٹس کی پیشی پر نہ جانا اور یہ سمجھنا کہ فائل رک جائے گی۔ تصدیق ریکارڈ پر ہو سکتی ہے؛ غیر حاضری میں حصے آپ کے بغیر درج ہو جاتے ہیں۔", "sourceIds": ["src-plra-punjab"] },
+    { "en": "An attested wrong share. Correction after attestation needs a separate application or a court order — check the arithmetic before you sign.", "ur": "تصدیق شدہ غلط حصہ۔ تصدیق کے بعد درستی کے لیے الگ درخواست یا عدالتی حکم چاہیے — دستخط سے پہلے حساب ملائیں۔", "sourceIds": ["src-plra-punjab"] }
+   ],
+   "faq": [
+    { "q": { "en": "Do I need a succession certificate first?", "ur": "کیا پہلے جانشینی سرٹیفکیٹ ضروری ہے؟" }, "a": { "en": "No. Land is mutated at the tehsil under the revenue law; the certificate is for money and securities. Families often need both, for different assets, and they can run in parallel.", "ur": "نہیں۔ زمین کا انتقال محکمہ مال میں ہوتا ہے؛ سرٹیفکیٹ روپے اور اسناد کے لیے ہے۔ عموماً دونوں چاہیے ہوتے ہیں، مختلف اثاثوں کے لیے، اور ساتھ ساتھ چل سکتے ہیں۔" }, "sourceIds": ["src-succession-act-1925", "src-plra-punjab"] },
+    { "q": { "en": "The patwari is asking for money to move the file. Is that normal?", "ur": "پٹواری فائل آگے بڑھانے کے لیے پیسے مانگ رہا ہے۔ کیا یہ عام ہے؟" }, "a": { "en": "It is common, and it is not a fee. Fees have a schedule entry and a receipt. You can ask for the schedule in writing, pay at the counter, and keep receipts; the revenue officer, not the patwari, attests the mutation.", "ur": "یہ عام ہے، اور یہ فیس نہیں۔ فیس کا شیڈول میں اندراج اور رسید ہوتی ہے۔ شیڈول تحریری مانگیں، کاؤنٹر پر ادا کریں، رسیدیں رکھیں؛ تصدیق تحصیلدار کرتا ہے، پٹواری نہیں۔" }, "sourceIds": ["src-azamch-remedies", "src-plra-punjab"] },
+    { "q": { "en": "How long does a mutation take?", "ur": "انتقال میں کتنا وقت لگتا ہے؟" }, "a": { "en": "An undisputed file with no objections commonly moves in weeks, not months, but no statute fixes a single date for every district. The two delays that are avoidable are a stale FRC and an heir who was never noticed.", "ur": "بلا اعتراض فائل عموماً مہینوں میں نہیں، ہفتوں میں آگے بڑھتی ہے، مگر ہر ضلع کے لیے کوئی ایک تاریخ قانون میں نہیں۔ دو تاخیریں قابلِ گریز ہیں: پرانا FRC اور وہ وارث جسے نوٹس نہ ملا۔" }, "sourceIds": ["src-pakera-intiqal"] },
+    { "q": { "en": "Can my brother and I mutate in our own names only, since our sisters agree verbally?", "ur": "کیا بھائی اور میں صرف اپنے نام انتقال کروا سکتے ہیں، کیونکہ بہنیں زبانی راضی ہیں؟" }, "a": { "en": "No. A verbal 'agreement' does not remove an heir from the record, and a mutation that omits a daughter is exactly what the 2026 judgment addresses. Either she is recorded and then transfers her share by a registered deed, or her consent is recorded in the mutation file in the form the office requires.", "ur": "نہیں۔ زبانی 'سمجھوتہ' ریکارڈ سے وارث کو نہیں ہٹاتا، اور بیٹی کو چھوڑنے والا انتقال ہی 2026 کے فیصلے کا موضوع ہے۔ یا تو اُس کا نام درج ہو اور پھر وہ رجسٹرڈ دستاویز سے حصہ منتقل کرے، یا اُس کی رضامندی دفتر کے مطلوبہ طریقے سے فائل میں درج ہو۔" }, "sourceIds": ["src-dawn-sc-2026", "src-tribune-sc-case"] },
+    { "q": { "en": "What if a co-owner refuses to divide the land?", "ur": "اگر شریکِ مالک زمین تقسیم نہ کرے تو؟" }, "a": { "en": "The revenue officer records shares but cannot force a partition. The route is a partition suit in the civil court, where the court can order the land divided or sold and the proceeds shared.", "ur": "محکمہ مال حصے درج کرتا ہے مگر تقسیم پر مجبور نہیں کر سکتا۔ راستہ سول عدالت میں تقسیم کا مقدمہ ہے، جہاں عدالت زمین تقسیم یا فروخت کر کے رقم تقسیم کا حکم دے سکتی ہے۔" }, "sourceIds": ["src-frasat-disputes"] }
+   ],
+   "relatedDrafts": [
+    { "id": "intiqal-virasat-pack", "why": { "en": "The tehsil application pack, filled from your heir list.", "ur": "تحصیل کی درخواست کا پیک، آپ کی ورثہ فہرست سے بھرا ہوا۔" } },
+    { "id": "nadra-sc-loa-pack", "why": { "en": "If the estate also has a bank balance or shares.", "ur": "اگر جائیداد میں بینک بیلنس یا شیئر بھی ہوں۔" } },
+    { "id": "succession-petition-372", "why": { "en": "If a bank or company insists on a court-issued certificate.", "ur": "اگر بینک یا کمپنی عدالت سے جاری سرٹیفکیٹ پر اصرار کرے۔" } }
+   ],
+   "sources": ["src-plra-punjab", "src-pakera-intiqal", "src-punjablaws-act-list", "src-mflo-original", "src-dawn-sc-2026", "src-tribune-sc-case", "src-succession-act-1925", "src-nadra-succession", "src-reddit-overseas", "src-azamch-remedies", "src-frasat-disputes"]
+  },
+  {
+   "slug": "women-remedies",
+   "flagship": true,
+   "lastReviewed": "2026-12-01",
+   "title": "A woman kept out of her property: the four remedies, with the Punjab vacancy answered honestly",
+   "titleUrdu": "جائیداد سے محروم خاتون: چار راستے — اور پنجاب کے عہدے کے بارے میں سچ",
+   "summary": "Four separate doors — the property Ombudsperson, the criminal court under the Illegal Dispossession Act, the Succession Act's six-month summary route, and a civil suit. Each has a different forum, a different clock and a different weakness. This guide says which door is open today, and which one Punjab has made narrower.",
+   "summaryUr": "چار الگ دروازے — جائیداد کی محتسب، غیر قانونی قبضہ ایکٹ کی فوجداری عدالت، جانشینی قانون کا چھ ماہ کا خلاصہ راستہ، اور سول مقدمہ۔ ہر ایک کا فورم، گھڑی اور کمزوری الگ ہے۔ یہ رہنمائی بتاتی ہے آج کون سا دروازہ کھلا ہے، اور پنجاب نے کس کو تنگ کیا ہے۔",
+   "overview": {
+    "en": "When a brother occupies the house, when the widow is told the land is 'in the family's name', when a daughter is given a 'no objection' form to sign, the woman is not short of law — she is short of a forum that will hear her quickly. Pakistan has four remedies, and they are not interchangeable. The property Ombudsperson is the fastest and cheapest where it works, but its jurisdiction is summary, its office has a history of vacancy, and in Punjab the parallel-regime provisions were struck down by the High Court. The Illegal Dispossession Act, 2005 turns dispossession into a criminal offence before the Sessions Court with an interim eviction power. The Succession Act, 1925, Part VII gives a six-month summary remedy for property of a deceased person held by someone else. A civil suit for declaration, possession and partition is the slow, patient, final route — and the one that decides title. Honest advice says: file the fast remedy to stop the harm, and the title suit to settle the right.",
+    "ur": "جب بھائی گھر پر قابض ہو، بیوہ کو کہا جائے کہ زمین 'خاندان کے نام' ہے، بیٹی کو 'بے اعتراضی' کے فارم پر دستخط کرنے کو کہا جائے — تو خاتون کے پاس قانون کی کمی نہیں، اُس فورم کی کمی ہے جو جلدی سنے۔ پاکستان میں چار راستے ہیں، اور یہ ایک دوسرے کے متبادل نہیں۔ جائیداد کی محتسب جہاں کام کرے وہاں سب سے تیز اور مفت ہے، مگر اُس کا دائرہ خلاصہ ہے، عہدہ خالی رہنے کی تاریخ ہے، اور پنجاب میں متوازی عدالتی نظام والی دفعات ہائی کورٹ نے کالعدم قرار دی ہیں۔ غیر قانونی قبضہ ایکٹ 2005 قبضے کو سیشن عدالت میں جرم بناتا ہے اور عبوری بے دخلی کا اختیار دیتا ہے۔ جانشینی قانون 1925 کا حصہ ہفتم فوت شدہ کی جائیداد پر دوسرے کے قبضے کے لیے چھ ماہ کا خلاصہ راستہ دیتا ہے۔ اعلانِ حق، قبضہ اور تقسیم کا سول مقدمہ سست، صابر اور آخری راستہ ہے — اور ملکیت طے کرنے والا۔ سچی نصیحت یہی ہے: نقصان روکنے کے لیے تیز راستہ، حق طے کرنے کے لیے ملکیت کا مقدمہ۔"
+   },
+   "whoFor": {
+    "list": [
+      "A woman whose father or husband died and whose brothers or in-laws now hold the land or the house.",
+      "A woman who was given a share on paper but never given possession.",
+      "A woman whose name never reached the mutation, and who has just found out.",
+      "A woman whose family is pressing her to sign a relinquishment 'for peace'.",
+      "A sister abroad who is being told she must come in person or lose her share."
+    ],
+    "notFor": "This guide is about property, not about divorce, maintenance or custody — those run in the Family Court under a different law. It is also not a substitute for a lawyer in a case where the title itself is disputed, or where a forged sale deed is alleged: forgery needs a criminal complaint and expert evidence, not a summary forum.",
+    "listUr": [
+      "وہ خاتون جس کے والد یا شوہر کا انتقال ہوا اور زمین یا گھر اب بھائیوں یا سسرال کے قبضے میں ہے۔",
+      "وہ خاتون جسے کاغذ پر حصہ ملا مگر قبضہ نہ ملا۔",
+      "وہ خاتون جس کا نام انتقال میں کبھی درج ہی نہ ہوا، اور اب پتہ چلا ہے۔",
+      "وہ خاتون جس کا خاندان 'امن کے لیے' دستبرداری پر دستخط کروانا چاہتا ہے۔",
+      "بیرونِ ملک بہن جسے کہا جا رہا ہے کہ خود آئے ورنہ حصہ گنوائے۔"
+    ],
+    "notForUr": "یہ رہنمائی جائیداد کے بارے میں ہے، طلاق، نان نفقہ یا حضانت کے بارے میں نہیں — وہ الگ قانون کے تحت فیملی کورٹ میں جاتے ہیں۔ نہ یہ اُس کیس میں وکیل کا متبادل ہے جہاں ملکیت ہی متنازع ہو، یا جعلی بیع نامہ کا الزام ہو: جعل سازی کے لیے فوجداری شکایت اور ماہر شہادت چاہیے، خلاصہ فورم نہیں۔"
+   },
+   "legalBasis": {
+    "en": "Four separate statutes. (1) The provincial women's property Acts: Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021) and the Khyber Pakhtunkhwa Enforcement of Women's Property Rights Act, 2019 (Act No. XLIV of 2019). Both use the Ombudsperson appointed under the Protection against Harassment of Women at the Workplace Act, 2010, both allow a complaint by the woman, by any person or by an NGO, and on the Ombudsperson's own motion; both route the enquiry through the Deputy Commissioner with a seven-day compliance report; both allow a market-rent direction for the period of deprivation; and both send evidence-heavy matters to the civil court by reference. KP adds an appeal to the Peshawar High Court within forty-five days (s.8) and a rent direction (s.9). Punjab's section 11 bars any court from granting an injunction against the Ombudsperson — the provision the Lahore High Court described as a parallel judicial regime. (2) The Illegal Dispossession Act, 2005: a Sessions Court offence with interim eviction (s.7), restoration (s.8) and a thirty-day appeal (s.8A). (3) The Succession Act, 1925, Part VII (ss.192–209): a summary application where property of a deceased person is wrongfully held, with a curator power (s.195) and a hard six-month limit from the death (s.205). (4) The civil suit for declaration, possession and partition, still available because s.208 of the Succession Act expressly saves it.",
+    "ur": "چار الگ قوانین۔ (1) صوبائی خواتین جائیداد قوانین: پنجاب خواتین جائیداد حقوق نفاذ قانون 2021 (ایکٹ X 2021) اور خیبرپختونخوا خواتین جائیداد حقوق نفاذ قانون 2019 (ایکٹ XLIV 2019)۔ دونوں محتسب استعمال کرتے ہیں جو تحفظِ خواتین از ہراسانی بمقامِ کار قانون 2010 کے تحت مقرر ہوتا ہے؛ دونوں میں شکایت خود خاتون، کوئی بھی شخص یا این جی او، یا محتسب خود کر سکتا ہے؛ دونوں میں تحقیقات ڈپٹی کمشنر کے ذریعے اور سات دن میں تعمیل رپورٹ؛ دونوں میں محرومی کی مدت کا بازار کرایہ دلانے کا اختیار؛ اور دونوں میں ثبوت والے معاملات سول عدالت بھیجے جاتے ہیں۔ خیبرپختونخوا میں پشاور ہائی کورٹ میں پینتالیس دن میں اپیل (دفعہ 8) اور کرایہ (دفعہ 9) بھی ہے۔ پنجاب کی دفعہ 11 کسی عدالت کو محتسب کے خلاف حکمِ امتناعی سے روکتی ہے — یہی دفعہ لاہور ہائی کورٹ نے متوازی عدالتی نظام قرار دی۔ (2) غیر قانونی قبضہ ایکٹ 2005: سیشن عدالت کا جرم، عبوری بے دخلی (دفعہ 7)، بحالیِ قبضہ (دفعہ 8) اور تیس دن میں اپیل (دفعہ 8A)۔ (3) جانشینی قانون 1925 حصہ ہفتم (دفعات 192 تا 209): فوت شدہ کی جائیداد پر ناجائز قبضے کے لیے خلاصہ درخواست، کیوریٹر کا اختیار (دفعہ 195) اور وفات سے چھ ماہ کی سخت حد (دفعہ 205)۔ (4) اعلانِ حق، قبضہ اور تقسیم کا سول مقدمہ، جو دفعہ 208 کی وجہ سے برقرار ہے۔"
+   },
+   "steps": [
+    {
+     "office": "Decision point — which clock are you on?",
+     "token": "None",
+     "action": { "en": "Ask three questions before filing anything: did the owner die less than six months ago (Succession Act Part VII window), is someone occupying property you held (Illegal Dispossession Act), and is a court case already running over this property (Ombudsperson section 7 route)? The answers decide the forum, and filing in the wrong forum costs months.", "ur": "کچھ دائر کرنے سے پہلے تین سوال: کیا مالک کا انتقال چھ ماہ سے کم پہلے ہوا (جانشینی قانون حصہ ہفتم)، کیا کوئی آپ کے قبضے کی جائیداد پر قابض ہے (غیر قانونی قبضہ ایکٹ)، اور کیا اسی جائیداد پر عدالتی مقدمہ چل رہا ہے (محتسب، دفعہ 7)؟ جواب فورم طے کرتے ہیں، اور غلط فورم میں فائل کرنا مہینے ضائع کرتا ہے۔" },
+     "fees": "Nothing to file",
+     "timeline": { "en": "Do this in the first week; every other clock depends on it.", "ur": "پہلے ہفتے میں کریں؛ باقی ہر گھڑی اسی پر منحصر ہے۔" },
+     "sourceIds": ["src-succession-act-1925", "src-ida-2005", "src-punjab-act-x-2021-official"]
+    },
+    {
+     "office": "Property Ombudsperson (Punjab: ombudsperson.punjab.gov.pk · phone 042-99233348 to 50; KP: Ombudsperson secretariat)",
+     "token": "Complaint form — no court fee",
+     "action": { "en": "File the complaint: your CNIC, the death certificate, the FRC or heirship document, the fard or registry copy, and a short statement of how you were deprived and when. No lawyer is required, and in Punjab the Ombudsperson can act on her own motion or on an NGO's complaint.", "ur": "شکایت جمع کریں: اپنا شناختی کارڈ، موت کا سرٹیفکیٹ، FRC یا وارثانہ دستاویز، فرد یا رجسٹری کی نقل، اور مختصر بیان کہ محرومی کیسے اور کب ہوئی۔ وکیل ضروری نہیں، اور پنجاب میں محتسب خود یا این جی او کی شکایت پر بھی کارروائی کر سکتی ہے۔" },
+     "fees": "Free — no court fee",
+     "timeline": { "en": "Punjab: order preferably within sixty days of the complaint, with a Deputy Commissioner enquiry and a seven-day compliance report. KP: same preference, and an appeal to the Peshawar High Court within forty-five days.", "ur": "پنجاب: حکم ترجیحاً شکایت کے ساٹھ دن میں، ڈپٹی کمشنر کی تحقیقات اور سات دن میں تعمیل رپورٹ۔ خیبرپختونخوا: وہی ترجیح، اور پینتالیس دن میں پشاور ہائی کورٹ میں اپیل۔" },
+     "sourceIds": ["src-punjab-act-x-2021-official", "src-kp-act-2019-official", "src-punjab-ombudsperson-official"]
+    },
+    {
+     "office": "Deputy Commissioner (enquiry) — referred by the Ombudsperson",
+     "token": "Ombudsperson reference number",
+     "action": { "en": "The Deputy Commissioner enquires and reports. Where the matter needs detailed evidence, title adjudication or partition, the Ombudsperson refers it to the civil court instead of deciding it — that reference is heard as a civil suit.", "ur": "ڈپٹی کمشنر تحقیقات کر کے رپورٹ دیتا ہے۔ جہاں تفصیلی شہادت، ملکیت کا فیصلہ یا تقسیم درکار ہو، محتسب خود فیصلہ کرنے کے بجائے سول عدالت کو ریفر کرتی ہے — وہ ریفرنس سول مقدمے کی طرح سنا جاتا ہے۔" },
+     "fees": "No separate fee",
+     "timeline": { "en": "Enquiry report in about fifteen days in the Punjab model; compliance report within seven days after the order.", "ur": "پنجاب کے طریقے میں تحقیقاتی رپورٹ تقریباً پندرہ دن میں؛ حکم کے بعد سات دن میں تعمیل رپورٹ۔" },
+     "sourceIds": ["src-punjab-act-x-2021-official", "src-kp-act-2019-official"]
+    },
+    {
+     "office": "Sessions Court — Illegal Dispossession Act complaint",
+     "token": "Criminal complaint (private complaint if the police refuse)",
+     "action": { "en": "If you were in possession and were dispossessed — by a brother, a relative or a tenant — the complaint goes to the Sessions Court, not the police station. The court can order interim eviction on a prima facie view, direct a fifteen-day investigation, and try the case day to day.", "ur": "اگر آپ قبضے میں تھیں اور بے دخل کی گئیں — بھائی، رشتہ دار یا کرایہ دار نے — تو شکایت سیشن عدالت میں جاتی ہے، تھانے میں نہیں۔ عدالت ابتدائی نظر میں عبوری بے دخلی کا حکم دے سکتی ہے، پندرہ دن کی تفتیش کا حکم دے سکتی ہے، اور روزانہ سماعت کر سکتی ہے۔" },
+     "fees": "Court fee as per the criminal schedule; a private complaint needs drafting",
+     "timeline": { "en": "Investigation within fifteen days; trial decided ordinarily within sixty days; appeal to the High Court within thirty days.", "ur": "تفتیش پندرہ دن میں؛ مقدمہ عموماً ساٹھ دن میں فیصل؛ ہائی کورٹ میں تیس دن میں اپیل۔" },
+     "sourceIds": ["src-ida-2005"]
+    },
+    {
+     "office": "District Judge — Succession Act Part VII application",
+     "token": "Summary application (no plaint needed)",
+     "action": { "en": "Where property of a person who died is being held by someone not entitled, apply under section 192 within six months of the death; the court can hold a summary inquiry, order delivery, and appoint a curator under section 195 in the meantime.", "ur": "جہاں فوت شدہ کی جائیداد اُس شخص کے قبضے میں ہو جو حقدار نہیں، وہاں وفات کے چھ ماہ کے اندر دفعہ 192 کے تحت درخواست دیں؛ عدالت خلاصہ تحقیقات کر کے حوالگی کا حکم دے سکتی ہے اور درمیان میں دفعہ 195 کے تحت کیوریٹر مقرر کر سکتی ہے۔" },
+     "fees": "Court fee on the application",
+     "timeline": { "en": "Six-month window from the death — missing it closes this door entirely and leaves only the suit.", "ur": "وفات سے چھ ماہ کی مدت — یہ گزر جائے تو یہ دروازہ بند اور صرف مقدمہ باقی رہتا ہے۔" },
+     "sourceIds": ["src-succession-act-1925"]
+    },
+    {
+     "office": "Civil court — declaration, possession and partition",
+     "token": "Plaint with court fee",
+     "action": { "en": "The patient route, and the only one that finally settles title. It survives everything else: section 208 of the Succession Act saves it, and a decision under Part VII on possession does not bar it.", "ur": "صابر راستہ، اور وہ واحد جو ملکیت کا حتمی فیصلہ کرتا ہے۔ یہ باقی سب کے ساتھ چلتا رہتا ہے: جانشینی قانون کی دفعہ 208 اِسے محفوظ رکھتی ہے، اور حصہ ہفتم کا قبضے کا فیصلہ اِسے نہیں روکتا۔" },
+     "fees": "Ad valorem court fee on the value of the share claimed",
+     "timeline": { "en": "Years, realistically — which is why the fast remedies are filed at the same time, not instead.", "ur": "حقیقت میں سال — اسی لیے تیز راستے ساتھ ساتھ چلائے جاتے ہیں، اُن کے بجائے نہیں۔" },
+     "sourceIds": ["src-succession-act-1925", "src-frasat-disputes"]
+    }
+   ],
+   "checklist": [
+    { "en": "Your CNIC (and the deceased's)", "ur": "آپ کا شناختی کارڈ (اور فوت شدہ کا)", "sourceIds": ["src-punjab-act-x-2021-official"] },
+    { "en": "Death certificate of the owner", "ur": "مالک کا موت کا سرٹیفکیٹ", "sourceIds": ["src-succession-act-1925"] },
+    { "en": "FRC, and the heirship / warisana document from the revenue office", "ur": "FRC، اور محکمہ مال کا وارثانہ دستاویز", "sourceIds": ["src-nadra-succession"] },
+    { "en": "Fard / jamabandi, or the registry copy for urban property", "ur": "فرد / جمع بندی، یا شہری جائیداد کے لیے رجسٹری کی نقل", "sourceIds": ["src-plra-punjab"] },
+    { "en": "Proof you were in possession: utility bills, rent receipts, photographs, the mutation showing your share", "ur": "قبضے کا ثبوت: بجلی/گیس کے بل، کرایہ کی رسیدیں، تصاویر، آپ کا حصہ دکھانے والا انتقال", "sourceIds": ["src-ida-2005"] },
+    { "en": "Dates: when you were kept out, and when you first learned of the denial (the limitation clock)", "ur": "تاریخیں: کب بے دخل کیا گیا، اور انکار کا علم کب ہوا (میعاد کی گھڑی)", "sourceIds": ["src-tribune-sc-case"] },
+    { "en": "Any written refusal, or a note of what was said and by whom, with the date", "ur": "کوئی تحریری انکار، یا کس نے کیا کہا اور کب — تاریخ کے ساتھ نوٹ", "sourceIds": ["src-azamch-remedies"] },
+    { "en": "Copies of anything you were asked to sign — do not sign a relinquishment before advice", "ur": "جس چیز پر دستخط مانگے جائیں اُس کی نقول — مشورے سے پہلے دستبرداری پر دستخط نہ کریں", "sourceIds": ["src-azamch-remedies"] },
+    { "en": "A short timeline written in your own words, one page", "ur": "اپنے الفاظ میں ایک صفحے کی مختصر تاریخ وار ترتیب", "sourceIds": ["src-qanoon-women-inheritance"] }
+   ],
+   "costs": [
+    { "kind": "STATUTORY", "label": { "en": "Property Ombudsperson complaint (Punjab and KP)", "ur": "جائیداد کی محتسب کو شکایت (پنجاب اور خیبرپختونخوا)" }, "amount": "Free — no court fee, no lawyer required", "sourceId": "src-punjab-act-x-2021-official", "fetchedAt": "2026-12-01" },
+    { "kind": "STATUTORY", "label": { "en": "Market rent for the period you were kept out (if the Ombudsperson so directs)", "ur": "محرومی کی مدت کا بازار کرایہ (اگر محتسب حکم دے)" }, "amount": "Market rate for the whole period — a direction, not a fee", "sourceId": "src-punjab-act-x-2021-official", "fetchedAt": "2026-12-01", "note": { "en": "Punjab s.8 and KP s.9 both allow this direction.", "ur": "پنجاب دفعہ 8 اور خیبرپختونخوا دفعہ 9 دونوں یہ حکم دینے کی اجازت دیتی ہیں۔" } },
+    { "kind": "STATUTORY", "label": { "en": "Illegal Dispossession Act complaint — court fee", "ur": "غیر قانونی قبضہ ایکٹ کی شکایت — عدالتی فیس" }, "amount": "Per the criminal court-fee schedule", "sourceId": "src-ida-2005", "fetchedAt": "2026-12-01" },
+    { "kind": "OBSERVED", "label": { "en": "Lawyer's drafting and per-hearing fee", "ur": "وکیل کی ڈرافٹنگ اور فی پیشی فیس" }, "amount": "Varies widely — agree a written fee before filing", "sourceId": "src-lawyer-common-problems", "fetchedAt": "2026-12-01", "note": { "en": "Observed range, not statutory. The Ombudsperson route needs no lawyer at all.", "ur": "مشاہدہ، قانونی فیس نہیں۔ محتسب کے راستے میں وکیل کی ضرورت نہیں۔" } },
+    { "kind": "OBSERVED", "label": { "en": "Repeat travel to the tehsil or the Deputy Commissioner's office", "ur": "تحصیل یا ڈپٹی کمشنر کے دفتر بار بار سفر" }, "amount": "Varies by distance", "sourceId": "src-reddit-overseas", "fetchedAt": "2026-12-01", "note": { "en": "Observed only; a power of attorney can spare some of these visits.", "ur": "صرف مشاہدہ؛ وکالت نامہ کچھ وزٹ بچا سکتا ہے۔" } }
+   ],
+   "pitfalls": [
+    { "en": "Signing the 'no objection' or 'hukumnama'. A relinquishment given under family pressure ends the claim, and undoing it needs proof of fraud or coercion. Read it, or do not sign it.", "ur": "'بے اعتراضی' یا 'حکم نامہ' پر دستخط۔ خاندانی دباؤ میں دی گئی دستبرداری دعویٰ ختم کر دیتی ہے، اور اُسے کاٹنے کے لیے دھوکہ یا جبر ثابت کرنا پڑتا ہے۔ پڑھ کر دستخط کریں، ورنہ نہ کریں۔", "sourceIds": ["src-azamch-remedies"] },
+    { "en": "Waiting. Article 120 allows six years from the overt denial, and Part VII of the Succession Act allows only six months from the death. Two different clocks, both real; a delay can close the faster route while the slower one still runs.", "ur": "انتظار۔ دفعہ 120 کھلے انکار سے چھ سال دیتی ہے، اور جانشینی قانون کا حصہ ہفتم وفات سے صرف چھ ماہ۔ دو الگ گھڑیاں، دونوں حقیقی؛ تاخیر تیز راستہ بند کر سکتی ہے جبکہ سست راستہ چلتا رہے۔", "sourceIds": ["src-tribune-sc-case", "src-succession-act-1925"] },
+    { "en": "Filing only in the Ombudsperson's office and waiting. In Punjab the parallel-regime provisions were struck down as ultra vires and an amended Act is awaited, so a sixty-day promise is not a guarantee — keep the civil suit and the criminal complaint in view.", "ur": "صرف محتسب کے دفتر فائل کر کے انتظار۔ پنجاب میں متوازی نظام والی دفعات کالعدم قرار دی گئی ہیں اور ترمیم شدہ قانون کا انتظار ہے، اس لیے ساٹھ دن کا وعدہ ضمانت نہیں — سول مقدمہ اور فوجداری شکایت کو نظر میں رکھیں۔", "sourceIds": ["src-legum-punjab-act", "src-punjab-ombudsperson-official"] },
+    { "en": "Assuming the office is empty because the post was vacant. The property law is still on the statute book and complaints can still be filed; the 2026 appointment was made under the harassment Act, so ask the office which caseload your file belongs to.", "ur": "عہدہ خالی رہنے کی وجہ سے دفتر کو بند سمجھنا۔ جائیداد کا قانون اب بھی نافذ ہے اور شکایت دی جا سکتی ہے؛ 2026 کی تعیناتی ہراسانی ایکٹ کے تحت ہوئی، اس لیے دفتر سے پوچھیں آپ کی فائل کس کیس لوڈ میں ہے۔", "sourceIds": ["src-express-tribune-vacancy", "src-business-recorder-ombud"] },
+    { "en": "A police station FIR that goes nowhere. Illegal dispossession is not cognizable on the police's own motion; if the police decline, the route is a private complaint before the Sessions Court.", "ur": "تھانے کی ایف آئی آر جو کہیں نہیں پہنچتی۔ غیر قانونی قبضہ پولیس کے اپنے اختیار سے قابلِ گرفت نہیں؛ انکار پر راستہ سیشن عدالت میں نجی شکایت ہے۔", "sourceIds": ["src-ida-2005"] },
+    { "en": "Trusting an oral family settlement. An unrecorded settlement is not a defence later, and it usually leaves the woman with nothing in the register.", "ur": "زبانی خاندانی سمجھوتے پر بھروسہ۔ غیر تحریری سمجھوتہ بعد میں دفاع نہیں بنتا، اور عموماً خاتون رجسٹر میں خالی ہاتھ رہ جاتی ہے۔", "sourceIds": ["src-frasat-disputes"] },
+    { "en": "Assuming the KP forum can decide everything. The Peshawar High Court set aside more than eighty rulings in December 2025, holding the jurisdiction summary and limited — title and partition disputes belong to the civil court.", "ur": "یہ سمجھنا کہ خیبرپختونخوا کا فورم ہر چیز طے کر سکتا ہے۔ پشاور ہائی کورٹ نے دسمبر 2025 میں اسّی سے زیادہ فیصلے کالعدم کیے، دائرہ خلاصہ اور محدود قرار دیا — ملکیت اور تقسیم کے تنازع سول عدالت کے ہیں۔", "sourceIds": ["src-dailytimes-phc-kp"] },
+    { "en": "Being told 'come yourself or lose your share'. An overseas heir can give an embassy-attested power of attorney; absence is not abandonment.", "ur": "'خود آؤ ورنہ حصہ گنواؤ' کا جواب۔ بیرونِ ملک وارث سفارت سے تصدیق شدہ وکالت نامہ دے سکتا ہے؛ غیر حاضری ترکِ حق نہیں۔", "sourceIds": ["src-reddit-overseas"] }
+   ],
+   "faq": [
+    { "q": { "en": "Is the Punjab Ombudsperson's office working or not?", "ur": "پنجاب کی محتسب کا دفتر کام کر رہا ہے یا نہیں؟" }, "a": { "en": "Honest answer: partly, and ask before you rely on it. The post was vacant from May 2025; in April 2026 Dr Najma Afzal Khan was appointed for a four-year term after Lahore High Court intervention, but under the workplace harassment Act. Roughly four thousand inheritance claims were still pending in the spring of 2026. The property Act itself remains on the books, and a complaint can still be filed — but the sixty-day preference is not something to plan your year around.", "ur": "سچا جواب: جزوی طور پر، اور بھروسے سے پہلے پوچھ لیں۔ عہدہ مئی 2025 سے خالی تھا؛ اپریل 2026 میں ڈاکٹر نجمہ افضل خان کو لاہور ہائی کورٹ کی مداخلت کے بعد چار سال کے لیے مقرر کیا گیا، مگر ہراسانی ایکٹ کے تحت۔ 2026 کے موسمِ بہار میں تقریباً چار ہزار وراثتی دعوے زیرِ التوا تھے۔ جائیداد کا قانون نافذ ہے اور شکایت دی جا سکتی ہے — مگر ساٹھ دن کی ترجیح پر سال کا پلان نہ بنائیں۔" }, "sourceIds": ["src-express-tribune-vacancy", "src-business-recorder-ombud", "src-punjab-ombudsperson-official"] },
+    { "q": { "en": "The Lahore High Court struck the Act down — is there no remedy in Punjab at all?", "ur": "لاہور ہائی کورٹ نے قانون کالعدم کیا — پنجاب میں کوئی راستہ نہیں؟" }, "a": { "en": "There are remedies, just not only that one. The High Court's concern was the parallel-regime provisions — the bar on injunctions and collateral challenge — and an amended Act is awaited. Meanwhile the criminal route under the Illegal Dispossession Act, the Succession Act Part VII application within six months, and the civil suit all remain open, which is why this guide lists four doors and not one.", "ur": "راستے موجود ہیں، صرف وہ ایک نہیں۔ ہائی کورٹ کا اعتراض متوازی نظام والی دفعات — امتناعی حکم اور بالواسطہ چیلنج پر پابندی — پر تھا، اور ترمیم شدہ قانون کا انتظار ہے۔ اس دوران غیر قانونی قبضہ ایکٹ کا فوجداری راستہ، جانشینی قانون حصہ ہفتم کی چھ ماہ کی درخواست، اور سول مقدمہ سب کھلے ہیں — اسی لیے یہ رہنمائی چار دروازے بتاتی ہے، ایک نہیں۔" }, "sourceIds": ["src-legum-punjab-act", "src-punjab-act-x-2021-official"] },
+    { "q": { "en": "Do I need a lawyer for the Ombudsperson?", "ur": "محتسب کے لیے وکیل ضروری ہے؟" }, "a": { "en": "No. The complaint is a form, it is free, and an NGO can file it on your behalf. A lawyer becomes useful when the Ombudsperson refers the matter to the civil court.", "ur": "نہیں۔ شکایت ایک فارم ہے، مفت ہے، اور این جی او آپ کی طرف سے جمع کر سکتی ہے۔ وکیل اُس وقت مفید ہوتا ہے جب محتسب معاملہ سول عدالت بھیجے۔" }, "sourceIds": ["src-punjab-act-x-2021-official"] },
+    { "q": { "en": "My brother says the land was gifted to him by our father. What now?", "ur": "بھائی کہتا ہے والد نے زمین اُسے ہبہ کی تھی۔ اب کیا؟" }, "a": { "en": "Ask for the gift deed. A gift of immovable property must be made by a registered instrument, signed and attested by two witnesses, and the donee must have accepted it. A registered gift stands, but the deed's date, registration and the donor's capacity are all open to challenge — this is a title question for the civil court, and a genealogical certificate alone will not answer it.", "ur": "ہبہ نامہ مانگیں۔ غیر منقولہ جائیداد کا ہبہ رجسٹرڈ دستاویز سے ہوتا ہے، دستخط اور دو گواہوں کی تصدیق کے ساتھ، اور وصول کنندہ نے قبول کیا ہو۔ رجسٹرڈ ہبہ قائم رہتا ہے، مگر دستاویز کی تاریخ، رجسٹری اور ہبہ کرنے والے کی اہلیت سب قابلِ چیلنج ہیں — یہ ملکیت کا سوال ہے، سول عدالت کا، اور صرف وارثانہ دستاویز سے طے نہیں ہوتا۔" }, "sourceIds": ["src-tpa-1882-act"] },
+    { "q": { "en": "Can I get the rent for the years I was kept out?", "ur": "جن سالوں محروم رکھا گیا اُس کا کرایہ مل سکتا ہے؟" }, "a": { "en": "Both provincial Acts allow it: Punjab section 8 and KP section 9 permit a direction that the person who deprived you pay the market rent for the whole period. Whether it is ordered depends on the forum deciding the matter, and the civil court can also award mesne profits.", "ur": "دونوں صوبائی قوانین اجازت دیتے ہیں: پنجاب دفعہ 8 اور خیبرپختونخوا دفعہ 9 کے تحت محروم کرنے والے کو پوری مدت کا بازار کرایہ دینے کا حکم ہو سکتا ہے۔ حکم ہوگا یا نہیں یہ فورم کے فیصلے پر ہے، اور سول عدالت بھی ناجائز منافع دے سکتی ہے۔" }, "sourceIds": ["src-punjab-act-x-2021-official", "src-kp-act-2019-official"] },
+    { "q": { "en": "I am in another country. Must I come?", "ur": "میں دوسرے ملک میں ہوں۔ آنا ضروری ہے؟" }, "a": { "en": "Usually not for filing. An embassy-attested power of attorney lets a relative act for you, and the Ombudsperson route allows a complaint by any person or an NGO. For biometrics at a NADRA unit, the mission or the Pak ID route may be needed — confirm the current format before you fly.", "ur": "عموماً فائلنگ کے لیے نہیں۔ سفارت سے تصدیق شدہ وکالت نامہ رشتہ دار کو آپ کی طرف سے کام کرنے دیتا ہے، اور محتسب کے راستے میں کوئی شخص یا این جی او شکایت کر سکتا ہے۔ نادرا میں بائیو میٹرک کے لیے سفارت خانہ یا Pak ID راستہ درکار ہو سکتا ہے — سفر سے پہلے موجودہ طریقہ تصدیق کریں۔" }, "sourceIds": ["src-reddit-overseas", "src-act2020-nadra"] }
+   ],
+   "relatedDrafts": [
+    { "id": "punjab-ombudsperson-complaint", "why": { "en": "The complaint to the Ombudsperson, generated from your facts.", "ur": "محتسب کو شکایت، آپ کی تفصیلات سے بنی ہوئی۔" } },
+    { "id": "succession-petition-372", "why": { "en": "If the estate also needs a certificate and the family is contesting it.", "ur": "اگر جائیداد کو سرٹیفکیٹ بھی چاہیے اور خاندان اعتراض کر رہا ہو۔" } },
+    { "id": "nadra-sc-loa-pack", "why": { "en": "If the heirs agree and the obstruction is only paperwork.", "ur": "اگر ورثہ راضی ہوں اور رکاوٹ صرف کاغذی ہو۔" } }
+   ],
+   "sources": ["src-punjab-act-x-2021-official", "src-kp-act-2019-official", "src-punjab-ombudsperson-official", "src-express-tribune-vacancy", "src-business-recorder-ombud", "src-legum-punjab-act", "src-ida-2005", "src-succession-act-1925", "src-tpa-1882-act", "src-tribune-sc-case", "src-dailytimes-phc-kp", "src-pakera-punjab-ombud", "src-pakera-kp-ombud", "src-azamch-remedies", "src-qanoon-women-inheritance", "src-frasat-disputes", "src-reddit-overseas", "src-plra-punjab", "src-nadra-succession", "src-act2020-nadra"]
+  }
+ ]
+}

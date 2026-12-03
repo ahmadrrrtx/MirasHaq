@@ -20,13 +20,38 @@ type Row = {
   headingLocalized: string;
   summaryLocalized: string;
   hasTranslation: boolean;
+  sourceId: string;
+  fetchedAt: string;
+  verbatim: boolean;
 };
 
-const ACTS: { slug: string; labelKey: 'act_mflo' | 'act_tpa' | 'act_lim' | 'act_ppc' }[] = [
+type ActLabel =
+  | 'act_mflo' | 'act_tpa' | 'act_lim' | 'act_ppc' | 'act_succ'
+  | 'act_lasc' | 'act_wprapb' | 'act_wprakp' | 'act_ida' | 'act_gw';
+
+const ACTS: { slug: string; labelKey: ActLabel }[] = [
   { slug: 'mflo', labelKey: 'act_mflo' },
+  { slug: 'succ', labelKey: 'act_succ' },
+  { slug: 'lasc', labelKey: 'act_lasc' },
+  { slug: 'wpra-pb', labelKey: 'act_wprapb' },
+  { slug: 'wpra-kp', labelKey: 'act_wprakp' },
+  { slug: 'ida', labelKey: 'act_ida' },
+  { slug: 'gw', labelKey: 'act_gw' },
   { slug: 'tpa', labelKey: 'act_tpa' },
   { slug: 'lim', labelKey: 'act_lim' },
   { slug: 'ppc', labelKey: 'act_ppc' }
+];
+
+// Official full texts — the PDF is the law; this page is the map to it.
+const OFFICIAL: { label: string; labelUr: string; url: string }[] = [
+  { label: 'Succession Act 1925 (Part VII + Part X)', labelUr: 'جانشینی قانون 1925', url: 'https://www.sja.gos.pk/assets/BareActs/SUCCESSION%20ACT%201925.pdf' },
+  { label: 'LoA & Succession Certificates Act 2020', labelUr: 'خطِ مجازت و جاویدانی قانون 2020', url: 'https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2NpapZi-sg-jjjjjjjjjjjjj' },
+  { label: 'Punjab Women’s Property Rights Act 2021', labelUr: 'پنجاب خواتین جائیداد قانون 2021', url: 'https://leap.unep.org/countries/pk/national-legislation/punjab-enforcement-womens-property-rights-act-2021' },
+  { label: 'KP Women’s Property Rights Act 2019', labelUr: 'خیبرپختونخوا خواتین جائیداد قانون 2019', url: 'https://kpcode.kp.gov.pk/uploads/The_Khyber_Pakhtunkhwa_Enforcement_of_Womens_Property_Rights_Act_2019.pdf' },
+  { label: 'Illegal Dispossession Act 2005', labelUr: 'غیر قانونی قبضہ قانون 2005', url: 'https://sja.gos.pk/assets/Updated_Laws/ILLEGAL%20DISPOSSESSION%20ACT,%202005%20.pdf' },
+  { label: 'Guardian and Wards Act 1890', labelUr: 'سرپرست و زیرِ نگہداشت قانون 1890', url: 'https://ma-law.org.pk/pdflaw/The%20Guardian%20and%20Wards%20Act.pdf' },
+  { label: 'Transfer of Property Act 1882', labelUr: 'جائیداد کی منتقلی قانون 1882', url: 'https://www.pakistancode.gov.pk/pdffiles/administrator77923ce792b475e339e1f46ba0442da3.pdf' },
+  { label: 'NADRA — Succession Facilitation Unit', labelUr: 'نادرا — جانشینی سہولت یونٹ', url: 'https://www.nadra.gov.pk/identityDocument/certificates/succession' }
 ];
 
 export default function LawsPage() {
@@ -97,6 +122,20 @@ export default function LawsPage() {
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
           {L.disclaimer}
         </div>
+
+        <details className="mt-3 rounded-xl border border-[color:var(--line)] bg-white px-3 py-2">
+          <summary className="cursor-pointer text-xs font-semibold text-[#0f4c46]">{ur ? L.officialTexts : L.officialTexts}</summary>
+          <ul className="mt-2 space-y-1">
+            {OFFICIAL.map((o) => (
+              <li key={o.url} className="text-[11px] leading-relaxed">
+                <a href={o.url} target="_blank" rel="noopener noreferrer" className="text-[#0f766e] hover:underline">
+                  {ur ? o.labelUr : o.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[10px] leading-relaxed text-[color:var(--ink-3)]">{L.officialNote}</p>
+        </details>
 
         {/* search + filters */}
         <div className="mt-4 space-y-3">
@@ -182,8 +221,12 @@ export default function LawsPage() {
                       <summary className="cursor-pointer text-xs font-semibold text-[#0f4c46]">{L.originalLabel}</summary>
                       <p className="mt-2 whitespace-pre-line text-[13px] text-[color:var(--ink-2)]">{r.text}</p>
                     </details>
-                    <p className="mt-3 text-[10px] text-[color:var(--ink-3)]" dir="ltr">
-                      {r.act} · s.{r.section} · D1 CC-BY-4.0 corpus
+                    <p className="mt-3 flex flex-wrap items-center gap-1.5 text-[10px] text-[color:var(--ink-3)]" dir="ltr">
+                      <span>{r.act} · s.{r.section}</span>
+                      <span className={`rounded-full border px-1.5 py-0.5 ${r.verbatim ? 'border-gray-200 bg-gray-50' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+                        {r.verbatim ? (ur ? L.provOfficial : L.provOfficial) : (ur ? L.provSummary : L.provSummary)}
+                      </span>
+                      <span>· fetched {r.fetchedAt}</span>
                     </p>
                   </div>
                 )}

@@ -53,7 +53,7 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600">{t.home.sub}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/agent" className="rounded-xl bg-[#0f4c46] px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#0b3b36]">
-              🤖 {t.home.ctaAgent}
+              {t.home.ctaAgent}
             </Link>
             <Link href="/hisse" className="rounded-xl border border-gray-300 bg-white px-5 py-3.5 text-sm font-medium text-[#1a1a1a] transition hover:border-[#0f766e]">
               {t.home.ctaFlow}

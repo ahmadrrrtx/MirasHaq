@@ -1,43 +1,81 @@
 {
-  "_meta": {
-    "product": "MirasHaq",
-    "type": "women's property ombudsperson by jurisdiction (status verified 2026-11-27)"
+ "_meta": {
+  "product": "MirasHaq",
+  "type": "women's property ombudsperson by jurisdiction (re-verified 2026-12-01)",
+  "checkedAgainst": "ombudsperson.punjab.gov.pk · kpcode.kp.gov.pk · dailytimes.com.pk/1418180 · tribune.com.pk/story/2605102",
+  "note": "Status is a dated snapshot, not a live register. Every row carries the date it was checked; the Punjab row is a two-office nuance, so read the caveat before advising anything."
+ },
+ "jurisdictions": [
+  {
+   "id": "PUNJAB",
+   "status": "exists_but_office_vacant",
+   "headline": "Punjab: property-rights caseload still clearing — 4,000+ inheritance claims pending; the office was filled in April 2026 under the Harassment Act, and the Property Rights Act itself is under challenge",
+   "law": "Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021) + Protection against Harassment of Women at the Workplace Act, 2010",
+   "cadence": "Free complaint, no lawyer · DC enquiry 15 days · order <=60 days · compliance report 7 days · market rent for the period of deprivation",
+   "sourceId": "src-punjab-act-x-2021-official",
+   "caveat": "Two different things are true at once: a woman can still file a property complaint under Act X of 2021 (the law is in force, it is free, and the Deputy Commissioner route still runs), but the office had a vacancy from May 2025 to April 2026, the 2026 appointment was made under the harassment Act, and the Lahore High Court held the Property Rights Act's parallel-regime provisions ultra vires in late 2025 — so confirm the current forum at the Ombudsperson's office (042-99233348-50) before you rely on a sixty-day timeline.",
+   "sourceIds": [
+    "src-punjab-act-x-2021-official",
+    "src-punjab-ombudsperson-official",
+    "src-express-tribune-vacancy",
+    "src-business-recorder-ombud"
+   ],
+   "officeStatus": {
+    "post": "filled",
+    "appointee": "Dr Najma Afzal Khan",
+    "appointedOn": "2026-04-08",
+    "term": "four years",
+    "appointingAct": "Protection against Harassment of Women at the Workplace Act, 2010",
+    "how": "appointed after Lahore High Court intervention on a constitutional petition",
+    "vacancyGap": "post was vacant from May 2025 until April 2026",
+    "sourceIds": [
+     "src-business-recorder-ombud",
+     "src-express-tribune-vacancy"
+    ]
+   },
+   "caseload": {
+    "pendingInheritanceClaims": "4,000+",
+    "pendingHarassment": "1,000+",
+    "filedSince": "2021",
+    "resolved": "~6,000",
+    "sourceIds": [
+     "src-express-tribune-vacancy"
+    ]
+   },
+   "reverifiedAt": "2026-12-01",
+   "confidence": "high"
   },
-  "jurisdictions": [
-    {
-      "id": "PUNJAB",
-      "status": "exists_but_office_vacant",
-      "headline": "Punjab: office vacant since May 2025 → 4,000+ complaints pending",
-      "law": "Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
-      "cadence": "Free complaint, no lawyer · DC enquiry 15 days · order ≤60 days · compliance 7 days · market rent for deprivation",
-      "sourceId": "src-punjab-women-property-2021",
-      "caveat": "Despite vacancy, the law stands — complaints can still be filed; LHC has upheld ombudsperson jurisdiction"
-    },
-    {
-      "id": "KPK",
-      "status": "active",
-      "headline": "KP: active — Rs 4.10 billion restored, 20,000+ hearings (Aug 2026 reports)",
-      "law": "Women's Property Rights Act, 2019",
-      "cadence": "Same 15/60/7-day cadence · appeal to Peshawar High Court within 45 days · secretariat 091-9212308",
-      "sourceId": "src-pakera-kp-ombud"
-    },
-    {
-      "id": "SINDH",
-      "status": "absent",
-      "headline": "Sindh: NO ombudsperson statute — courts have called this a serious exception",
-      "law": null,
-      "cadence": "Route: courts / DC; NADRA issuance via lawyer route (2021 law)",
-      "sourceId": "src-qanoon-succession",
-      "caveat": "Amber: confirm current status with a practitioner before advising action"
-    },
-    {
-      "id": "ICT",
-      "status": "exists",
-      "headline": "Federal/ICT: ombudsperson machinery for federally administered areas",
-      "law": "Enforcement of Women's Property Rights Act, 2021 (federal)",
-      "cadence": "Same complaint framework",
-      "sourceId": "src-qanoon-succession",
-      "confidence": "medium"
-    }
-  ]
+  {
+   "id": "KPK",
+   "status": "active",
+   "headline": "KP: active — Rs 4.10 billion restored, 20,000+ hearings (Aug 2026 reports)",
+   "law": "Khyber Pakhtunkhwa Enforcement of Women's Property Rights Act, 2019 (KP Act No. XLIV of 2019)",
+   "cadence": "Complaint s.4 · DC compliance report 7 days · order preferably within 60 days · appeal to Peshawar High Court within 45 days (s.8) · market rent (s.9)",
+   "sourceId": "src-kp-act-2019-official",
+   "caveat": "The forum's jurisdiction is summary and limited: in December 2025 the Peshawar High Court set aside more than 80 ombudsperson rulings, holding that complex title, partition and evidence-heavy disputes belong to the civil court.",
+   "sourceIds": [
+    "src-kp-act-2019-official",
+    "src-dailytimes-phc-kp"
+   ],
+   "reverifiedAt": "2026-12-01"
+  },
+  {
+   "id": "SINDH",
+   "status": "absent",
+   "headline": "Sindh: NO ombudsperson statute — courts have called this a serious exception",
+   "law": null,
+   "cadence": "Route: courts / DC; NADRA issuance via lawyer route (2021 law)",
+   "sourceId": "src-qanoon-succession",
+   "caveat": "Amber: confirm current status with a practitioner before advising action"
+  },
+  {
+   "id": "ICT",
+   "status": "exists",
+   "headline": "Federal/ICT: ombudsperson machinery for federally administered areas",
+   "law": "Enforcement of Women's Property Rights Act, 2021 (federal)",
+   "cadence": "Same complaint framework",
+   "sourceId": "src-qanoon-succession",
+   "confidence": "medium"
+  }
+ ]
 }

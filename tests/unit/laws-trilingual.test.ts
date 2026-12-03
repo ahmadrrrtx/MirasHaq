@@ -4,6 +4,7 @@
 // (digits or spelled-out: "ninety" ≡ 90).
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { slugOfAct } from '@/lib/agent-search';
 
 type Entry = {
   key: string;
@@ -24,10 +25,12 @@ const sourceIds = new Set(
   (JSON.parse(readFileSync('knowledge/sources.json', 'utf8')) as { sources: { id: string }[] }).sources.map((s) => s.id)
 );
 
+// Phase 6: the slug map lives in ONE place (src/lib/agent-search.ts). A local copy
+// here silently mis-slugged every new Act (succession, LA&SC 2020, provincial women's
+// property Acts, IDA, G&W) to 'ppc' — the same trap slugOfAct used to have.
 const srcByKey = new Map<string, { heading: string; text: string }>();
 for (const s of index.sections) {
-  const slug = s.act.startsWith('Muslim') ? 'mflo' : s.act.startsWith('Transfer') ? 'tpa' : s.act.startsWith('Limitation') ? 'lim' : 'ppc';
-  srcByKey.set(`${slug}|${s.section}`, { heading: s.heading, text: s.text });
+  srcByKey.set(`${slugOfAct(s.act)}|${s.section}`, { heading: s.heading, text: s.text });
 }
 
 const NUM_RE = /\b\d[\d,.]*\b/g;

@@ -83,7 +83,7 @@ const OMBUD_UR = {
   caveat: 'خالی پن کے باوجود قانون باقی ہے — شکایات ابھی دائر ہو سکتی ہیں؛ LHC نے ombudsperson کا اختیار برقرار رکھا ہے'
 };
 const DISPUTE_UR = {
-  head: '🚩 تنازعہ کا اشارہ — بیٹی/بہن کا حصّہ روکا گیا',
+  head: 'تنازعہ کا اشارہ — بیٹی/بہن کا حصّہ روکا گیا',
   body: 'کلاسکل قاعدہ: والد زندہ ہو تو والد کی خطے کی چھوٹی بیٹی/بہن کا حصّہ رک سکتا ہے۔ اگر نام غائب ہو یا حصّہ نہ ملے، راستہ ہے:',
   l1: 'سپریم کورٹ: وراثت کے مقدمات میں مصنوعی تاخیر کے خلاف فیصلہ (15 نومبر 2026)',
   l2: 'LHC (PLD 2023 Lahore 711): ombudsperson کا اختیار تب بھی ہے جب civil court مقدمہ لے چکا ہو',
@@ -321,7 +321,7 @@ export default function ReportPage() {
             {/* PRD §7.3 — dispute flag when a daughter/sister line is blocked */}
             {report.shares.some((s) => s.blocked && s.blockReason === 'father_present') && (
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
-                <p className="font-medium text-amber-900">{ur ? DISPUTE_UR.head : '🚩 Dispute flag — beti/behen ka hissa roka gaya'}</p>
+                <p className="font-medium text-amber-900">{ur ? DISPUTE_UR.head : 'Dispute flag — beti/behen ka hissa roka gaya'}</p>
                 <p className="mt-1 leading-relaxed text-amber-900">
                   {ur ? DISPUTE_UR.body : 'Classical rule: walid zinda ho toh father-line ki choti beti/behen blocked ho sakti hai. Agar naam gayab ho ya hissa na mile, rasta hai:'}
                 </p>
@@ -365,9 +365,9 @@ export default function ReportPage() {
                           <ol className="mt-2 list-decimal space-y-1 ps-5 text-sm leading-relaxed text-gray-600">
                             {steps.map((st, i) => <li key={i}>{st}</li>)}
                           </ol>
-                          {(u?.feeNote ?? proc.feeNote) && <p className="mt-2 text-sm leading-relaxed text-amber-800">💰 {u?.feeNote ?? proc.feeNote}</p>}
+                          {(u?.feeNote ?? proc.feeNote) && <p className="mt-2 text-sm leading-relaxed text-amber-800"><span className="font-semibold">Cost / fee: </span>{u?.feeNote ?? proc.feeNote}</p>}
                           {(u?.caveat ?? (proc.caveat && proc.caveat !== 'None' ? proc.caveat : undefined)) && (
-                            <p className="mt-1 text-xs leading-relaxed text-amber-700">⚠ {u?.caveat ?? proc.caveat}</p>
+                            <p className="mt-1 text-xs leading-relaxed text-amber-700"><span className="font-semibold">Note: </span>{u?.caveat ?? proc.caveat}</p>
                           )}
                         </>
                       );
@@ -431,14 +431,14 @@ export default function ReportPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-sm leading-relaxed text-gray-700">📄 {ur ? SC_UR.feeNote : scRoute.feeNote}</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">{ur ? SC_UR.feeNote : scRoute.feeNote}</p>
               {scRoute.helpline && (
-                <p className="mt-1 text-sm text-gray-600">📞 {ur ? 'NADRA ہیلپ لائن' : 'NADRA helpline'}: {scRoute.helpline.join(' · ')}</p>
+                <p className="mt-1 text-sm text-gray-600">{ur ? 'NADRA ہیلپ لائن' : 'NADRA helpline'}: {scRoute.helpline.join(' · ')}</p>
               )}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <SourceChip sourceId={scRoute.sourceId} />
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-gray-700">🌳 {ur ? FRC_UR.feeNote : frc.feeNote} — {ur ? FRC_UR.name : frc.name} ({ur ? FRC_UR.proves : 'proves the heir list'})</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">{ur ? FRC_UR.feeNote : frc.feeNote} — {ur ? FRC_UR.name : frc.name} ({ur ? FRC_UR.proves : 'proves the heir list'})</p>
               <div className="mt-1.5">
                 <SourceChip sourceId={frc.sourceId} />
               </div>
@@ -474,7 +474,7 @@ export default function ReportPage() {
                 <Chip tone={punjabOmbud.status === 'active' ? 'teal' : 'amber'}>{ur ? (punjabOmbud.status === 'active' ? 'فعال' : 'دفتر خالی') : punjabOmbud.status.replace(/_/g, ' ')}</Chip>
                 <p className="mt-2 text-sm leading-relaxed text-gray-700">{ur ? OMBUD_UR.headline : punjabOmbud.headline}</p>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">{ur ? OMBUD_UR.cadence : punjabOmbud.cadence}</p>
-                {punjabOmbud.caveat && <p className="mt-1 text-xs leading-relaxed text-amber-700">⚠ {ur ? OMBUD_UR.caveat : punjabOmbud.caveat}</p>}
+                {punjabOmbud.caveat && <p className="mt-1 text-xs leading-relaxed text-amber-700"><span className="font-semibold">Note: </span>{ur ? OMBUD_UR.caveat : punjabOmbud.caveat}</p>}
                 <div className="mt-2">
                   <SourceChip sourceId={punjabOmbud.sourceId} />
                 </div>
@@ -488,7 +488,7 @@ export default function ReportPage() {
               onClick={() => window.print()}
               className="rounded-xl bg-[#0f766e] px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
             >
-              🖨 {tr.report.print}
+              {tr.report.print}
             </button>
             <button
               onClick={() => {
@@ -504,7 +504,7 @@ export default function ReportPage() {
               }}
               className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium hover:border-teal-400"
             >
-              {copied ? `✓ ${tr.report.copied}` : `📋 ${tr.report.copy}` }
+              {copied ? `✓ ${tr.report.copied}` : `${tr.report.copy}` }
             </button>
             <button
               onClick={() => {
@@ -538,7 +538,7 @@ export default function ReportPage() {
               }}
               className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium hover:border-teal-400"
             >
-              {speaking ? (ur ? '■ روکیں' : '■ Rokein') : (ur ? '🔊 رپورٹ سنیں' : '🔊 Report sunao')}
+              {speaking ? (ur ? '■ روکیں' : '■ Rokein') : (ur ? 'رپورٹ سنیں' : 'Report sunao')}
             </button>
             {voiceProbe && (
               <span role="status" aria-live="polite" className="text-xs text-gray-500">

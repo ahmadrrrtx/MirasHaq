@@ -256,14 +256,20 @@ describe('bundled sources for the Sources tab', () => {
     sources: { id: string; fetchedAt: string; title: string }[];
   };
 
-  it('32 entries, all with fetchedAt (card shows a fetch date)', () => {
-    expect(sources.sources).toHaveLength(32);
+  // Phase 6: the registry grew (official Acts, provincial ombudsperson sources, the
+  // corrected SC case source). The invariant that matters is not the old count of 32 —
+  // it is that the Phase-3 core sources are still present and every row is date-stamped.
+  it('grows past the Phase-3 set, every row with fetchedAt (card shows a fetch date)', () => {
+    expect(sources.sources.length).toBeGreaterThanOrEqual(32);
     for (const s of sources.sources) expect(s.fetchedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('S# numbering: src-dataset-paklaw is S15 (global index)', () => {
-    const i = sources.sources.findIndex((s) => s.id === 'src-dataset-paklaw');
-    expect(i + 1).toBe(15);
+  it('keeps the Phase-3 first fifteen sources in their original S# order', () => {
+    const first15 = ['src-dawn-sc-2026', 'src-nadra-chatbot', 'src-act2020-nadra', 'src-plra-punjab', 'src-pakera-intiqal',
+      'src-punjab-women-property-2021', 'src-legum-punjab-act', 'src-pakera-punjab-ombud', 'src-pakera-kp-ombud', 'src-lhc-pld711',
+      'src-qanoon-succession', 'src-lawyer-common-problems', 'src-reddit-overseas', 'src-reddit-frc', 'src-dataset-paklaw'];
+    expect(sources.sources.slice(0, 15).map((s) => s.id)).toEqual(first15);
+    expect(sources.sources.findIndex((s) => s.id === 'src-dataset-paklaw') + 1).toBe(15);
   });
 });
 

@@ -8,7 +8,8 @@ export type StatuteHit = { act: string; section: string; heading: string; text: 
 export type Flow = (typeof flowsPkg.flows)[number];
 export type AnatomyKind = (typeof anatomyPkg.kinds)[number];
 
-const SECTIONS = (statutesPkg as { sections: { act: string; chapter: string; section: string; heading: string; text: string }[] }).sections;
+type CorpusRow = { act: string; chapter: string; section: string; heading: string; text: string; sourceId?: string; fetchedAt?: string; verbatim?: boolean };
+const SECTIONS = (statutesPkg as { sections: CorpusRow[] }).sections;
 const FLOWS = (flowsPkg as { flows: Flow[] }).flows;
 const KINDS = (anatomyPkg as { kinds: AnatomyKind[] }).kinds;
 
@@ -122,16 +123,36 @@ export type LawHit = {
   headingLocalized: string;
   summaryLocalized: string;
   hasTranslation: boolean;
+  /** Where this row's text comes from + when it was fetched (Phase-6 provenance stamp). */
+  sourceId: string;
+  fetchedAt: string;
+  /** true = verbatim official text from the dataset; false = plain-English summary of the official text. */
+  verbatim: boolean;
 };
 
-export const ACT_SLUGS = ['mflo', 'tpa', 'lim', 'ppc'] as const;
+// Every act in knowledge/statutes-index.json MUST have an explicit branch here.
+// The old fallback silently mapped unknown acts to 'ppc' (the PPC trap) — it is
+// now a named throw, so a new act fails loudly in tests instead of masquerading.
+export const ACT_SLUGS = ['mflo', 'tpa', 'lim', 'ppc', 'succ', 'lasc', 'wpra-pb', 'wpra-kp', 'ida', 'gw'] as const;
 export type ActSlug = (typeof ACT_SLUGS)[number];
 
+const ACT_MATCHERS: { slug: ActSlug; test: (a: string) => boolean }[] = [
+  { slug: 'mflo', test: (a) => a.startsWith('Muslim Family Laws') },
+  { slug: 'tpa', test: (a) => a.startsWith('Transfer of Property') },
+  { slug: 'lim', test: (a) => a.startsWith('Limitation') },
+  { slug: 'ppc', test: (a) => a.startsWith('Pakistan Penal') },
+  { slug: 'succ', test: (a) => a.startsWith('Succession Act') },
+  { slug: 'lasc', test: (a) => a.startsWith('Letters of Administration') },
+  { slug: 'wpra-pb', test: (a) => a.startsWith('Punjab Enforcement of Women') },
+  { slug: 'wpra-kp', test: (a) => a.startsWith('Khyber Pakhtunkhwa Enforcement') },
+  { slug: 'ida', test: (a) => a.startsWith('Illegal Dispossession') },
+  { slug: 'gw', test: (a) => a.startsWith('Guardian and Wards') }
+];
+
 export function slugOfAct(act: string): ActSlug {
-  if (act.startsWith('Muslim')) return 'mflo';
-  if (act.startsWith('Transfer')) return 'tpa';
-  if (act.startsWith('Limitation')) return 'lim';
-  return 'ppc';
+  const hit = ACT_MATCHERS.find((m) => m.test(act));
+  if (!hit) throw new Error(`slugOfAct: no slug for act "${act}" — add a branch in src/lib/agent-search.ts`);
+  return hit.slug;
 }
 
 function localized(e: LawEntry | undefined, lang: LawLang, kind: 'heading' | 'summary'): string {
@@ -171,7 +192,10 @@ export function searchLaws(
     rows = scored.slice(0, limit).map((x) => x.s);
   } else {
     // browse: stable act order then section number
-    const order = (a: string) => (a.startsWith('Muslim') ? 0 : a.startsWith('Transfer') ? 1 : a.startsWith('Limitation') ? 2 : 3);
+    const order = (a: string) => {
+      const i = ACT_MATCHERS.findIndex((m) => m.test(a));
+      return i === -1 ? ACT_MATCHERS.length : i;
+    };
     rows = [...rows].sort((a, b) => order(a.act) - order(b.act) || num(a.section) - num(b.section)).slice(0, limit);
   }
 
@@ -187,7 +211,10 @@ export function searchLaws(
       text: s.text,
       headingLocalized: localized(entry, lang, 'heading') || s.heading,
       summaryLocalized: localized(entry, lang, 'summary'),
-      hasTranslation: Boolean(entry)
+      hasTranslation: Boolean(entry),
+      sourceId: s.sourceId ?? 'src-dataset-paklaw',
+      fetchedAt: s.fetchedAt ?? '2026-12-01',
+      verbatim: s.verbatim !== false
     };
   });
   const total = slugFilter
