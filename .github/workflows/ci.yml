@@ -84,6 +84,15 @@ jobs:
             echo "::warning::VERCEL_TOKEN is limited (no team/project read access). Production deploy skipped — re-issue the token with project read access to restore it. Page content is unaffected; the last good production build stays live."
           fi
 
+      # GitHub marks a job green even when a step is skipped, so the gate is
+      # also enforced here: if the token is limited, fail loudly on the JOB so
+      # nobody misreads a green tick as "production is up to date".
+      - name: Report skipped deploy
+        if: steps.scope.outputs.limited == 'True'
+        run: |
+          echo "::error::Production deploy did not run — VERCEL_TOKEN is limited. Re-issue it with project read access. The site is still serving the last successful build."
+          exit 1
+
       - name: Deploy production
         if: steps.scope.outputs.limited != 'True'
         env:
