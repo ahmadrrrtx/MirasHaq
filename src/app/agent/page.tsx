@@ -5,18 +5,26 @@
 //   attachments (deep read) · source chips · follow-up chips · graph confirm → /flow.
 // Streaming contract: POST /api/agent {stream:true} → SSE status/thinking/answer/done.
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Shell } from '@/components/shell';
+import { AgentShell } from '@/components/app-shell';
+import { Workspace, type WsTab } from '@/components/workspace';
+import { ToolCard, type ToolCall } from '@/components/tool-card';
+import { StepTracker, DEEP_STEPS, RESEARCH_STEPS } from '@/components/step-tracker';
 import { useLang } from '@/components/lang';
-import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu } from '@/components/icons';
+import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose } from '@/components/icons';
 import { DocCard } from '@/components/doc-card';
 import { VoiceMic } from '@/components/voice-mic';
 import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
 import { REL_LABELS } from '@/lib/labels';
-import type { HeirGraph } from '@/engine/types';
+import type { HeirGraph, ReportOutput } from '@/engine/types';
+import { computeShares, ENGINE_VERSION } from '@/engine/faraid';
+import { computeSlots, EMPTY_FACTS, type CaseFacts } from '@/lib/case-facts';
+import { DEMO_GRAPH, DEMO_FACTS, DEMO_TITLE } from '@/lib/demo-case';
+import { detectApplication } from '@/lib/applications';
+import sourcesData from '@k/sources.json';
 
 type DraftMeta = { kindId: string; title: string; processNote: string; disclaimer: string; missing: string[]; body?: string };
 type Msg = {
@@ -28,6 +36,7 @@ type Msg = {
   sources?: { id: string; title: string; url: string }[];
   followUps?: string[];
   draft?: DraftMeta;
+  tools?: ToolCall[];
 };
 type PendingFile = { name: string; mime: string; b64: string };
 type ThinkMode = 'quick' | 'deep' | 'research';
@@ -84,8 +93,29 @@ export default function AgentPage() {
   const [atBottom, setAtBottom] = useState(true);
   const [micOk, setMicOk] = useState(true);
   const [voiceLang, setVoiceLang] = useState<'auto' | 'ur' | 'roman' | 'en'>('auto');
+  // Phase-3 workspace state (plan-agent-workspace §2/§5)
+  const [wsOpen, setWsOpen] = useState(false);       // mobile bottom sheet
+  const [wsTab, setWsTab] = useState<WsTab>('case');
+  const [factsState, setFactsState] = useState<CaseFacts>(EMPTY_FACTS);
+  const [confirmed, setConfirmed] = useState(false);
+  const [sharesOut, setSharesOut] = useState<ReportOutput | null>(null);
+  const [engineTool, setEngineTool] = useState<ToolCall | null>(null);
+  const [highlightSourceId, setHighlightSourceId] = useState<string | null>(null);
+  const [demoLoaded, setDemoLoaded] = useState(false);
+  const [draftSeen, setDraftSeen] = useState(false);
+  const [lawSeen, setLawSeen] = useState(false);
+  const [verifySeen, setVerifySeen] = useState(false);
   const atBottomRef = useRef(true);
   const firstUserRef = useRef('');
+  // One Workspace instance only: desktop pane OR mobile sheet (never both in DOM).
+  const [isDesktop, setIsDesktop] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const on = () => setIsDesktop(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recRef = useRef<{ start(): void; stop(): void; onresult: unknown; onerror: unknown; onend: unknown } | null>(null);
@@ -268,6 +298,100 @@ export default function AgentPage() {
     router.push('/flow');
   }
 
+  /* ————— Phase-3 workspace wiring ————— */
+  // Facts edits (dates/province/claims/heirs/asset values) re-lock the confirm gate.
+  const setFacts = useCallback((patch: Partial<CaseFacts>) => {
+    setFactsState((prev) => ({ ...prev, ...patch }));
+    setConfirmed(false);
+    const prov = patch.deceased?.province;
+    if (prov === 'ICT' || prov === 'PUNJAB' || prov === 'SINDH' || prov === 'KPK') {
+      setLastGraph((g) => (g && g.jurisdiction !== prov ? { ...g, jurisdiction: prov } : g));
+    }
+  }, []);
+
+  const updateGraph = useCallback((g: HeirGraph) => {
+    setLastGraph(g);
+    setConfirmed(false);
+  }, []);
+
+  // Real engine run whenever the graph changes (R4 — same computeShares the flow page uses).
+  useEffect(() => {
+    if (!lastGraph) {
+      setSharesOut(null);
+      setEngineTool(null);
+      return;
+    }
+    try {
+      const out = computeShares(lastGraph);
+      setSharesOut(out);
+      const sum = out.shares
+        .filter((s) => !s.blocked && s.fraction)
+        .reduce((a, s) => a + (s.fraction ? s.fraction.n / s.fraction.d : 0), 0);
+      const sumLabel = Math.abs(sum - 1) < 1e-9 ? '1' : sum.toFixed(3);
+      setEngineTool({ name: 'faraid_engine.compute', detail: `${lastGraph.heirs.length} heirs, Σ=${sumLabel}`, ok: true });
+      setVerifySeen(Math.abs(sum - 1) < 1e-9);
+    } catch {
+      setSharesOut(null);
+      setEngineTool(null);
+    }
+  }, [lastGraph]);
+
+  // Derived case facts: editable fields + graph-driven heirs/assets (what slots count).
+  const facts: CaseFacts = useMemo(() => ({
+    ...factsState,
+    heirs: lastGraph
+      ? lastGraph.heirs.map((h) => ({ rel: h.rel, count: h.count, alive: h.alive }))
+      : factsState.heirs,
+    assets: lastGraph
+      ? lastGraph.assets.map((a) => ({ type: a.type, value: a.valuePkr, location: a.note }))
+      : factsState.assets
+  }), [factsState, lastGraph]);
+  const slots = useMemo(() => computeSlots(facts), [facts]);
+  const caseTitle = demoLoaded
+    ? DEMO_TITLE[lang === 'ur' ? 'ur' : lang === 'roman' ? 'roman' : 'en']
+    : facts.deceased.name || t.ws.caseNew;
+
+  /** "Load demo case" — instant, fully offline (R5). */
+  function loadDemo() {
+    const out = computeShares(DEMO_GRAPH);
+    const sum = out.shares
+      .filter((s) => !s.blocked && s.fraction)
+      .reduce((a, s) => a + (s.fraction ? s.fraction.n / s.fraction.d : 0), 0);
+    const sumLabel = Math.abs(sum - 1) < 1e-9 ? '1' : sum.toFixed(3);
+    const tool: ToolCall = { name: 'faraid_engine.compute', detail: `${DEMO_GRAPH.heirs.length} heirs, Σ=${sumLabel}`, ok: true };
+    setLastGraph(DEMO_GRAPH);
+    setFactsState(DEMO_FACTS);
+    setSharesOut(out);
+    setEngineTool(tool);
+    setVerifySeen(Math.abs(sum - 1) < 1e-9);
+    setConfirmed(false);
+    setDraftSeen(false);
+    setDemoLoaded(true);
+    setWsTab('shares');
+    setWsOpen(true);
+    addMsg({ role: 'agent', text: t.ws.demoLoaded, tools: [tool] });
+  }
+
+  function openSource(id: string) {
+    setHighlightSourceId(id);
+    setWsTab('sources');
+    setWsOpen(true);
+  }
+
+  function srcIndex(id: string): number {
+    return (sourcesData as { sources: { id: string }[] }).sources.findIndex((s) => s.id === id) + 1;
+  }
+
+  /** Draft CTA in the gate — sends a real draft request (only reachable when confirmed). */
+  function generateDraft() {
+    if (!confirmed) { setNotice(t.ws.gateBlock); return; }
+    const dispute = (facts.dispute ?? '').toLowerCase();
+    const msg = /partition|تقسیم/.test(dispute)
+      ? 'Draft a partition demand notice for my case'
+      : 'Draft a legal notice for my case';
+    void send(msg);
+  }
+
   function newChat() {
     abortRef.current?.abort();
     if (firstUserRef.current) setThreads((prev) => pushThread(prev, firstUserRef.current, msgs));
@@ -279,6 +403,15 @@ export default function AgentPage() {
     setDraftDoc(false);
     setPending([]);
     setNotice('');
+    setFactsState(EMPTY_FACTS);
+    setConfirmed(false);
+    setSharesOut(null);
+    setEngineTool(null);
+    setDemoLoaded(false);
+    setDraftSeen(false);
+    setLawSeen(false);
+    setVerifySeen(false);
+    setWsTab('case');
     try { sessionStorage.removeItem(CHAT_KEY); } catch { /* ignore */ }
   }
 
@@ -289,6 +422,14 @@ export default function AgentPage() {
     const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
     const files = pending.filter((p) => p.mime !== 'text/inlined');
     if (!text && !inlined && files.length === 0) return;
+
+    // Phase-3 confirm gate: no draft leaves the client until facts are ticked (R4/§5).
+    if (!confirmed && detectApplication(text)) {
+      setWsTab('drafts');
+      setWsOpen(true);
+      setNotice(t.ws.gateBlock);
+      return;
+    }
 
     const display = [text, inlined ? `[${pending.find((p) => p.mime === 'text/inlined')?.name ?? 'file'}]` : '']
       .filter(Boolean).join('\n');
@@ -324,11 +465,20 @@ export default function AgentPage() {
       abortRef.current = null;
     };
 
+    // Streamed text tracked in closure locals — React updaters may run later
+    // than the `finalMsg` check (R4: citations/tools must never be lost).
+    let streamedAnswer = '';
+    let streamedThinking = '';
+
     try {
       const res = await fetch('/api/agent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history, locale: lang, mode, files: payload, stream: true }),
+        // slot intake: real known/missing counts so the agent asks only for gaps (§5)
+        body: JSON.stringify({
+          messages: history, locale: lang, mode, files: payload, stream: true,
+          slots: { known: slots.known, missing: slots.missing }
+        }),
         signal: ctrl.signal
       });
 
@@ -370,8 +520,10 @@ export default function AgentPage() {
               flow: (ev.flow as string | null) ?? L.flow
             });
           } else if (ev.type === 'thinking') {
+            streamedThinking += String(ev.delta ?? '');
             setLive((L) => L && { ...L, thinking: L.thinking + String(ev.delta ?? '') });
           } else if (ev.type === 'answer') {
+            streamedAnswer += String(ev.delta ?? '');
             setLive((L) => L && { ...L, answer: L.answer + String(ev.delta ?? '') });
           } else if (ev.type === 'error') {
             sawError = true;
@@ -379,35 +531,37 @@ export default function AgentPage() {
             const kind = String(ev.kind ?? 'reply');
             const fileRead = ev.fileRead as 'none' | 'ok' | 'failed' | undefined;
             const extracted = ev.extracted as string | undefined;
+            const tools = Array.isArray(ev.tools) ? (ev.tools as ToolCall[]) : [];
+            if (tools.some((tl) => tl.name === 'law_check')) setLawSeen(true);
             if (fileRead === 'failed') addMsg({ role: 'agent', kind: 'error', text: t.agent.fileFail });
             else if (fileRead === 'ok' && extracted) addMsg({ role: 'agent', text: `${t.agent.fileOk}\n\n${extracted.slice(0, 600)}` });
 
             if (kind === 'graph' && ev.graph) {
               const g = ev.graph as HeirGraph;
               setLastGraph(g);
-              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g) };
+              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g), tools };
             } else if (kind === 'draft' && ev.draft) {
               const d = ev.draft as DraftMeta;
+              setDraftSeen(true);
               finalMsg = {
                 role: 'agent',
                 kind: 'draft',
                 text: d.body ?? '',
                 draft: d,
-                followUps: ev.followUps as string[] | undefined
+                followUps: ev.followUps as string[] | undefined,
+                tools
               };
             } else {
-              setLive((L) => {
-                const answer = (L?.answer || '').trim();
-                finalMsg = {
-                  role: 'agent',
-                  kind: 'reply',
-                  text: answer || (ev.reply as string) || t.agent.fallbackGuided,
-                  thinking: (L?.thinking || '').trim() || undefined,
-                  sources: ev.sources as Msg['sources'],
-                  followUps: ev.followUps as string[] | undefined
-                };
-                return L;
-              });
+              const answer = streamedAnswer.trim();
+              finalMsg = {
+                role: 'agent',
+                kind: 'reply',
+                text: answer || (ev.reply as string) || t.agent.fallbackGuided,
+                thinking: streamedThinking.trim() || undefined,
+                sources: ev.sources as Msg['sources'],
+                followUps: ev.followUps as string[] | undefined,
+                tools
+              };
             }
           }
         }
@@ -423,21 +577,17 @@ export default function AgentPage() {
       else if (sawError) addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
       else {
         // stream ended without done — keep whatever streamed
-        setLive((L) => {
-          if (L?.answer?.trim()) {
-            addMsg({ role: 'agent', kind: 'reply', text: L.answer, thinking: L.thinking || undefined });
-          } else {
-            addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
-          }
-          return L;
-        });
+        if (streamedAnswer.trim()) {
+          addMsg({ role: 'agent', kind: 'reply', text: streamedAnswer, thinking: streamedThinking || undefined });
+        } else {
+          addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
+        }
       }
     } catch (e) {
       if ((e as Error)?.name === 'AbortError') {
-        setLive((L) => {
-          if (L?.answer?.trim()) addMsg({ role: 'agent', kind: 'reply', text: L.answer, thinking: L.thinking || undefined });
-          return L;
-        });
+        if (streamedAnswer.trim()) {
+          addMsg({ role: 'agent', kind: 'reply', text: streamedAnswer, thinking: streamedThinking || undefined });
+        }
       } else {
         addMsg({ role: 'agent', kind: 'error', text: t.agent.fallbackGuided });
       }
@@ -545,8 +695,13 @@ export default function AgentPage() {
   );
 
   return (
-    <Shell>
-      <div className="mx-auto flex h-[calc(100dvh-7.5rem)] w-full max-w-6xl">
+    <AgentShell
+      caseTitle={caseTitle}
+      engineVersion={ENGINE_VERSION}
+      onToggleWorkspace={() => setWsOpen((v) => !v)}
+      workspaceOpen={wsOpen}
+    >
+      <div className="flex h-full w-full">
         <aside className="hidden w-60 shrink-0 border-e border-[color:var(--line)] bg-white lg:block">
           {sidebar}
         </aside>
@@ -625,12 +780,22 @@ export default function AgentPage() {
                 ))}
               </div>
 
-              <Link
-                href="/laws"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
-              >
-                <IconBook width={15} height={15} /> {t.agent.browseLaws}
-              </Link>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  data-testid="demo-btn-welcome"
+                  onClick={() => { if (!busy) loadDemo(); }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
+                >
+                  <IconEngine width={15} height={15} /> {t.ws.demoBtn}
+                </button>
+                <Link
+                  href="/laws"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0f4c46]/40 px-5 py-2.5 text-sm font-semibold text-[color:var(--brand-navy)] transition hover:bg-white"
+                >
+                  <IconBook width={15} height={15} /> {t.agent.browseLaws}
+                </Link>
+              </div>
 
               <p className="mt-6 text-[11px] text-[color:var(--ink-3)]">
                 {t.agent.localeNote} · {t.agent.disclaimer}
@@ -679,23 +844,44 @@ export default function AgentPage() {
                         </details>
                       )}
 
+                      {/* Phase-3 tool cards — real engine/law/draft calls only (R4) */}
+                      {m.role === 'agent' && !!m.tools?.length && (
+                        <div className="mb-2 flex flex-col gap-1.5" data-testid="tool-cards">
+                          {m.tools.map((tl, ti) => <ToolCard key={`${tl.name}-${ti}`} tool={tl} />)}
+                        </div>
+                      )}
+
                       {m.kind === 'reply' ? <div className="space-y-1">{renderMd(m.text)}</div> : m.text}
+
+                      {/* Unsourced answers carry an amber UNVERIFIED badge (§4) */}
+                      {m.role === 'agent' && m.kind === 'reply' && !m.sources?.length && (
+                        <span
+                          data-testid="unverified-badge"
+                          className="mt-2 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800"
+                        >
+                          <IconWarn width={10} height={10} />
+                          {t.ws.unverified}
+                        </span>
+                      )}
 
                       {m.role === 'agent' && !!m.sources?.length && (
                         <div className="mt-2 flex flex-wrap gap-1.5">
-                          {m.sources.map((s) => (
-                            <a
-                              key={s.id}
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={`${s.title} — ${s.url}`}
-                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#0f4c46]/25 bg-[#0f4c46]/5 px-2 py-0.5 text-[10px] font-medium text-[#0f4c46] hover:border-[#0f4c46]"
-                            >
-                              <span className="truncate">{s.title.slice(0, 46)}{s.title.length > 46 ? '…' : ''}</span>
-                              <span aria-hidden>↗</span>
-                            </a>
-                          ))}
+                          {m.sources.map((s) => {
+                            const n = srcIndex(s.id);
+                            return (
+                              <button
+                                key={s.id}
+                                type="button"
+                                data-testid={`cite-${s.id}`}
+                                onClick={() => openSource(s.id)}
+                                title={`${s.title} — ${s.url}`}
+                                className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#0f4c46]/25 bg-[#0f4c46]/5 px-2 py-0.5 text-[10px] font-medium text-[#0f4c46] hover:border-[#0f4c46]"
+                              >
+                                {n > 0 && <span className="font-mono font-bold">[S{n}]</span>}
+                                <span className="truncate">{s.title.slice(0, 40)}{s.title.length > 40 ? '…' : ''}</span>
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
 
@@ -809,6 +995,32 @@ export default function AgentPage() {
           </div>
         )}
 
+        {/* Phase-3 step tracker — lights only on real completion (§6) */}
+        {mode !== 'quick' && (
+          <div className="border-t border-[color:var(--line)] bg-white">
+            <StepTracker
+              steps={mode === 'research' ? RESEARCH_STEPS : DEEP_STEPS}
+              done={
+                mode === 'research'
+                  ? {
+                      outline: msgs.some((m) => m.role === 'user'),
+                      retrieve: lawSeen,
+                      cite: msgs.some((m) => m.role === 'agent' && !!m.sources?.length),
+                      review: msgs.filter((m) => m.role === 'agent' && m.kind === 'reply').length >= 1 && msgs.some((m) => m.role === 'user')
+                    }
+                  : {
+                      intake: slots.known > 0,
+                      family: !!lastGraph,
+                      shares: !!sharesOut,
+                      law: lawSeen,
+                      confirm: confirmed,
+                      draft: draftSeen,
+                      verify: verifySeen
+                    }
+              }
+            />
+          </div>
+        )}
         {/* composer */}
         <div className="border-t border-[color:var(--line)] bg-[color:var(--brand-paper)]/95 px-4 py-3 backdrop-blur sm:px-6">
           {/* thinking mode + pending files */}
@@ -932,7 +1144,70 @@ export default function AgentPage() {
 
           <p className="mt-1.5 text-center text-[10px] text-[color:var(--ink-3)]">{t.agent.disclaimer}</p>
         </div>
+
       </div>
+
+      {/* Phase-3 workspace — desktop right pane */}
+      {isDesktop && (
+      <aside className="hidden w-[420px] shrink-0 border-s border-[color:var(--line)] bg-white lg:block xl:w-[460px]">
+        <Workspace
+          tab={wsTab}
+          setTab={setWsTab}
+          graph={lastGraph}
+          setGraph={updateGraph}
+          shares={sharesOut?.shares ?? null}
+          facts={facts}
+          setFacts={setFacts}
+          confirmed={confirmed}
+          setConfirmed={setConfirmed}
+          onDemo={loadDemo}
+          onGenerateDraft={generateDraft}
+          caseTitle={caseTitle}
+          highlightSourceId={highlightSourceId}
+          engineTool={engineTool}
+          busy={busy}
+        />
+      </aside>
+      )}
+
+      {/* Phase-3 workspace — mobile bottom sheet */}
+      {wsOpen && !isDesktop && (
+        <div className="fixed inset-0 z-40" role="dialog" aria-modal="true" aria-label={t.ws.open}>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setWsOpen(false)} aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 top-14 flex flex-col overflow-hidden rounded-t-2xl border-t border-[color:var(--line)] bg-white shadow-2xl">
+            <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--line)] px-3 py-2">
+              <span className="text-xs font-bold text-[color:var(--brand-navy)]">{caseTitle}</span>
+              <button
+                type="button"
+                onClick={() => setWsOpen(false)}
+                aria-label={t.agent.close}
+                className="rounded-full border border-[color:var(--line)] p-1.5 text-[color:var(--ink-2)]"
+              >
+                <IconClose width={13} height={13} />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">
+              <Workspace
+                tab={wsTab}
+                setTab={setWsTab}
+                graph={lastGraph}
+                setGraph={updateGraph}
+                shares={sharesOut?.shares ?? null}
+                facts={facts}
+                setFacts={setFacts}
+                confirmed={confirmed}
+                setConfirmed={setConfirmed}
+                onDemo={loadDemo}
+                onGenerateDraft={generateDraft}
+                caseTitle={caseTitle}
+                highlightSourceId={highlightSourceId}
+                engineTool={engineTool}
+                busy={busy}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       </div>
 
       {drawer && (
@@ -1001,6 +1276,6 @@ export default function AgentPage() {
         .mh-caret { display: inline-block; margin-left: 1px; animation: mhblink 1s steps(1) infinite; color: #0f4c46; font-weight: 700; }
         @keyframes mhblink { 50% { opacity: 0; } }
       `}</style>
-    </Shell>
+    </AgentShell>
   );
 }

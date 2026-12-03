@@ -89,3 +89,149 @@ export function IconMenu(p: P) {
     </svg>
   );
 }
+
+/* ————— Phase-3 workspace icons (custom SVG only — no emoji) ————— */
+
+/** Back to site — left arrow */
+export function IconArrowLeft(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M19 12H5M11 18l-6-6 6-6" />
+    </svg>
+  );
+}
+
+/** Device badge — padlock (case stays on device) */
+export function IconLock(p: P) {
+  return (
+    <svg {...base(p)}>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+    </svg>
+  );
+}
+
+/** Confirm / success check */
+export function IconCheck(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="m4.5 12.5 5 5 10-11" />
+    </svg>
+  );
+}
+
+/** Amber warning triangle (UNVERIFIED badge) */
+export function IconWarn(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M12 3.5 22 20H2L12 3.5Z" />
+      <path d="M12 10v4.5M12 17.2v.3" />
+    </svg>
+  );
+}
+
+/** Workspace panel toggle */
+export function IconPanel(p: P) {
+  return (
+    <svg {...base(p)}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M14 4v16" />
+    </svg>
+  );
+}
+
+/** Case tab — folder with fold */
+export function IconCase(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+    </svg>
+  );
+}
+
+/** Family tab — two-generation tree */
+export function IconTree(p: P) {
+  return (
+    <svg {...base(p)}>
+      <circle cx="12" cy="5" r="2.2" />
+      <circle cx="5.5" cy="19" r="2.2" />
+      <circle cx="18.5" cy="19" r="2.2" />
+      <path d="M12 7.2v4.3M5.5 16.8v-3.1h13v3.1M12 11.5v2.2" />
+    </svg>
+  );
+}
+
+/** Shares tab — split bars */
+export function IconShares(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M4 6h11M4 12h7M4 18h14" />
+      <circle cx="18.5" cy="6" r="1.6" />
+      <circle cx="14.5" cy="12" r="1.6" />
+    </svg>
+  );
+}
+
+/** Route tab — signpost arrows */
+export function IconRoute(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M12 3v18M12 7h6l2-2.5M12 14H6l-2 2.5" />
+    </svg>
+  );
+}
+
+/** Drafts tab — document with fold */
+export function IconDraft(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M6 3.5h8L18.5 8v12.5H6V3.5Z" />
+      <path d="M14 3.5V8h4.5M9 12.5h6M9 16h6" />
+    </svg>
+  );
+}
+
+/** Sources tab — bookmark */
+export function IconBookmark(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M6.5 3.5h11v17l-5.5-4-5.5 4v-17Z" />
+    </svg>
+  );
+}
+
+/** Engine compute — sigma in a chip */
+export function IconEngine(p: P) {
+  return (
+    <svg {...base(p)}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <path d="M15.5 8.5H9.8l4.4 7H9" />
+    </svg>
+  );
+}
+
+/** Law check — scales */
+export function IconScale(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M12 4v16M7 20h10M4 8l3-3 3 3M4 8c0 2.5 1.4 4 3 4s3-1.5 3-4M14 8l3-3 3 3M14 8c0 2.5 1.4 4 3 4s3-1.5 3-4" />
+    </svg>
+  );
+}
+
+/** Step done tick in circle */
+export function IconDot(p: P) {
+  return (
+    <svg {...base(p)}>
+      <circle cx="12" cy="12" r="7" />
+    </svg>
+  );
+}
+
+export function IconClose(p: P) {
+  return (
+    <svg {...base(p)}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
