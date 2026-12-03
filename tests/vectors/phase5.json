@@ -1,0 +1,1025 @@
+{
+  "suite": "phase5",
+  "note": "Phase-5 vectors: special classical + MFLO 1961 s.4 + pre-faraid waterfall. Total suite = classic.json 36 + this file 31 = 67.",
+  "vectors": [
+    {
+      "id": "P1",
+      "kind": "special",
+      "title": "Akdariyya (Hanafi): grandfather LIKE_FATHER excludes full sister",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "husband",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "grandfather",
+          "count": 1
+        },
+        {
+          "rel": "full_sister",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "husband",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 3
+        },
+        {
+          "rel": "grandfather",
+          "n": 1,
+          "d": 6
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "full_sister",
+          "reason": "other"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "special",
+      "title": "Mushtaraka (Hanafi STANDARD): uterines share the third, full brother nothing",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "husband",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "maternal_brother",
+          "count": 2
+        },
+        {
+          "rel": "full_brother",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "husband",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "maternal_brother",
+          "n": 1,
+          "d": 3
+        },
+        {
+          "rel": "full_brother",
+          "n": 0,
+          "d": 1
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P3",
+      "kind": "special",
+      "title": "Grandfather + wife + full brother (Hanafi): gf1/6+residue, brother excluded",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "grandfather",
+          "count": 1
+        },
+        {
+          "rel": "full_brother",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "grandfather",
+          "n": 3,
+          "d": 4
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "full_brother",
+          "reason": "other"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "kind": "special",
+      "title": "Grandfather + wife + 2 full sisters (Hanafi): gf takes all residue",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "grandfather",
+          "count": 1
+        },
+        {
+          "rel": "full_sister",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "grandfather",
+          "n": 3,
+          "d": 4
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "full_sister",
+          "reason": "other"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "kind": "special",
+      "title": "Grandfather + son + wife: son is asaba, gf keeps only 1/6",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "grandfather",
+          "count": 1
+        },
+        {
+          "rel": "son",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 8
+        },
+        {
+          "rel": "grandfather",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "son",
+          "n": 17,
+          "d": 24
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P6",
+      "kind": "special",
+      "title": "Radd: mother + one full sister (2:3)",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "full_sister",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "mother",
+          "n": 2,
+          "d": 5
+        },
+        {
+          "rel": "full_sister",
+          "n": 3,
+          "d": 5
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P7",
+      "kind": "special",
+      "title": "Radd with spouse excluded (Hanafi): wife keeps fard, mother takes rest",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "mother",
+          "n": 3,
+          "d": 4
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P8",
+      "kind": "special",
+      "title": "Umariyyatan-W: wife + both parents — mother gets 1/3 of residue",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "father",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "father",
+          "n": 1,
+          "d": 2
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P9",
+      "kind": "special",
+      "title": "Uterine siblings: husband + mother + 2 uterine sisters (the third to uterines)",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "husband",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "maternal_sister",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "husband",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "maternal_sister",
+          "n": 1,
+          "d": 3
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P10",
+      "kind": "special",
+      "title": "Kalalah: full brother + 2 full sisters (1/2 : 1/2)",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "full_brother",
+          "count": 1
+        },
+        {
+          "rel": "full_sister",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "full_brother",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "rel": "full_sister",
+          "n": 1,
+          "d": 2
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "P11",
+      "kind": "special",
+      "title": "Radd with spouse: husband keeps 1/2, uterines absorb the shortfall",
+      "deceasedGender": "F",
+      "heirs": [
+        {
+          "rel": "husband",
+          "count": 1
+        },
+        {
+          "rel": "maternal_sister",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "husband",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "rel": "maternal_sister",
+          "n": 1,
+          "d": 2
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M1",
+      "kind": "mflo",
+      "title": "MFLO ON: grandson represents predeceased son (17/24)",
+      "deceasedGender": "M",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 8
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "grandson",
+          "n": 17,
+          "d": 24
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M2",
+      "kind": "mflo",
+      "title": "MFLO ON: grandson + 2 granddaughters split the represented pot 2:1:1",
+      "deceasedGender": "M",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        },
+        {
+          "rel": "granddaughter",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 8
+        },
+        {
+          "rel": "mother",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "grandson",
+          "n": 17,
+          "d": 48
+        },
+        {
+          "rel": "granddaughter",
+          "n": 17,
+          "d": 48
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M3",
+      "kind": "mflo",
+      "title": "MFLO OFF: no representation — grandson blocked, radd to wife+mother",
+      "deceasedGender": "M",
+      "mfloS4": false,
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "mother",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "mother",
+          "n": 3,
+          "d": 4
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "grandson",
+          "reason": "excluded_no_mflo"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "kind": "mflo",
+      "title": "MFLO ON: father + grandson — grandson stands in for the son (1/6 + 5/6)",
+      "deceasedGender": "M",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "father",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "father",
+          "n": 1,
+          "d": 6
+        },
+        {
+          "rel": "grandson",
+          "n": 5,
+          "d": 6
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M5",
+      "kind": "mflo",
+      "title": "MFLO OFF: father + grandson — grandson blocked, father takes everything",
+      "deceasedGender": "M",
+      "mfloS4": false,
+      "heirs": [
+        {
+          "rel": "father",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "father",
+          "n": 1,
+          "d": 1
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "grandson",
+          "reason": "excluded_no_mflo"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "kind": "mflo",
+      "title": "MFLO ON: sole grandson inherits 1/1",
+      "deceasedGender": "M",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "grandson",
+          "n": 1,
+          "d": 1
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M7",
+      "kind": "mflo",
+      "title": "MFLO ON: wife + grandson + 2 granddaughters — pot split 2:1:1",
+      "deceasedGender": "M",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        },
+        {
+          "rel": "granddaughter",
+          "count": 2
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 8
+        },
+        {
+          "rel": "grandson",
+          "n": 7,
+          "d": 16
+        },
+        {
+          "rel": "granddaughter",
+          "n": 7,
+          "d": 16
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "M8",
+      "kind": "mflo",
+      "title": "MFLO OFF: wife + grandson — radd gives wife everything, grandson blocked",
+      "deceasedGender": "M",
+      "mfloS4": false,
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "wife",
+          "n": 1,
+          "d": 1
+        }
+      ],
+      "blocked": [
+        {
+          "rel": "grandson",
+          "reason": "excluded_no_mflo"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "kind": "mflo",
+      "title": "MFLO ON: husband + grandson — represented child puts husband on 1/4",
+      "deceasedGender": "F",
+      "mfloS4": true,
+      "heirs": [
+        {
+          "rel": "husband",
+          "count": 1
+        },
+        {
+          "rel": "grandson",
+          "count": 1
+        }
+      ],
+      "expected": [
+        {
+          "rel": "husband",
+          "n": 1,
+          "d": 4
+        },
+        {
+          "rel": "grandson",
+          "n": 3,
+          "d": 4
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "id": "W1",
+      "kind": "waterfall",
+      "title": "Acceptance demo: funeral 50k, debt 200k, wasiyyat attempt 40% of gross -> capped to the third",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 340000,
+        "wasiyyahConsent": true,
+        "wasiyyahToHeir": false
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 400000,
+        "net": 400000
+      },
+      "expectedWarnings": [
+        "wasiyyat_capped"
+      ],
+      "wasiyyahAppliedPkr": 200000
+    },
+    {
+      "id": "W2",
+      "kind": "waterfall",
+      "title": "Wasiyyat within the third: no cap",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 100000,
+        "wasiyyahConsent": true,
+        "wasiyyahToHeir": false
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 500000,
+        "net": 500000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 100000
+    },
+    {
+      "id": "W3",
+      "kind": "waterfall",
+      "title": "Wasiyyat exactly one third of residue (boundary, not capped)",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 200000,
+        "wasiyyahConsent": true,
+        "wasiyyahToHeir": false
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 400000,
+        "net": 400000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 200000
+    },
+    {
+      "id": "W4",
+      "kind": "waterfall",
+      "title": "Wasiyyat far above the third: floored cap",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 0,
+        "debtsPkr": 0,
+        "wasiyyahPkr": 400000,
+        "wasiyyahConsent": true,
+        "wasiyyahToHeir": false
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 850000,
+        "after_debts": 850000,
+        "wasiyyah": 566667,
+        "net": 566667
+      },
+      "expectedWarnings": [
+        "wasiyyat_capped"
+      ],
+      "wasiyyahAppliedPkr": 283333
+    },
+    {
+      "id": "W5",
+      "kind": "waterfall",
+      "title": "Wasiyyat to an heir without consent: flagged, never applied",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 100000,
+        "wasiyyahConsent": false,
+        "wasiyyahToHeir": true
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 600000,
+        "net": 600000
+      },
+      "expectedWarnings": [
+        "wasiyyat_heir_needs_consent"
+      ],
+      "wasiyyahAppliedPkr": 0
+    },
+    {
+      "id": "W6",
+      "kind": "waterfall",
+      "title": "Wasiyyat to a non-heir without consent: applies (consent only gates heirs)",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 100000,
+        "wasiyyahConsent": false,
+        "wasiyyahToHeir": false
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 500000,
+        "net": 500000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 100000
+    },
+    {
+      "id": "W7",
+      "kind": "waterfall",
+      "title": "Debts exceed the estate: floor at zero",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 100000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000
+      },
+      "expectedSteps": {
+        "estate": 100000,
+        "after_funeral": 50000,
+        "after_debts": 0,
+        "wasiyyah": 0,
+        "net": 0
+      },
+      "expectedWarnings": [
+        "debts_over_estate"
+      ],
+      "wasiyyahAppliedPkr": 0
+    },
+    {
+      "id": "W8",
+      "kind": "waterfall",
+      "title": "Funeral exceeds the estate: floor at zero",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 40000,
+      "estate": {
+        "funeralPkr": 50000
+      },
+      "expectedSteps": {
+        "estate": 40000,
+        "after_funeral": 0,
+        "after_debts": 0,
+        "wasiyyah": 0,
+        "net": 0
+      },
+      "expectedWarnings": [
+        "funeral_over_estate"
+      ],
+      "wasiyyahAppliedPkr": 0
+    },
+    {
+      "id": "W9",
+      "kind": "waterfall",
+      "title": "Plain estate: no deductions, net = gross",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {},
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 850000,
+        "after_debts": 850000,
+        "wasiyyah": 850000,
+        "net": 850000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 0
+    },
+    {
+      "id": "W10",
+      "kind": "waterfall",
+      "title": "Funeral + debts only",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 600000,
+        "net": 600000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 0
+    },
+    {
+      "id": "W11",
+      "kind": "waterfall",
+      "title": "Wasiyyat to an heir WITH consent: applies normally",
+      "deceasedGender": "M",
+      "heirs": [
+        {
+          "rel": "wife",
+          "count": 1
+        }
+      ],
+      "assetsPkr": 850000,
+      "estate": {
+        "funeralPkr": 50000,
+        "debtsPkr": 200000,
+        "wasiyyahPkr": 100000,
+        "wasiyyahConsent": true,
+        "wasiyyahToHeir": true
+      },
+      "expectedSteps": {
+        "estate": 850000,
+        "after_funeral": 800000,
+        "after_debts": 600000,
+        "wasiyyah": 500000,
+        "net": 500000
+      },
+      "expectedWarnings": [],
+      "wasiyyahAppliedPkr": 100000
+    }
+  ]
+}

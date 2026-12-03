@@ -208,7 +208,11 @@ const HIJAB_HIRMAN_RULES: HijabRule[] = [
  * result.blockedHeirs[0].blockedBy  // ['son']
  * ```
  */
-export function applyHijab(heirs: HeirInput[], flags: DerivedFlags): HijabResult {
+export function applyHijab(
+  heirs: HeirInput[],
+  flags: DerivedFlags,
+  policy?: { grandfatherMode?: 'LIKE_FATHER' | 'COMPETE_WITH_SIBLINGS' }
+): HijabResult {
   const trace: InheritanceTraceStep[] = [];
   const blockedHeirs: BlockedHeirInfo[] = [];
   const blockedTypes = new Set<HeirType>();
@@ -222,8 +226,36 @@ export function applyHijab(heirs: HeirInput[], flags: DerivedFlags): HijabResult
     value: `Checking ${heirs.length} heir types against ${HIJAB_HIRMAN_RULES.length} rules`,
   });
 
+  // LOCAL PATCH (MirasHaq 3 Dec 2026): Hanafi grandfather (LIKE_FATHER) —
+  // with no father present he behaves like the father and excludes siblings
+  // (full, paternal AND uterine), the classical basis of al-Akdariyya.
+  const rules =
+    policy?.grandfatherMode === 'LIKE_FATHER' &&
+    flags.HAS_FATHER === false &&
+    hasHeirType(heirs, HeirType.GRANDFATHER_PATERNAL) &&
+    flags.HAS_SIBLINGS_TOTAL > 0
+      ? [
+          ...HIJAB_HIRMAN_RULES,
+          {
+            id: 'E-LF',
+            description: 'Grandfather (Hanafi, LIKE_FATHER) excludes all siblings',
+            arabicTerm: 'الجد يحجب الإخوة (الحنفية)',
+            condition: (_f: DerivedFlags, _h: HeirInput[]) => true,
+            excludes: [
+              HeirType.BROTHER_FULL,
+              HeirType.BROTHER_PATERNAL,
+              HeirType.SISTER_FULL,
+              HeirType.SISTER_PATERNAL,
+              HeirType.BROTHER_UTERINE,
+              HeirType.SISTER_UTERINE
+            ],
+            excludedBy: [HeirType.GRANDFATHER_PATERNAL]
+          }
+        ]
+      : HIJAB_HIRMAN_RULES;
+
   // Apply each rule
-  for (const rule of HIJAB_HIRMAN_RULES) {
+  for (const rule of rules) {
     if (rule.condition(flags, heirs)) {
       for (const excludedType of rule.excludes) {
         if (!blockedTypes.has(excludedType) && hasHeirType(heirs, excludedType)) {

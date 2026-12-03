@@ -25,7 +25,7 @@
 | **FE** | Agent chat UX v2 (streaming-feel states, citation chips in chat, doc-template cards), i18n of all new strings | 3 Dec |
 | **PE** | `/api/agent` route (tools + retrieval + rate limit), statute index build step, $0 infra | 3 Dec |
 | **AE** | Tool-calling prompt (Gemini→Groq→offline), temperature 0 for legal answers, zod tool schemas, follow-up policy | 3 Dec |
-| **QA** | Agent trajectory tests (10 scenarios × en/ur), retrieval fixture tests, 36 vectors stay green | 4 Dec a.m. |
+| **QA** | Agent trajectory tests (10 scenarios × en/ur), retrieval fixture tests, 67 vectors stay green | 4 Dec a.m. |
 | **SL** | Prompt-injection fixtures on statute corpus (dataset text = untrusted), no-PII check on new logs | 3 Dec |
 | **DO** | Download + verify datasets (license, size, hash), HF/Zenodo/Kaggle fetch runbook, CI artifact | 2 Dec night |
 | **LC** | **Statute accuracy gate** on every new claim: Act X 2021 sections, PPC 498-A/498-C figures (secondary sources only so far → must verify against pakistancode/ombudsperson PDFs), doc-template review | 3–4 Dec |
