@@ -83,4 +83,8 @@ jobs:
           VERCEL_ORG_ID: team_xb9ef6KgX922GaTKCNOSkMtC
           VERCEL_PROJECT_ID: prj_P459qUooq0sbYLTeR88C8JuWyXuJ
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx -y vercel@latest deploy --yes --token "$VERCEL_TOKEN"
+        # The committed .vercel link makes non-prod deploys fail with
+        # "Could not retrieve Project Settings" — env IDs link it instead.
+        run: |
+          rm -rf .vercel
+          npx -y vercel@latest deploy --yes --token "$VERCEL_TOKEN"
