@@ -158,6 +158,39 @@ export function DraftsStudio({ templates }: { templates: DraftTemplate[] }) {
   }, [templates]);
 
   const hasCase = !!stored;
+  // Phase 6.5B — gallery meta lines. Everything below is read from the template
+  // pack itself; when a field is genuinely absent we say "fill before filing".
+  const galLang = (lang === 'ur' ? 'ur' : 'en') as 'en' | 'ur';
+  const triText = (v: { en?: string; ur?: string } | null | undefined): string | null => {
+    if (!v) return null;
+    const t = (galLang === 'ur' ? v.ur : v.en) || v.en || v.ur || '';
+    return t.trim() ? t : null;
+  };
+  const firstSentence = (t: string, max = 110) => {
+    const cut = t.split(/(?<=[.!؟])\s/)[0] ?? t;
+    return cut.length > max ? `${cut.slice(0, max).trimEnd()}…` : cut;
+  };
+  const feeOf = (x: DraftTemplate): string | null => {
+    const note = triText(x.fee_note as { en?: string; ur?: string } | null);
+    if (note) return firstSentence(note, 120);
+    // The ombudsperson pack has no fee_note; its process note states it is free.
+    const p = triText(x.process_note as { en?: string; ur?: string } | null);
+    if (p && /\bfree\b|no fee|no court fee/i.test(p)) return firstSentence(p, 120);
+    return null;
+  };
+  const timeOf = (x: DraftTemplate): string | null => {
+    const p = triText(x.process_note as { en?: string; ur?: string } | null);
+    if (!p) return null;
+    // Prefer a sentence that actually carries a day/week/month figure.
+    const parts = p.split(/(?<=[.۔])\s+/);
+    const withTime = parts.find((s) => /\d+\s*(day|days|week|weeks|month|months|din|haft|mahin|دن|ہفت|ماہ)/i.test(s));
+    return withTime ? firstSentence(withTime, 130) : null;
+  };
+  const tplWho = (x: DraftTemplate): string => {
+    const who = d.galWhoValue.replace('{n}', String(x.required_slots.length));
+    return who;
+  };
+
   const slotReport = useMemo(() => {
     if (!tpl || !stored) return null;
     return tpl.required_slots.map((s) => {
@@ -287,14 +320,34 @@ export function DraftsStudio({ templates }: { templates: DraftTemplate[] }) {
                       <span className="shrink-0 rounded-full border border-[#0f4c46]/30 bg-[#e6f2f1] px-2 py-0.5 text-[9px] font-bold text-[#0f4c46]">v{x.version}</span>
                     </div>
                     <p className="mt-1 text-[11px] text-[color:var(--ink-3)]">{x.title_ur}</p>
-                    <p className="mt-2 text-[11px] leading-snug text-[color:var(--ink-2)]">{x.authority}</p>
-                    <ul className="mt-2 flex flex-wrap gap-1">
-                      {x.statute_refs.slice(0, 3).map((r) => (
-                        <li key={r} className="rounded bg-[#f3f0ea] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--ink-2)]">{r.length > 46 ? `${r.slice(0, 46)}…` : r}</li>
+
+                    {/* Phase 6.5B gallery: who needs this · what you get · office · fee · time.
+                        A field the pack does not state renders as an explicit
+                        "fill before filing" note — never invented, never blank. */}
+                    <dl className="mt-2.5 grid grid-cols-1 gap-1.5 text-[10.5px] leading-snug" data-testid={`tpl-meta-${x.id}`}>
+                      {([
+                        [d.galWho, x.required_slots.length ? tplWho(x) : null],
+                        [d.galWhat, d.galWhatValue.replace('{n}', String(x.attachments.length))],
+                        [d.galOffice, x.authority],
+                        [d.galFee, feeOf(x)],
+                        [d.galTime, timeOf(x)]
+                      ] as [string, string | null][]).map(([label, value]) => (
+                        <div key={label} className="flex gap-1.5">
+                          <dt className="w-[74px] shrink-0 font-bold text-[color:var(--ink-3)]">{label}</dt>
+                          <dd className={value ? 'text-[color:var(--ink-2)]' : 'font-semibold text-[#a8651a]'}>
+                            {value ?? d.galFill}
+                          </dd>
+                        </div>
                       ))}
-                      {x.statute_refs.length > 3 && <li className="text-[9px] text-[color:var(--ink-3)]">+{x.statute_refs.length - 3}</li>}
+                    </dl>
+
+                    <ul className="mt-2 flex flex-wrap gap-1">
+                      {x.statute_refs.slice(0, 2).map((r) => (
+                        <li key={r} className="rounded bg-[#f3f0ea] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--ink-2)]">{r.length > 40 ? `${r.slice(0, 40)}…` : r}</li>
+                      ))}
+                      {x.statute_refs.length > 2 && <li className="text-[9px] text-[color:var(--ink-3)]">+{x.statute_refs.length - 2}</li>}
                     </ul>
-                    <div className="mt-2 text-[10px] text-[color:var(--ink-3)]">
+                    <div className="mt-1.5 text-[9.5px] text-[color:var(--ink-3)]">
                       {x.sources.map((s) => s.id).join(' · ')}
                     </div>
                     <button

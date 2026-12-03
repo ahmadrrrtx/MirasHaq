@@ -30,6 +30,7 @@ export function AgentShell({
       <header className="no-print z-30 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[color:var(--line)] bg-white px-3 py-2 sm:px-4">
         <Link
           href={backHref}
+          aria-label={t.ws.back}
           className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] px-2.5 py-1 text-xs font-semibold text-[color:var(--brand-navy)] transition hover:border-[#0f4c46] hover:bg-[color:var(--brand-paper)]"
         >
           <IconArrowLeft width={13} height={13} />

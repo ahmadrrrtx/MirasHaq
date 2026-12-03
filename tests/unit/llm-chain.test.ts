@@ -2,6 +2,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parseWithChain, __resetBreaker, EXTRACTION_PROMPT } from '@/lib/llm/chain';
 
+const GROQ_OK = {
+  choices: [{ message: { content: '{"marhum":{"gender":"M"},"heirs":[],"jurisdiction":"PUNJAB"}' } }]
+};
+
 const GEMINI_OK = {
   candidates: [{ content: { parts: [{ text: '{"marhum":{"gender":"M"},"heirs":[],"jurisdiction":"PUNJAB"}' }] } }]
 };
@@ -16,23 +20,36 @@ describe('LLM chain (mocked)', () => {
     vi.unstubAllGlobals();
   });
 
-  it('gemini success → provider gemini, parsed graph', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(GEMINI_OK), { status: 200 })));
+  // Phase 6.5B: Groq leads, Gemini is the fallback (the Gemini credential is free
+  // tier and 429s through most of the day). The order stays configurable.
+  it('both providers up → groq answers first (default order)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(GROQ_OK), { status: 200 })));
     const r = await parseWithChain({ rawTranscript: 'ek biwi, do bete', locale: 'roman' });
-    expect(r.provider).toBe('gemini');
+    expect(r.provider).toBe('groq');
     expect(r.graph).toBeTruthy();
   });
 
-  it('gemini down → falls to groq', async () => {
+  it('groq down → falls back to gemini', async () => {
     let call = 0;
     vi.stubGlobal('fetch', vi.fn(async () => {
       call += 1;
       if (call === 1) return new Response('busy', { status: 503 });
-      return new Response(JSON.stringify({ choices: [{ message: { content: '{"marhum":{"gender":"F"},"heirs":[],"jurisdiction":"PUNJAB"}' } }] }), { status: 200 });
+      return new Response(JSON.stringify(GEMINI_OK), { status: 200 });
     }));
     const r = await parseWithChain({ rawTranscript: 'shohar aur walida', locale: 'roman' });
-    expect(r.provider).toBe('groq');
+    expect(r.provider).toBe('gemini');
     expect(r.graph).toBeTruthy();
+  });
+
+  it('LLM_PROVIDER_ORDER can restore gemini first without a deploy', async () => {
+    process.env.LLM_PROVIDER_ORDER = 'gemini,groq';
+    try {
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(GEMINI_OK), { status: 200 })));
+      const r = await parseWithChain({ rawTranscript: 'ek biwi, do bete', locale: 'roman' });
+      expect(r.provider).toBe('gemini');
+    } finally {
+      delete process.env.LLM_PROVIDER_ORDER;
+    }
   });
 
   it('all providers fail → offline terminal with null graph (never fabricated)', async () => {
