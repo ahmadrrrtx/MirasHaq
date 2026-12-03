@@ -87,4 +87,4 @@ jobs:
         # "Could not retrieve Project Settings" — env IDs link it instead.
         run: |
           rm -rf .vercel
-          npx -y vercel@latest deploy --yes --token "$VERCEL_TOKEN"
+          npx -y vercel@latest deploy --yes --token "$VERCEL_TOKEN" --debug
