@@ -3,7 +3,15 @@
 // Needs:  NEXT_PUBLIC_FIREBASE_API_KEY + NEXT_PUBLIC_FIREBASE_PROJECT_ID (or GCP_PROJECT_ID)
 //         in .env.local, and firestore.rules deployed (content writes allowed for seed stamp).
 // Writes: content/{sources,guides,templates,laws} = { items, updatedAt, seededBy }.
-import 'dotenv/config';
+import { readFileSync, existsSync } from 'node:fs';
+// Load .env.local (symlink to the secrets file) without adding a dotenv dependency:
+for (const p of ['.env.local', '.env']) {
+  if (!existsSync(p)) continue;
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2];
+  }
+}
 import { initializeApp } from 'firebase/app';
 import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
@@ -42,8 +50,22 @@ async function main() {
     laws
   };
 
+  // Firestore rejects `undefined` — strip it recursively (JSON-shaped data only):
+  const clean = (v: unknown): unknown => {
+    if (v === undefined) return null;
+    if (Array.isArray(v)) return v.map(clean);
+    if (v && typeof v === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
+        if (val !== undefined) out[k] = clean(val);
+      }
+      return out;
+    }
+    return v;
+  };
+
   for (const [name, items] of Object.entries(payload)) {
-    await setDoc(doc(db, 'content', name), { items, updatedAt, seededBy: stampedBy });
+    await setDoc(doc(db, 'content', name), clean({ items, updatedAt, seededBy: stampedBy }));
     console.log(`seeded content/${name}: ${items.length} items`);
   }
   console.log('DONE', { projectId, updatedAt });
