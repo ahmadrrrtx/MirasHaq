@@ -50,3 +50,9 @@ html[lang='ur'] body { font-family: 'Noto Sans Arabic', ui-sans-serif, system-ui
 html[lang='ur'] h1, html[lang='ur'] h2, html[lang='ur'] h3 { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2; }
 html[lang='ur'] .nastaliq, html[lang='ur'] .font-semibold, html[lang='ur'] .font-medium { font-family: 'Noto Sans Arabic', sans-serif; }
 html[lang='ur'] h1.nastaliq, html[lang='ur'] h2.nastaliq, html[lang='ur'] .nastaliq.font-semibold { font-family: 'Noto Nastaliq Urdu', serif; }
+
+/* Phase 2 — push-to-talk waveform pulse (voice-mic listening state) */
+@keyframes mh-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}

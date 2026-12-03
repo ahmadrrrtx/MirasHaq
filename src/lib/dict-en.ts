@@ -284,7 +284,22 @@ export const en = {
     micNoSpeech: 'Couldn’t hear anything — speak and try again.',
     micNetwork: 'Network problem — check your internet, or type instead.',
     micUnsupported: 'This browser has no mic support — try Chrome or Edge, or use a file / typing.',
-    micGeneric: 'Mic problem — try a file or typing.'
+    micGeneric: 'Mic problem — try a file or typing.',
+    voiceStart: 'Start voice input (push to talk)',
+    voiceStop: 'Stop recording',
+    voiceReady: 'Transcript added — edit it below, then press send.',
+    voiceOffline: 'You’re offline — voice needs a connection. Type instead.',
+    voiceNoRecorder: 'This browser can’t record audio — type instead.',
+    voiceNoMic: 'No microphone found — check your device, or type instead.',
+    voicePerm: 'Mic permission blocked — allow the microphone (lock icon in the address bar), or type instead.',
+    voiceEmpty: 'Couldn’t hear anything — speak again, or type instead.',
+    voiceTooLarge: 'Recording too long — keep it under 60 seconds, or type instead.',
+    voiceTimeout: 'Transcription timed out — try again, or type instead.',
+    voiceFail: 'Voice transcription failed — try again, or type instead.',
+    voiceGeneric: 'Mic problem — try again, or type instead.',
+    voiceLang: 'Voice language',
+    voiceAuto: 'Auto',
+    voiceWebSpeech: 'Live dictation (browser)'
   },
   hisse: {
     kicker: 'PROPERTY ACTION AGENT',

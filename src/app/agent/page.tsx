@@ -13,6 +13,7 @@ import { Shell } from '@/components/shell';
 import { useLang } from '@/components/lang';
 import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu } from '@/components/icons';
 import { DocCard } from '@/components/doc-card';
+import { VoiceMic } from '@/components/voice-mic';
 import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
 import { REL_LABELS } from '@/lib/labels';
 import type { HeirGraph } from '@/engine/types';
@@ -82,6 +83,7 @@ export default function AgentPage() {
   const [sideOpen, setSideOpen] = useState(false);
   const [atBottom, setAtBottom] = useState(true);
   const [micOk, setMicOk] = useState(true);
+  const [voiceLang, setVoiceLang] = useState<'auto' | 'ur' | 'roman' | 'en'>('auto');
   const atBottomRef = useRef(true);
   const firstUserRef = useRef('');
 
@@ -818,6 +820,19 @@ export default function AgentPage() {
             {modeBtn('deep', <IconLens width={13} height={13} />, t.agent.modeDeep, t.agent.modeDeepTip)}
             {modeBtn('research', <IconBook width={13} height={13} />, t.agent.modeResearch, t.agent.modeResearchTip)}
             <span className="hidden text-[10px] text-[color:var(--ink-3)] sm:inline">— {modeTip}</span>
+            <select
+              value={voiceLang}
+              onChange={(e) => setVoiceLang(e.target.value as 'auto' | 'ur' | 'roman' | 'en')}
+              aria-label={t.agent.voiceLang}
+              title={t.agent.voiceLang}
+              data-testid="voice-lang"
+              className="ms-auto rounded-md border border-[color:var(--line)] bg-white px-1.5 py-1 text-[10px] text-[color:var(--ink-2)]"
+            >
+              <option value="auto">{t.agent.voiceAuto}</option>
+              <option value="ur">اردو</option>
+              <option value="roman">Roman</option>
+              <option value="en">English</option>
+            </select>
             {pending.map((p, i) => (
               <span key={`${p.name}-${i}`} className="ms-auto inline-flex items-center gap-1 rounded-full border border-[color:var(--line)] bg-white px-2 py-0.5 text-[11px]">
                 <IconClip width={11} height={11} /> {p.name.slice(0, 22)}
@@ -864,21 +879,31 @@ export default function AgentPage() {
               placeholder={t.agent.placeholder}
               className="max-h-40 min-h-[2.5rem] flex-1 resize-none bg-transparent px-1 py-2 text-sm text-[color:var(--ink)] placeholder:text-[color:var(--ink-3)] focus:outline-none"
             />
-            <button
-              type="button"
-              onClick={toggleMic}
-              aria-label={listening ? t.agent.stopGen : t.agent.micGeneric}
-              title={micOk ? t.agent.micGeneric : t.agent.micUnsupported}
-              aria-pressed={listening}
-              className={`rounded-full p-2.5 transition ${listening ? 'bg-red-50 text-red-600' : 'text-gray-500 hover:bg-gray-100 hover:text-[#0f4c46]'}`}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" y1="19" x2="12" y2="23" />
-                <line x1="8" y1="23" x2="16" y2="23" />
-              </svg>
-            </button>
+            {/* Phase 2 primary: push-to-talk recorder → /api/transcribe (transcript lands editable) */}
+            <VoiceMic
+              langHint={voiceLang}
+              onTranscript={(text) => setInput((v) => (v ? `${v} ${text}` : text))}
+              onNotice={setNotice}
+            />
+            {/* Optional enhancement only: Web Speech live dictation, feature-detected */}
+            {micOk && (
+              <button
+                type="button"
+                onClick={toggleMic}
+                aria-label={listening ? t.agent.stopGen : t.agent.voiceWebSpeech}
+                title={t.agent.voiceWebSpeech}
+                aria-pressed={listening}
+                data-testid="webspeech-mic"
+                className={`rounded-full p-2 transition ${listening ? 'bg-red-50 text-red-600' : 'text-gray-400 hover:bg-gray-100 hover:text-[#0f4c46]'}`}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+            )}
             {busy ? (
               <button
                 type="button"
