@@ -430,7 +430,42 @@ const roman: Dict = {
       review: 'Review'
     }
   },
-  navAria: { main: 'Main', breadcrumb: 'Breadcrumb' }
+  navAria: { main: 'Main', breadcrumb: 'Breadcrumb' },
+  drafts: {
+    title: 'Drafts Studio',
+    sub: 'Tumhare case se bhare template — shares engine se, kabhi invented nahi.',
+    galleryTitle: '1. Template chuno',
+    pick: 'Yeh template istemal karo',
+    required: '2. Zaroori facts',
+    fromCase: 'Tumhare case se pehle se bhara hua',
+    missing: 'Case se missing',
+    noCase: 'Is device par koi case nahi — demo case load karo ya agent se shuru karo.',
+    loadDemo: 'Demo case load karo',
+    gateTitle: 'Drafting se pehle facts confirm karo',
+    gateLabel: 'Main tasdeeq karta hoon ke yeh facts durust hain',
+    gateHint: 'Drafting ke liye tick karo.',
+    generate: 'Draft tayar karo',
+    previewTitle: '3. Preview',
+    showEn: 'English',
+    showUr: 'اردو',
+    fillIns: 'Filing se pehle {n} khane bharne hain',
+    checklistTitle: 'Tasdeeqi checklist',
+    checklistSub: 'Download aur print ke liye har line tick karo.',
+    cl1: 'Naam CNIC se bilkul match karte hain',
+    cl2: 'Tareekhein durust hain',
+    cl3: 'Mal ki tafseel durust hai',
+    cl4: 'Tamam attachments list mein hain',
+    cl5: 'Taleemi draft — filing se pehle verify karo',
+    printCta: 'Print / PDF save karo (A4)',
+    downloadCta: 'Download .txt',
+    close: 'Band karo',
+    verified: 'Verified — download khula',
+    saved: 'Agent drafts mein save ho gaya',
+    askAgent: 'Agent se draft banwane ki darkhwast',
+    disclaimer: 'Taleemi draft — filing se pehle verify karo. Qanooni mashwara nahi.',
+    pageOf: 'Page {n} of {m}',
+    backAgent: 'Agent par wapas'
+  },
 };
 
 export type Dict = typeof en;
@@ -862,7 +897,42 @@ const ur: Dict = {
       review: 'جائزہ'
     }
   },
-  navAria: { main: 'مرکزی', breadcrumb: 'راستہ نمائی' }
+  navAria: { main: 'مرکزی', breadcrumb: 'راستہ نمائی' },
+  drafts: {
+    title: 'ڈرافٹ اسٹوڈیو',
+    sub: 'آپ کے کیس سے بھرے ٹیمپلیٹ — حصے انجن سے، کبھی اختراع نہیں۔',
+    galleryTitle: '1. ٹیمپلیٹ چنیں',
+    pick: 'یہ ٹیمپلیٹ استعمال کریں',
+    required: '2. لازمی حقائق',
+    fromCase: 'آپ کے کیس سے پہلے سے بھرا ہوا',
+    missing: 'کیس سے غائب',
+    noCase: 'اس ڈیوائس پر کوئی کیس نہیں — ڈیمو کیس لوڈ کریں یا ایجنٹ میں شروع کریں۔',
+    loadDemo: 'ڈیمو کیس لوڈ کریں',
+    gateTitle: 'ڈرافٹنگ سے پہلے حقائق کی تصدیق',
+    gateLabel: 'میں تصدیق کرتا/کرتی ہوں کہ یہ حقائق درست ہیں',
+    gateHint: 'فعال کرنے کے لیے ٹک چیک کریں۔',
+    generate: 'مسودہ تیار کریں',
+    previewTitle: '3. پیش نظارہ',
+    showEn: 'English',
+    showUr: 'اردو',
+    fillIns: 'فائلنگ سے پہلے {n} خانے بھرنے ہیں',
+    checklistTitle: 'تصدیقی چیک لسٹ',
+    checklistSub: 'ڈاؤن لوڈ اور پرنٹ کے لیے ہر سطر چیک کریں۔',
+    cl1: 'نام CNIC سے بالکل مطابق ہیں',
+    cl2: 'تاریخیں درست ہیں',
+    cl3: 'املاک کی تفصیل درست ہے',
+    cl4: 'تمام منسلکات فہرست میں ہیں',
+    cl5: 'تعلیمی مسودہ — فائلنگ سے پہلے تصدیق کریں',
+    printCta: 'پرنٹ / PDF محفوظ کریں (A4)',
+    downloadCta: 'ڈاؤن لوڈ .txt',
+    close: 'بند کریں',
+    verified: 'تصدیق شدہ — ڈاؤن لوڈ کھلا',
+    saved: 'ایجنٹ ڈرافٹس میں محفوظ',
+    askAgent: 'ایجنٹ سے ڈرافٹ بنوانے کی درخواست',
+    disclaimer: 'تعلیمی مسودہ — فائلنگ سے پہلے تصدیق کریں۔ قانونی مشورہ نہیں۔',
+    pageOf: 'صفحہ {n} از {m}',
+    backAgent: 'ایجنٹ پر واپس'
+  },
 };
 
 export const DICT: Record<Lang, Dict> = { en, ur, roman };

@@ -14,10 +14,11 @@ import { Workspace, type WsTab } from '@/components/workspace';
 import { ToolCard, type ToolCall } from '@/components/tool-card';
 import { StepTracker, DEEP_STEPS, RESEARCH_STEPS } from '@/components/step-tracker';
 import { useLang } from '@/components/lang';
-import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose } from '@/components/icons';
+import { IconBolt, IconLens, IconBook, IconClip, IconRefresh, IconSpark, IconDown, IconMenu, IconWarn, IconEngine, IconClose, IconDraft } from '@/components/icons';
 import { DocCard } from '@/components/doc-card';
 import { VoiceMic } from '@/components/voice-mic';
 import { loadArtifacts, addArtifact, removeArtifact, loadThreads, pushThread, type Artifact, type Thread } from '@/lib/artifacts';
+import { saveCase } from '@/lib/case-store';
 import { REL_LABELS } from '@/lib/labels';
 import type { HeirGraph, ReportOutput } from '@/engine/types';
 import { computeShares, ENGINE_VERSION } from '@/engine/faraid';
@@ -97,6 +98,11 @@ export default function AgentPage() {
   const [wsOpen, setWsOpen] = useState(false);       // mobile bottom sheet
   const [wsTab, setWsTab] = useState<WsTab>('case');
   const [factsState, setFactsState] = useState<CaseFacts>(EMPTY_FACTS);
+  // Phase-4: the case travels to /drafts through localStorage (on-device only).
+  // Skip the empty initial state so opening /agent never wipes an existing case.
+  useEffect(() => {
+    if (factsState.heirs.length > 0 || lastGraph) saveCase(factsState, lastGraph);
+  }, [factsState, lastGraph]);
   const [confirmed, setConfirmed] = useState(false);
   const [sharesOut, setSharesOut] = useState<ReportOutput | null>(null);
   const [engineTool, setEngineTool] = useState<ToolCall | null>(null);
@@ -789,6 +795,14 @@ export default function AgentPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#0f4c46] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#0b3b36]"
                 >
                   <IconEngine width={15} height={15} /> {t.ws.demoBtn}
+                </button>
+                <button
+                  type="button"
+                  data-testid="ask-draft"
+                  onClick={() => router.push('/drafts')}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0f4c46]/40 px-5 py-2.5 text-sm font-semibold text-[color:var(--brand-navy)] transition hover:bg-white"
+                >
+                  <IconDraft width={15} height={15} /> {t.drafts.askAgent}
                 </button>
                 <Link
                   href="/laws"

@@ -1,0 +1,1050 @@
+{
+  "_meta": {
+    "builtAt": "2026-12-03",
+    "disclaimer": "Educational drafts generated from case facts by a deterministic renderer — not legal advice, not filed documents. Verify every fact and the current official format before filing. Fractions come only from the MirasHaq faraid engine; the renderer never invents a fact (R4)."
+  },
+  "templates": [
+    {
+      "id": "nadra-sc-loa-pack",
+      "title_en": "NADRA Succession Certificate / Letter of Administration — Application Pack",
+      "title_ur": "NADRA جاناث سرٹیفکیٹ / لیٹر آف اڈمنسٹریشن — درخواست پیک",
+      "authority": "NADRA Succession Facilitation Unit (Punjab / ICT / KPK; Sindh & Balochistan through counsel only)",
+      "statute_refs": [
+        "Letters of Administration and Succession Certificates Act, 2020 (Act IX of 2021, as amended 2025)",
+        "NADRA Ordinance, 2000 — s.30 (false information)"
+      ],
+      "required_slots": [
+        "death_date",
+        "heirs",
+        "asset_types",
+        "asset_values",
+        "documents_held"
+      ],
+      "body_blocks": [
+        {
+          "type": "h1",
+          "en": "Application for Succession Certificate / Letter of Administration",
+          "ur": "جاناث سرٹیفکیٹ / لیٹر آف اڈمنسٹریشن کے لیے درخواست"
+        },
+        {
+          "type": "meta",
+          "which": "statutes"
+        },
+        {
+          "type": "p",
+          "en": "To: Officer-in-Charge, NADRA Succession Facilitation Unit, {{deceased.province}}. Application for issuance of a Succession Certificate and/or Letter of Administration in respect of the estate of {{deceased.name}}, who died on {{deceased.death_date}}.",
+          "ur": "محترم: افسر انچارج، NADRA سکسیشن فسیلیٹیشن یونٹ، {{deceased.province}}۔ ادارے میں {{deceased.name}} کے اثاثے (وفات: {{deceased.death_date}}) کے حصول کے لیے جاناث سرٹیفکیٹ اور/یا لیٹر آف اڈمنسٹریشن جاری کرنے کی درخواست۔"
+        },
+        {
+          "type": "h3",
+          "en": "Particulars of the deceased",
+          "ur": "مرحوم کی تفصیلات"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "k": {
+                "en": "Name",
+                "ur": "نام"
+              },
+              "v_en": "{{deceased.name}}",
+              "v_ur": "{{deceased.name}}"
+            },
+            {
+              "k": {
+                "en": "Date of death",
+                "ur": "وفات کی تاریخ"
+              },
+              "v_en": "{{deceased.death_date}}",
+              "v_ur": "{{deceased.death_date}}"
+            },
+            {
+              "k": {
+                "en": "Province",
+                "ur": "صوبہ"
+              },
+              "v_en": "{{deceased.province}}",
+              "v_ur": "{{deceased.province}}"
+            },
+            {
+              "k": {
+                "en": "Sect",
+                "ur": "مذہب"
+              },
+              "v_en": "{{deceased.sect}}",
+              "v_ur": "{{deceased.sect}}"
+            },
+            {
+              "k": {
+                "en": "Marhum CNIC",
+                "ur": "مرحوم کا CNIC"
+              },
+              "v_en": "{{deceased.cnic}}",
+              "v_ur": "{{deceased.cnic}}"
+            },
+            {
+              "k": {
+                "en": "Heirs",
+                "ur": "ورثہ"
+              },
+              "v_en": "{{heirs.names}}",
+              "v_ur": "{{heirs.names_ur}}"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "en": "Schedule of Heirs — shares computed by the deterministic engine",
+          "ur": "فہرست ورثہ — حصے یقینی انجن سے"
+        },
+        {
+          "type": "heirs_schedule"
+        },
+        {
+          "type": "h2",
+          "en": "Schedule of Property",
+          "ur": "فہرست املاک"
+        },
+        {
+          "type": "property_schedule"
+        },
+        {
+          "type": "p",
+          "en": "Cadastral / title details: {{property.cadastral}}",
+          "ur": "خیوٹ / عنوانی تفصیلات: {{property.cadastral}}"
+        },
+        {
+          "type": "pagebreak"
+        },
+        {
+          "type": "h2",
+          "en": "Schedule-I — Letter of Authorisation (typed; handwritten letters are not accepted)",
+          "ur": "Schedule-I — اختیارنامہ (ٹائپڈ؛ ہاتھ سے لکھے خط قبول نہیں)"
+        },
+        {
+          "type": "p",
+          "en": "We, the undersigned heirs of {{deceased.name}} (heirs: {{heirs.names}}), hereby authorise the bearer of this typed letter to act on our behalf before NADRA and related authorities for obtaining the Succession Certificate / Letter of Administration for the estate described above. One applicant heir will appear in person with biometrics (Punjab / ICT / KPK); for Sindh & Balochistan the application proceeds through counsel.",
+          "ur": "ہم، {{deceased.name}} کے ذیل دستخط والے ورثہ (ورثہ: {{heirs.names_ur}})، اس ٹائپڈ خط کے حامل کو مذکورہ اثاثے کے جاناث سرٹیفکیٹ / لیٹر آف اڈمنسٹریشن کے حصول کے لیے NADRA اور متعلقہ ادارات میں ہماری جانب سے کارروائی کرنے کا اختیار دیتے ہیں۔ ایک درخواست دینے والا وارث حضوری اور بائیو میٹرکس کے ساتھ حاضر ہوگا (پنجاب / ICT / KPK)؛ سندھ اور بلوچستان کے لیے وکیل کے ذریعے درخواست۔"
+        },
+        {
+          "type": "fill",
+          "token": "attestation.oath"
+        },
+        {
+          "type": "h2",
+          "en": "Document checklist (required)",
+          "ur": "دستاویز فہرست (لازمی)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            {
+              "en": "Death certificate — {{doc.death_cert}}",
+              "ur": "وفات کا سرٹیفکیٹ — {{doc.death_cert}}"
+            },
+            {
+              "en": "Marhum CNIC cancellation certificate — {{doc.cnic_cancellation}}",
+              "ur": "مرحوم کے CNIC منسوخی کا سرٹیفکیٹ — {{doc.cnic_cancellation}}"
+            },
+            {
+              "en": "FRC (Family Registration Certificate) — {{doc.frc}}",
+              "ur": "FRC (فیملی رجسٹریشن سرٹیفکیٹ) — {{doc.frc}}"
+            },
+            {
+              "en": "Heirs list with CNICs — {{heir.cnic}}",
+              "ur": "CNICs کے ساتھ ورثہ کی فہرست — {{heir.cnic}}"
+            },
+            {
+              "en": "Property details — {{assets.list}}",
+              "ur": "املاک کی تفصیل — {{assets.list}}"
+            },
+            {
+              "en": "Attested typed Schedule-I authorisation — see above; {{attestation.oath}}",
+              "ur": "تصدیق شدہ ٹائپڈ Schedule-I اختیارنامہ — اوپر دیکھیں؛ {{attestation.oath}}"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Fee (statutory)",
+          "ur": "فیس (قانونی)"
+        },
+        {
+          "type": "meta",
+          "which": "fee"
+        },
+        {
+          "type": "h3",
+          "en": "Process",
+          "ur": "طریکہ کار"
+        },
+        {
+          "type": "meta",
+          "which": "process"
+        },
+        {
+          "type": "h3",
+          "en": "Warnings",
+          "ur": "تنبیہات"
+        },
+        {
+          "type": "meta",
+          "which": "warnings"
+        },
+        {
+          "type": "h3",
+          "en": "Verification",
+          "ur": "تصدیق"
+        },
+        {
+          "type": "p",
+          "en": "I/we verify that the particulars above are true and nothing material has been concealed.",
+          "ur": "میں/ہم تصدیق کرتے ہیں کہ اوپر کی تفصیلات سچی ہیں اور کوئی اہم بات چھپائی نہیں گئی۔"
+        },
+        {
+          "type": "sig",
+          "lines": [
+            {
+              "en": "Signature of applicant heir: ______________________  Date: {{generated.date}}",
+              "ur": "درخواست دینے والے وارث کے دستخط: ______________________  تاریخ: {{generated.date}}"
+            },
+            {
+              "en": "{{attestation.oath}}",
+              "ur": "{{attestation.oath}}"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Sources (Phase-0 verified)",
+          "ur": "ماخذ (Phase-0 تصدیق شدہ)"
+        },
+        {
+          "type": "meta",
+          "which": "sources"
+        }
+      ],
+      "attachments": [
+        {
+          "en": "Death certificate (copy)",
+          "ur": "وفات کا سرٹیفکیٹ (کاپی)"
+        },
+        {
+          "en": "Marhum CNIC cancellation certificate",
+          "ur": "مرحوم کے CNIC منسوخی کا سرٹیفکیٹ"
+        },
+        {
+          "en": "FRC (Family Registration Certificate)",
+          "ur": "FRC (فیملی رجسٹریشن سرٹیفکیٹ)"
+        },
+        {
+          "en": "Heir list with CNIC copies",
+          "ur": "CNIC کاپیوں کے ساتھ ورثہ کی فہرست"
+        },
+        {
+          "en": "Property details (fard / registry / mutation record)",
+          "ur": "املاک کی تفصیل (فرد / رجسٹری / تبدیلی ریکارڈ)"
+        },
+        {
+          "en": "Attested typed Schedule-I letter of authorisation",
+          "ur": "تصدیق شدہ ٹائپڈ Schedule-I اختیارنامہ"
+        }
+      ],
+      "fee_note": {
+        "en": "Statutory fee: Rs 20,000 if assets ≥ Rs 100,000 (+ Rs 2,000 where applicable); Rs 10,000 if assets are below Rs 100,000. Duplicate: Rs 5,000. [src-act2020-nadra · fetched 2026-11-27]",
+        "ur": "قانونی فیس: اگر اثاثے Rs 100,000 سے زیادہ تو Rs 20,000 (+ Rs 2,000 جہاں لاگو)؛ اگر Rs 100,000 سے کم تو Rs 10,000۔ نقل: Rs 5,000۔ [src-act2020-nadra · fetched 2026-11-27]"
+      },
+      "process_note": {
+        "en": "Uncontested, all heirs adult: apply at a NADRA Succession Facilitation Unit. One heir appears in person with biometrics (Punjab/ICT/KP; Sindh & Balochistan through counsel only). Public notice: portal + 1 English + 1 Urdu daily; 14 days to object; issuance ~14 days after publication. [src-nadra-succession · fetched 2026-12-02; src-pakera-succession · fetched 2026-12-02]",
+        "ur": "کوئی تنازعہ نہیں اور تمام ورثہ بالغ: NADRA سکسیشن فسیلیٹیشن یونٹ میں درخواست۔ ایک وارث حضوری + بائیو میٹرکس کے ساتھ (پنجاب/ICT/KP؛ سندھ اور بلوچستان صرف وکیل کے ذریعے)۔ عوامی اعلان: پورٹل + 1 انگریزی + 1 اردو اخبار؛ اعتراض کے 14 دن؛ اشاعہ کے تقریباً 14 دن بعد جاری۔ [src-nadra-succession · fetched 2026-12-02; src-pakera-succession · fetched 2026-12-02]"
+      },
+      "warnings": [
+        {
+          "en": "False information is punishable under NADRA Ordinance s.30.",
+          "ur": "غلط معلومات NADRA آرڈیننس s.30 کے تحت سزا کے قابل ہیں۔",
+          "sourceId": "src-nadra-succession"
+        },
+        {
+          "en": "Schedule-I must be typed and attested by an Oath Commissioner — handwritten letters are not accepted.",
+          "ur": "Schedule-I ٹائپڈ اور Oath Commissioner سے تصدیق شدہ ہونا چاہیے — ہاتھ سے لکھے خط قبول نہیں۔",
+          "sourceId": "src-pakera-succession"
+        },
+        {
+          "en": "Sindh & Balochistan: succession applications proceed through counsel, not in person.",
+          "ur": "سندھ اور بلوچستان: جاناث کی درخواستیں وکیل کے ذریعے، حضوری نہیں۔",
+          "sourceId": "src-nadra-succession"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-nadra-succession",
+          "title": "NADRA (official) — Succession Certificate / Letter of Administration",
+          "fetchedAt": "2026-12-02"
+        },
+        {
+          "id": "src-pakera-succession",
+          "title": "PakERA — Succession Certificate Punjab: NADRA Fee, Papers, 14 Days",
+          "fetchedAt": "2026-12-02"
+        },
+        {
+          "id": "src-act2020-nadra",
+          "title": "Letters of Administration and Succession Certificates Act, 2020",
+          "fetchedAt": "2026-11-27"
+        }
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "succession-petition-372",
+      "title_en": "Court Petition u/s 372, Succession Act 1925 — Contested / Declined Cases",
+      "title_ur": "عدالتی پیٹیشن دفعہ 372، جاناث ایکٹ 1925 — متنازعہ / مسترد کیسز",
+      "authority": "District Judge (Civil Court) — jurisdiction under Succession Act, 1925 s.371",
+      "statute_refs": [
+        "Succession Act, 1925 — s.371 (jurisdiction of District Judge)",
+        "Succession Act, 1925 — s.372 (contents of petition)",
+        "Succession Act, 1925 — s.373 (notice and hearing)",
+        "Succession Act, 1925 — s.379 (court fee deposit)",
+        "Succession Act, 1925 — Schedule VIII (certificate format)",
+        "Code of Civil Procedure — verification like a plaint"
+      ],
+      "required_slots": [
+        "death_date",
+        "province",
+        "heirs",
+        "asset_types",
+        "dispute"
+      ],
+      "body_blocks": [
+        {
+          "type": "h1",
+          "en": "IN THE COURT OF THE DISTRICT JUDGE",
+          "ur": "ضلع جج کی عدالت میں"
+        },
+        {
+          "type": "meta",
+          "which": "statutes"
+        },
+        {
+          "type": "p",
+          "en": "Petition under section 372 of the Succession Act, 1925 — forum: {{court.forum}}.",
+          "ur": "جاناث ایکٹ 1925 کی دفعہ 372 کے تحت پیٹیشن — محکمہ: {{court.forum}}."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "k": {
+                "en": "Estate of",
+                "ur": "ارادی"
+              },
+              "v_en": "{{deceased.name}}",
+              "v_ur": "{{deceased.name}}"
+            },
+            {
+              "k": {
+                "en": "Date of death",
+                "ur": "وفات کی تاریخ"
+              },
+              "v_en": "{{deceased.death_date}}",
+              "v_ur": "{{deceased.death_date}}"
+            },
+            {
+              "k": {
+                "en": "Province / residence",
+                "ur": "صوبہ / اقامت"
+              },
+              "v_en": "{{deceased.province}}",
+              "v_ur": "{{deceased.province}}"
+            },
+            {
+              "k": {
+                "en": "Petitioners (heirs)",
+                "ur": "درخواست دینے والے (ورثہ)"
+              },
+              "v_en": "{{heirs.names}}",
+              "v_ur": "{{heirs.names_ur}}"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "en": "Particulars under s.372",
+          "ur": "دفعہ 372 کی تفصیلات"
+        },
+        {
+          "type": "ol",
+          "items": [
+            {
+              "en": "(a) Time of death of the deceased: {{deceased.death_date}}.",
+              "ur": "(a) مرحوم کی وفات کا وقت: {{deceased.death_date}}۔"
+            },
+            {
+              "en": "(b) Residence of the deceased and jurisdiction of this Court: {{deceased.province}}; property of the estate situated at the forum stated above.",
+              "ur": "(b) مرحوم کی اقامت اور اس عدالت کے دائرہ اختیار: {{deceased.province}}؛ اثاثے کا ملک اوپر بیان محکمہ میں واقع ہے۔"
+            },
+            {
+              "en": "(c) Near relatives and their residences: {{heirs.names}} — residences: {{heirs.residences}}.",
+              "ur": "(c) قریبی رشتہ دار اور ان کے پتے: {{heirs.names_ur}} — پتے: {{heirs.residences}}۔"
+            },
+            {
+              "en": "(d) Right claimed in the estate: the shares of the heirs as computed by the deterministic MirasHaq engine — scheduled below (Schedule of Heirs).",
+              "ur": "(d) اثاثے میں دعویٰ: میراث حق کے یقینی انجن سے حساب کردہ ورثہ کے حصے — نیچے فہرست ورثہ میں۔"
+            },
+            {
+              "en": "(e) No impediment under s.370 exists in the petitioners: {{impediment.s370}}.",
+              "ur": "(e) درخواست دینے والوں پر دفعہ 370 کی کوئی رکاوٹ نہیں: {{impediment.s370}}۔"
+            },
+            {
+              "en": "(f) Debts and securities of the estate: {{assets.list}} — known assets total {{estate.total_known}}; other debts/securities, if any: {{debts.other}}.",
+              "ur": "(f) اثاثے کے قرض اور وثائق: {{assets.list}} — معلوم اثاثے کل {{estate.total_known}}؛ دیگر قرض/وثائق، اگر ہوں: {{debts.other}}۔"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Schedule of Heirs (engine-computed)",
+          "ur": "فہرست ورثہ (انجن سے)"
+        },
+        {
+          "type": "heirs_schedule"
+        },
+        {
+          "type": "h3",
+          "en": "Schedule of Property / debts & securities",
+          "ur": "فہرست املاک / قرض و وثائق"
+        },
+        {
+          "type": "property_schedule"
+        },
+        {
+          "type": "h3",
+          "en": "Verification (CPC — signed and verified like a plaint)",
+          "ur": "تصدیق (CPC — جھرے کی طرح دستخط اور تصدیق)"
+        },
+        {
+          "type": "p",
+          "en": "I/we petitioners verify the above particulars to be true to the best of my/our knowledge and belief, and nothing material has been concealed. Verified at ______ on {{generated.date}}.",
+          "ur": "میں/ہم درخواست دینے والے اوپر کی تفصیلات جہاں تک میری/ہماری علم اور یقین ہے سچی تصدیق کرتے ہیں، اور کوئی اہم بات چھپائی نہیں گئی۔ تصدیق شدہ ______ پر {{generated.date}}۔"
+        },
+        {
+          "type": "sig",
+          "lines": [
+            {
+              "en": "Petitioner / Advocate: ______________________  Date: {{generated.date}}",
+              "ur": "درخواست دینے والا / وکیل: ______________________  تاریخ: {{generated.date}}"
+            },
+            {
+              "en": "Advocate's verification & signature (CPC): ______________________",
+              "ur": "وکیل کی تصدیق اور دستخط (CPC): ______________________"
+            }
+          ]
+        },
+        {
+          "type": "pagebreak"
+        },
+        {
+          "type": "h3",
+          "en": "Court fee (s.379)",
+          "ur": "عدالتی فیس (s.379)"
+        },
+        {
+          "type": "meta",
+          "which": "fee"
+        },
+        {
+          "type": "h3",
+          "en": "Process (s.373 — notice, hearing, publication)",
+          "ur": "طریکہ کار (s.373 — اطلاع، سماعت، اشاعہ)"
+        },
+        {
+          "type": "meta",
+          "which": "process"
+        },
+        {
+          "type": "h3",
+          "en": "Certificate format",
+          "ur": "سرٹیفکیٹ فارمیٹ"
+        },
+        {
+          "type": "p",
+          "en": "The certificate issues in the form of Schedule VIII of the Succession Act, 1925, after notice and hearing under s.373. Appeal lies to the High Court under s.384.",
+          "ur": "سرٹیفکیٹ جاناث ایکٹ 1925 کے Schedule VIII کی شکل میں، s.373 کے تحت اطلاع اور سماعت کے بعد جاری ہوتا ہے۔ اپیل s.384 کے تحت ہائی کورٹ میں ہے۔"
+        },
+        {
+          "type": "h3",
+          "en": "Warnings",
+          "ur": "تنبیہات"
+        },
+        {
+          "type": "meta",
+          "which": "warnings"
+        },
+        {
+          "type": "h3",
+          "en": "Sources (Phase-0 verified)",
+          "ur": "ماخذ (Phase-0 تصدیق شدہ)"
+        },
+        {
+          "type": "meta",
+          "which": "sources"
+        }
+      ],
+      "attachments": [
+        {
+          "en": "Death certificate of the deceased",
+          "ur": "مرحوم کا وفات کا سرٹیفکیٹ"
+        },
+        {
+          "en": "Heir list with CNIC copies and residences",
+          "ur": "CNIC کاپیوں اور پتوں کے ساتھ ورثہ کی فہرست"
+        },
+        {
+          "en": "Property / debt & securities schedule with documents",
+          "ur": "املاک / قرض و وثائق کی فہرست دستاویزات کے ساتھ"
+        },
+        {
+          "en": "Newspaper publication undertaking (as court directs)",
+          "ur": "اخبار میں اشاعہ کا پذیرائی (عدالت کے حکم سے)"
+        }
+      ],
+      "fee_note": {
+        "en": "Court fee deposit under s.379 of the Succession Act, 1925 per the Court Fees Act — amount as the Court directs, against the estate value shown in the schedules. [src-legallawfirm-succession · fetched 2026-12-02]",
+        "ur": "جاناث ایکٹ 1925 کی دفعہ 379 کے تحت عدالتی فیس جمع، عدالتی فیس ایکٹ کے مطابق — رقم جیسے عدالت حکم دے، فہرستوں میں دکھائی گئی اثاثے کی قدر کے مقابلے میں۔ [src-legallawfirm-succession · fetched 2026-12-02]"
+      },
+      "process_note": {
+        "en": "After filing: notice to interested parties and publication as the Court directs (s.373); hearing on the rights of applicants; bond/surety under s.375 where required; certificate in Schedule VIII form; appeal to the High Court under s.384. [src-legallawfirm-succession · fetched 2026-12-02; src-lexform-succession · fetched 2026-12-02]",
+        "ur": "جاری کرنے کے بعد: دلچسپ افراد کو اطلاع اور عدالت کے حکم سے اشاعہ (s.373)؛ درخواست دینے والوں کے حقوق کی سماعت؛ جہاں ضروری s.375 کے تحت ضمانت؛ Schedule VIII شکل میں سرٹیفکیٹ؛ s.384 کے تحت ہائی کورٹ میں اپیل۔ [src-legallawfirm-succession · fetched 2026-12-02; src-lexform-succession · fetched 2026-12-02]"
+      },
+      "warnings": [
+        {
+          "en": "The petition must be signed and verified exactly like a plaint under the CPC — verification by the petitioner personally.",
+          "ur": "پیٹیشن CPC کے تحت جھرے کی طرح بالکل دستخط اور تصدیق شدہ ہونی چاہیے — درخواست دینے والے کی ذاتی تصدیق۔",
+          "sourceId": "src-legallawfirm-succession"
+        },
+        {
+          "en": "Use this route when NADRA declines (Decline Certificate) or the case is contested / a minor heir is involved; since the 2025 amendment heirs may also file directly in civil court.",
+          "ur": "یہ راستہ تب استعمال کریں جب NADRA مسترد کرے (ڈیلن سرٹیفکیٹ) یا کیس متنازعہ ہو / minor وارث ہو؛ 2025 کی ترمیم کے بعد وارث سول عدالت میں براہ راست بھی دے سکتے ہیں۔",
+          "sourceId": "src-act2020-nadra"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-legallawfirm-succession",
+          "title": "Legal Law Firm — Succession Certificate in Pakistan 2026: NADRA & Court Process",
+          "fetchedAt": "2026-12-02"
+        },
+        {
+          "id": "src-lexform-succession",
+          "title": "LexForm — Succession Certificates and Letters of Administration in Pakistan",
+          "fetchedAt": "2026-12-02"
+        },
+        {
+          "id": "src-dataset-paklaw",
+          "title": "Pakistani Law Dataset — Succession Act 1925 sections (s.370, s.379)",
+          "fetchedAt": "2026-12-01"
+        }
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "punjab-ombudsperson-complaint",
+      "title_en": "Complaint to the Ombudsperson, Punjab — Women's Property Rights (Act X of 2021)",
+      "title_ur": "اومبڈسپرسن، پنجاب کو شکایت — خواتین کی جائیداد کے حقوق (ایکٹ X 2021)",
+      "authority": "Office of the Ombudsperson, Punjab — Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
+      "statute_refs": [
+        "Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021) — s.3 (complaint)",
+        "Punjab Enforcement of Women's Property Rights Act, 2021 — s.8 (market rent for deprivation)",
+        "PLD 2023 Lahore 711 — LHC upheld ombudsperson jurisdiction despite pending civil suit"
+      ],
+      "required_slots": [
+        "death_date",
+        "province",
+        "heirs",
+        "dispute",
+        "asset_types",
+        "asset_locations"
+      ],
+      "body_blocks": [
+        {
+          "type": "h1",
+          "en": "COMPLAINT UNDER SECTION 3, ACT X OF 2021",
+          "ur": "دفعہ 3، ایکٹ X 2021 کے تحت شکایت"
+        },
+        {
+          "type": "meta",
+          "which": "statutes"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "k": {
+                "en": "To",
+                "ur": "مشیر"
+              },
+              "v_en": "The Ombudsperson, Punjab",
+              "v_ur": "اومبڈسپرسن، پنجاب"
+            },
+            {
+              "k": {
+                "en": "Complainant",
+                "ur": "شاکیہ"
+              },
+              "v_en": "{{complainant.name}} — CNIC {{complainant.cnic}} ({{complainant.relation}} of {{deceased.name}})",
+              "v_ur": "{{complainant.name}} — CNIC {{complainant.cnic}} ({{deceased.name}} کی {{complainant.relation}})"
+            },
+            {
+              "k": {
+                "en": "Date",
+                "ur": "تاریخ"
+              },
+              "v_en": "{{generated.date}}",
+              "v_ur": "{{generated.date}}"
+            },
+            {
+              "k": {
+                "en": "Estate",
+                "ur": "ارادی"
+              },
+              "v_en": "{{deceased.name}}, died {{deceased.death_date}}",
+              "v_ur": "{{deceased.name}}، وفات {{deceased.death_date}}"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "en": "Complaint under s.3 of the Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021): the property described below has been kept from the complainant. Property: {{assets.list}}. Matter: {{dispute}}.",
+          "ur": "پنجاب ایکٹ من کے لےخواتین کی جائیداد کے حقوق کے قانون 2021 (ایکٹ X 2021) کی دفعہ 3 کے تحت شکایت: نیچے بیان کردہ جائیداد شاکیہ سے روکی گئی ہے۔ جائیداد: {{assets.list}}۔ معاملہ: {{dispute}}۔"
+        },
+        {
+          "type": "h2",
+          "en": "Right claimed — shares computed by the deterministic engine",
+          "ur": "دعویٰ کیا گیا حق — حصے یقینی انجن سے"
+        },
+        {
+          "type": "p",
+          "en": "The estate of {{deceased.name}} (d. {{deceased.death_date}}) devolves as follows, computed only by the MirasHaq faraid engine — the renderer adds nothing:",
+          "ur": "ارادی {{deceased.name}} (وفات {{deceased.death_date}}) مندرجہ طرح تقسیم ہوتی ہے، صرف میراث حق فاراعد انجن سے — رینڈرر کچھ نہیں جوڑتا:"
+        },
+        {
+          "type": "heirs_schedule"
+        },
+        {
+          "type": "h2",
+          "en": "Prayer",
+          "ur": "استدعا"
+        },
+        {
+          "type": "ul",
+          "items": [
+            {
+              "en": "Restoration of the complainant's share / possession of the property described above.",
+              "ur": "شاکیہ کے حصے / نیچے بیان کردہ جائیداد کی قبضے کی بحالی۔"
+            },
+            {
+              "en": "Market rent for the period of deprivation, as provided under s.8 of Act X of 2021.",
+              "ur": "ایکٹ X 2021 کی دفعہ 8 کے تحت محرومی کے دور کی مارکیٹ کرایہ۔"
+            },
+            {
+              "en": "Any other relief the Ombudsperson deems fit.",
+              "ur": "کوئی اور راحت جو اومبڈسپرسن مناسب سمجھے۔"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "en": "Attachments (plain paper — no court fee)",
+          "ur": "منسلکات (سادہ کاغذ — کوئی عدالتی فیس نہیں)"
+        },
+        {
+          "type": "meta",
+          "which": "attachments"
+        },
+        {
+          "type": "p",
+          "en": "Complainant CNIC copy: {{complainant.cnic}}. Affidavit attached (to be sworn before an Oath Commissioner): {{attestation.oath}}.",
+          "ur": "شاکیہ کی CNIC کاپی: {{complainant.cnic}}۔ حلفیہ منسلک (Oath Commissioner کے سامنے قسم اٹھانے کے لیے): {{attestation.oath}}۔"
+        },
+        {
+          "type": "pagebreak"
+        },
+        {
+          "type": "h3",
+          "en": "Property schedule",
+          "ur": "فہرست جائیداد"
+        },
+        {
+          "type": "property_schedule"
+        },
+        {
+          "type": "h3",
+          "en": "Process (free, no lawyer required)",
+          "ur": "طریکہ کار (مفت، وکیل کی ضرورت نہیں)"
+        },
+        {
+          "type": "meta",
+          "which": "process"
+        },
+        {
+          "type": "h3",
+          "en": "Verification / Affidavit",
+          "ur": "تصدیق / حلفیہ"
+        },
+        {
+          "type": "p",
+          "en": "I, {{complainant.name}}, verify the contents of this complaint to be true to the best of my knowledge and belief.",
+          "ur": "میں، {{complainant.name}}، اس شکایت کے مواد کو جہاں تک میری علم اور یقین ہے سچا تصدیق کرتی ہوں۔"
+        },
+        {
+          "type": "sig",
+          "lines": [
+            {
+              "en": "Complainant signature: ______________________  Date: {{generated.date}}",
+              "ur": "شاکیہ کے دستخط: ______________________  تاریخ: {{generated.date}}"
+            },
+            {
+              "en": "{{attestation.oath}}",
+              "ur": "{{attestation.oath}}"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Warnings",
+          "ur": "تنبیہات"
+        },
+        {
+          "type": "meta",
+          "which": "warnings"
+        },
+        {
+          "type": "h3",
+          "en": "Sources (Phase-0 verified)",
+          "ur": "ماخذ (Phase-0 تصدیق شدہ)"
+        },
+        {
+          "type": "meta",
+          "which": "sources"
+        }
+      ],
+      "attachments": [
+        {
+          "en": "Copy of complainant's CNIC",
+          "ur": "شاکیہ کی CNIC کی کاپی"
+        },
+        {
+          "en": "Affidavit (sworn before Oath Commissioner)",
+          "ur": "حلفیہ (Oath Commissioner کے سامنے قسم)"
+        },
+        {
+          "en": "Property documents (fard / registry / mutation / succession certificate)",
+          "ur": "جائیداد کے کاغذات (فرد / رجسٹری / تبدیلی / جاناث سرٹیفکیٹ)"
+        }
+      ],
+      "fee_note": null,
+      "process_note": {
+        "en": "Free complaint on plain paper — no court fee, no lawyer needed. DC enquiry within 15 days; order within 60 days; compliance within 7 days. Market rent for deprivation u/s 8. [src-ombudsmanpunjab-how · fetched 2026-12-02]",
+        "ur": "سادہ کاغذ پر مفت شکایت — کوئی عدالتی فیس نہیں، وکیل کی ضرورت نہیں۔ DC تحقیق 15 دن میں؛ حکم 60 دن میں؛ نفاذ 7 دن میں۔ محرومی کے لیے مارکیٹ کرایہ دفعہ 8۔ [src-ombudsmanpunjab-how · fetched 2026-12-02]"
+      },
+      "warnings": [
+        {
+          "en": "Office status (Phase-0, verified 2026-11-27): Punjab's ombudsperson office has been vacant since May 2025 with 4,000+ complaints pending — the law stands and complaints can still be filed; expect delays.",
+          "ur": "دفتر کی حالت (Phase-0، تصدیق 2026-11-27): پنجاب کا اومبڈسپرسن دفتر مئی 2025 سے خالی ہے اور 4,000+ شکایات زیر التوا — قانون باقی ہے اور شکایات جمع ہو سکتی ہیں؛ تاخیر کا انتظار کریں۔",
+          "sourceId": "src-punjab-women-property-2021"
+        },
+        {
+          "en": "Jurisdiction survives a parallel civil suit: LHC held the ombudsperson can act even when civil court proceedings are pending (PLD 2023 Lahore 711).",
+          "ur": "ہم عدالتی سول دعوے کے باوجود دائرہ اختیار قائم: ہائی کورٹ نے فیصلہ دیا کہ اومبڈسپرسن سول عدالت کی کارروائی جاری رہنے پر بھی کارروائی کر سکتا ہے (PLD 2023 Lahore 711)۔",
+          "sourceId": "src-lhc-pld711"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-ombudsmanpunjab-how",
+          "title": "Punjab Ombudsperson (official) — How We Do: plain-paper complaint, CNIC copy, affidavit, no fee",
+          "fetchedAt": "2026-12-02"
+        },
+        {
+          "id": "src-punjab-women-property-2021",
+          "title": "Courting the Law — Punjab Enforcement of Women's Property Rights Act, 2021 (Act X of 2021)",
+          "fetchedAt": "2026-11-27"
+        },
+        {
+          "id": "src-lhc-pld711",
+          "title": "Pakistan Kanoon — LHC: ombudsperson can act even when civil court proceedings pending (PLD 2023 Lahore 711)",
+          "fetchedAt": "2026-11-27"
+        },
+        {
+          "id": "src-pakera-punjab-ombud",
+          "title": "PakERA — Women's property rights ombudsperson Punjab",
+          "fetchedAt": "2026-11-27"
+        }
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "intiqal-virasat-pack",
+      "title_en": "Intiqal-e-Virasat (Mutation of Inheritance) Application Pack — Punjab (PLRA / ARC)",
+      "title_ur": "انتقال وراثت (ارثی تبدیلی) درخواست پیک — پنجاب (PLRA / ARC)",
+      "authority": "PLRA / Deputy Commissioner — Patwari → Tehsil; ADLR verification",
+      "statute_refs": [
+        "Punjab Land Revenue Act, 1967 — mutation (intiqal) of inheritance",
+        "Punjab Land Revenue Rules — mutation document procedure"
+      ],
+      "required_slots": [
+        "death_date",
+        "heirs",
+        "asset_types",
+        "asset_locations",
+        "documents_held"
+      ],
+      "body_blocks": [
+        {
+          "type": "h1",
+          "en": "Application for Intiqal-e-Virasat (Mutation of Inheritance)",
+          "ur": "انتقال وراثت (ارثی تبدیلی) کی درخواست"
+        },
+        {
+          "type": "meta",
+          "which": "statutes"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            {
+              "k": {
+                "en": "To",
+                "ur": "مشیر"
+              },
+              "v_en": "Deputy Commissioner / AC (Revenue) — {{revenue.office}}",
+              "v_ur": "ڈپٹی کمشنر / AC (رونق) — {{revenue.office}}"
+            },
+            {
+              "k": {
+                "en": "Marhum",
+                "ur": "مرحوم"
+              },
+              "v_en": "{{deceased.name}}, died {{deceased.death_date}}",
+              "v_ur": "{{deceased.name}}، وفات {{deceased.death_date}}"
+            },
+            {
+              "k": {
+                "en": "Applicants (heirs)",
+                "ur": "درخواست دینے والے (ورثہ)"
+              },
+              "v_en": "{{heirs.names}}",
+              "v_ur": "{{heirs.names_ur}}"
+            },
+            {
+              "k": {
+                "en": "Property",
+                "ur": "ملک"
+              },
+              "v_en": "{{assets.list}}",
+              "v_ur": "{{assets.list}}"
+            },
+            {
+              "k": {
+                "en": "Cadastral",
+                "ur": "خیوٹ/کھتونی/کھسرہ"
+              },
+              "v_en": "{{property.cadastral}}",
+              "v_ur": "{{property.cadastral}}"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "en": "Prayer: mutation of the above property in favour of the legal heirs of {{deceased.name}} under the engine-scheduled shares below, so the record of rights reflects the inheritance.",
+          "ur": "استدعا: مذکورہ ملک کی {{deceased.name}} کے قانونی ورثہ کے نامے نیچے فہرست ورثہ کے مطابق تبدیلی (انتقال) تاکہ حق ریکارڈ میں اثاثہ درج ہو۔"
+        },
+        {
+          "type": "h2",
+          "en": "Schedule of Heirs — shares from the deterministic engine",
+          "ur": "فہرست ورثہ — حصے یقینی انجن سے"
+        },
+        {
+          "type": "heirs_schedule"
+        },
+        {
+          "type": "h2",
+          "en": "Document checklist",
+          "ur": "دستاویز فہرست"
+        },
+        {
+          "type": "ul",
+          "items": [
+            {
+              "en": "Death certificate — {{doc.death_cert}}",
+              "ur": "وفات کا سرٹیفکیٹ — {{doc.death_cert}}"
+            },
+            {
+              "en": "FRC — {{doc.frc}}",
+              "ur": "FRC — {{doc.frc}}"
+            },
+            {
+              "en": "CNICs of all heirs — {{heir.cnic}}",
+              "ur": "تمام ورثہ کے CNIC — {{heir.cnic}}"
+            },
+            {
+              "en": "Khewat / Khatuni / Khasra details — {{property.cadastral}}",
+              "ur": "خیوٹ / کھتونی / کھسرہ تفصیلات — {{property.cadastral}}"
+            },
+            {
+              "en": "Succession documents (SC / LoA) where required for the property type",
+              "ur": "ملک کی قسم کے لیے جہاں ضروری جاناث کے کاغذات (SC / LoA)"
+            }
+          ]
+        },
+        {
+          "type": "pagebreak"
+        },
+        {
+          "type": "h2",
+          "en": "Property schedule",
+          "ur": "فہرست ملک"
+        },
+        {
+          "type": "property_schedule"
+        },
+        {
+          "type": "h2",
+          "en": "Official process (Phase-0 verified)",
+          "ur": "سرکاری طریکہ کار (Phase-0 تصدیق شدہ)"
+        },
+        {
+          "type": "ol",
+          "items": [
+            {
+              "en": "Token + biometrics of all applicants at the designated centre.",
+              "ur": "تمام درخواست دینے والوں کا ٹوکن + بائیو میٹرکس مرکز پر۔"
+            },
+            {
+              "en": "Submit the documents above at the relevant revenue office (patwari / AC).",
+              "ur": "اوپر کے کاغذات متعلقہ رونقی دفتر (پٹواری / AC) میں جمع کریں۔"
+            },
+            {
+              "en": "Mutation challan is raised for the prescribed fee.",
+              "ur": "مقررہ فیس کے لیے تبدیلی چلان بنایا جاتا ہے۔"
+            },
+            {
+              "en": "Pay at Bank of Punjab or through PSID.",
+              "ur": "بینک آف پنجاب یا PSID سے ادائیگی کریں۔"
+            },
+            {
+              "en": "ADLR verification with all parties and witnesses → mutation entered in the record of rights.",
+              "ur": "تمام فریق اور گواہوں کے ساتھ ADLR تصدیق → تبدیلی حق ریکارڈ میں درج۔"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Fee (challan)",
+          "ur": "فیس (چلان)"
+        },
+        {
+          "type": "meta",
+          "which": "fee"
+        },
+        {
+          "type": "h3",
+          "en": "Process",
+          "ur": "طریکہ کار"
+        },
+        {
+          "type": "meta",
+          "which": "process"
+        },
+        {
+          "type": "h3",
+          "en": "Warnings",
+          "ur": "تنبیہات"
+        },
+        {
+          "type": "meta",
+          "which": "warnings"
+        },
+        {
+          "type": "h3",
+          "en": "Verification",
+          "ur": "تصدیق"
+        },
+        {
+          "type": "p",
+          "en": "We, the applicants above, verify the particulars to be true. {{attestation.oath}}",
+          "ur": "ہم، اوپر درخواست دینے والے، تفصیلات کو سچا تصدیق کرتے ہیں۔ {{attestation.oath}}"
+        },
+        {
+          "type": "sig",
+          "lines": [
+            {
+              "en": "Applicants' signatures: ______________________  Date: {{generated.date}}",
+              "ur": "درخواست دینے والوں کے دستخط: ______________________  تاریخ: {{generated.date}}"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "en": "Sources (Phase-0 verified)",
+          "ur": "ماخذ (Phase-0 تصدیق شدہ)"
+        },
+        {
+          "type": "meta",
+          "which": "sources"
+        }
+      ],
+      "attachments": [
+        {
+          "en": "Death certificate",
+          "ur": "وفات کا سرٹیفکیٹ"
+        },
+        {
+          "en": "FRC",
+          "ur": "FRC"
+        },
+        {
+          "en": "CNIC copies of all heirs",
+          "ur": "تمام ورثہ کی CNIC کاپیاں"
+        },
+        {
+          "en": "Khewat / Khatuni / Khasra details",
+          "ur": "خیوٹ / کھتونی / کھسرہ تفصیلات"
+        }
+      ],
+      "fee_note": {
+        "en": "Mutation challan amount is district-specific — collect the current challan from your Tehsil office before payment. [src-pakera-intiqal · fetched 2026-11-27]",
+        "ur": "تبدیلی چلان کی رقم ضلع کے مطابق ہے — ادائیگی سے پہلے اپنے تحصیل دفتر سے موجودہ چلان وصول کریں۔ [src-pakera-intiqal · fetched 2026-11-27]"
+      },
+      "process_note": {
+        "en": "File at the relevant revenue office (patwari → Tehsil); verification and publication/notice as required; Tehsil order → mutation entered in record of rights. Always confirm your district's current document list at the Tehsil. [src-pakera-intiqal · fetched 2026-11-27; src-plra-punjab · fetched 2026-11-27]",
+        "ur": "متعلقہ رونقی دفتر (پٹواری → تحصیل) میں جمع کریں؛ ضروری تصدیق اور اعلان/نشر؛ تحصیل کا حکم → تبدیلی حق ریکارڈ میں درج۔ اپنے ضلع کی موجودہ فہرست ہمیشہ تحصیل میں تصدیق کریں۔ [src-pakera-intiqal · fetched 2026-11-27; src-plra-punjab · fetched 2026-11-27]"
+      },
+      "warnings": [
+        {
+          "en": "Per-district office document lists are NOT verified — always confirm at your Tehsil before filing.",
+          "ur": "ضلع وار دفتروں کی فہرست تصدیق نہیں — فائلنگ سے پہلے ہمیشہ اپنی تحصیل میں تصدیق کریں۔",
+          "sourceId": "src-pakera-intiqal"
+        },
+        {
+          "en": "Intiqal records the inheritance fractions exactly as scheduled above — those fractions come only from the faraid engine.",
+          "ur": "انتقال ارثی حصے بالکل اوپر فہرست کے مطابق درج کرتا ہے — یہ حصے صرف فاراعد انجن سے آتے ہیں۔",
+          "sourceId": "src-plra-punjab"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-plra-punjab",
+          "title": "PLRA / Government of Punjab — Mutation (Intiqal) process",
+          "fetchedAt": "2026-11-27"
+        },
+        {
+          "id": "src-pakera-intiqal",
+          "title": "PakERA — Inheritance mutation in Punjab (intiqal)",
+          "fetchedAt": "2026-11-27"
+        }
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}

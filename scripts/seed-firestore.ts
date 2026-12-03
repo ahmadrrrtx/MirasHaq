@@ -34,6 +34,7 @@ async function main() {
   const sources = json<{ sources: unknown[] }>('knowledge/sources.json').sources;
   const apps = json<{ kinds: unknown[] }>('knowledge/applications.json').kinds;
   const laws = json<{ entries: unknown[] }>('knowledge/laws-trilingual.json').entries;
+  const draftTemplates = json<{ templates: unknown[] }>('knowledge/draft-templates.json').templates;
   // Guides come from src/lib/guides.ts (TS) — imported via tsx path-alias support:
   const { GUIDES } = await import('../src/lib/guides');
 
@@ -46,7 +47,8 @@ async function main() {
     sources,
     guides: GUIDES as unknown[],
     templates: apps,
-    laws
+    laws,
+    draft_templates: draftTemplates
   };
 
   // Firestore rejects `undefined` — strip it recursively (JSON-shaped data only):

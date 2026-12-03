@@ -1,11 +1,12 @@
 // GET /api/content/[collection] — public legal content: Firestore first, bundled JSON
-// as the offline floor (R5). Collections: sources | guides | templates | laws.
+// as the offline floor (R5). Collections: sources | guides | templates | laws | draft_templates.
 // Read-time shape validation: a vandalized/invalid Firestore doc falls back to the bundle.
 import { NextResponse } from 'next/server';
 import { fetchContentDoc, CONTENT_COLLECTIONS, type ContentName } from '@/lib/server/firebase';
 import sourcesPkg from '@k/sources.json';
 import lawsPkg from '@k/laws-trilingual.json';
 import appsPkg from '@k/applications.json';
+import draftTemplatesPkg from '@k/draft-templates.json';
 import { GUIDES } from '@/lib/guides';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +23,8 @@ function bundleItems(name: ContentName): unknown[] {
       return (appsPkg as { kinds: unknown[] }).kinds;
     case 'laws':
       return (lawsPkg as { entries: unknown[] }).entries;
+    case 'draft_templates':
+      return (draftTemplatesPkg as { templates: unknown[] }).templates;
   }
 }
 

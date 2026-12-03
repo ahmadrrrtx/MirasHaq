@@ -13,21 +13,23 @@ export function AgentShell({
   engineVersion,
   onToggleWorkspace,
   workspaceOpen,
+  backHref = '/',
   children
 }: {
   caseTitle: string;
   engineVersion: string;
   onToggleWorkspace?: () => void;
   workspaceOpen?: boolean;
+  backHref?: string;
   children: ReactNode;
 }) {
   const { t, lang, setLang } = useLang();
 
   return (
     <div className="flex h-dvh flex-col bg-[#faf7f2]">
-      <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[color:var(--line)] bg-white px-3 py-2 sm:px-4">
+      <header className="no-print z-30 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[color:var(--line)] bg-white px-3 py-2 sm:px-4">
         <Link
-          href="/"
+          href={backHref}
           className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] px-2.5 py-1 text-xs font-semibold text-[color:var(--brand-navy)] transition hover:border-[#0f4c46] hover:bg-[color:var(--brand-paper)]"
         >
           <IconArrowLeft width={13} height={13} />
