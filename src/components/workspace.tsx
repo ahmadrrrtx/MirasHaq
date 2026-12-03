@@ -5,6 +5,7 @@
 // output (R4); icons are custom SVG only.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import type { HeirGraph, ShareResult } from '@/engine/types';
 import { REL_LABELS } from '@/lib/labels';
 import { computeSlots, type CaseFacts } from '@/lib/case-facts';
@@ -567,7 +568,16 @@ function DraftsTab({ facts, graph, confirmed, setConfirmed, onGenerateDraft, bus
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{ws.draftsTitle}</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--ink-3)]">{ws.draftsTitle}</p>
+          <Link
+            href="/drafts"
+            data-testid="drafts-studio-link"
+            className="rounded-full border border-[#0f4c46]/40 px-2.5 py-1 text-[10px] font-bold text-[#0f4c46] transition hover:bg-[#e6f2f1]"
+          >
+            {t.drafts.title} →
+          </Link>
+        </div>
         {drafts.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[color:var(--line)] p-3 text-center text-[11px] text-[color:var(--ink-3)]">{ws.emptyDrafts}</p>
         ) : (

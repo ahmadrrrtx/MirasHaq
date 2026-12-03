@@ -5,8 +5,8 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getFirestore, doc, getDoc, type Firestore } from 'firebase/firestore';
 
-export type ContentName = 'sources' | 'guides' | 'templates' | 'laws';
-export const CONTENT_COLLECTIONS: ContentName[] = ['sources', 'guides', 'templates', 'laws'];
+export type ContentName = 'sources' | 'guides' | 'templates' | 'laws' | 'draft_templates';
+export const CONTENT_COLLECTIONS: ContentName[] = ['sources', 'guides', 'templates', 'laws', 'draft_templates'];
 
 type Cfg = { apiKey: string; projectId: string; appId?: string; authDomain?: string };
 
