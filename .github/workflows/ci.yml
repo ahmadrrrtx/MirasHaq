@@ -67,24 +67,8 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
 
-  # Vercel's Git integration cannot clone SHA-256 repos, so PR previews also
-  # run through the CLI with the same scoped token (phase-5 brief: every PR
-  # ships with a preview URL).
-  deploy-preview:
-    name: Deploy preview (Vercel)
-    needs: gate
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - name: Deploy preview
-        env:
-          VERCEL_ORG_ID: team_xb9ef6KgX922GaTKCNOSkMtC
-          VERCEL_PROJECT_ID: prj_P459qUooq0sbYLTeR88C8JuWyXuJ
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        # The committed .vercel link makes non-prod deploys fail with
-        # "Could not retrieve Project Settings" — env IDs link it instead.
-        run: |
-          rm -rf .vercel
-          npx -y vercel@latest deploy --yes --token "$VERCEL_TOKEN" --debug
+  # NOTE: PR preview deploys were attempted here (phase-5 brief) but the
+  # scoped VERCEL_TOKEN can only POST deployments — every project/team read
+  # (needed by the non-prod CLI path) returns 403 "re-authenticate to this
+  # scope". Re-issue the token with project read access and this job can come
+  # back; until then previews ship as screenshots + the production alias.
