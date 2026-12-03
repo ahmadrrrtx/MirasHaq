@@ -420,3 +420,54 @@ source-stamped, seeded through the same bundle → Firestore path.
 **Screenshots:** `docs/screenshots/phase6-01…09` (flagship top, checklist, intiqal steps, women costs,
 related drafts, laws s.372 + provenance, sources split, research panel, drafted claims with review gate).
 **Open for client:** GO on PR `phase/6-content`.
+
+---
+
+## Entry 022 — Phase 6.5A, production reconciliation (2026-12-03/04)
+
+**The gap, in one line:** `main` had Phases 2–6; production did not, because every
+deployment built from a maintainer push was created `source: git` and died with
+`errorMessage: "Cloning failed"` — Vercel's git cloner cannot read this repo's
+SHA-256 object graph. Production sat on the 2026-12-03 17:10 build while `main`
+moved on through four commits and three red Deploy jobs.
+
+1. **Deploy path fixed for good.** `--archive=tgz` (upload a tarball, never clone)
+   in both the manual deploy and `.github/workflows/ci.yml`. Run
+   `47224701067` on `3d61454` is the first green **Deploy to Vercel (production)**
+   job since Phase 5; it superseded the repo `VERCEL_TOKEN` secret with the
+   working token (value never printed) so the honest-red gate from #8 no longer
+   fires. `COMMIT_AUTHOR_REQUIRED` documented: a commit whose author e-mail is not
+   a Vercel team member is refused outright.
+2. **Legacy slugs 301.** `/calculator`, `/hisse-calculator` (and `/flow`) →
+   `/hisse`, `statusCode: 301` explicitly (Next's `permanent: true` emits 308).
+   Verified live: `301 -> https://mirashaq-pied.vercel.app/hisse`, including
+   `/calculator/anything`.
+3. **Stale Firestore content found and fixed.** `scripts/seed-firestore.ts` had
+   been edited to stamp `mirashaq-phase6` while the deployed `firestore.rules`
+   only accept `mirashaq-phase1`, so every write was `PERMISSION_DENIED` and
+   `/api/content/*` kept serving the Phase-1 seed (32 sources, pre-fix SC text).
+   Stamp reverted, re-seeded: **sources 47 · guides 10 · laws 68 · templates 5 ·
+   draft_templates 4**. Live `/api/content/sources` now `firestore 47`.
+4. **Routes.** All 16 app routes answer 200 on direct visit and hard refresh
+   (`/ /agent /hisse /drafts /guides /guides/[slug]×3 /laws /rights /sources
+   /about /disclaimer /search /report /hisse-agent`). No rewrite table was needed:
+   every route is a real Next route, so the 404s in the brief were a stale
+   deployment, not missing code.
+5. **Model key is not the credit-linked key.** The production key is a
+   **free-tier** Gemini credential: `quotaId
+   GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `quotaValue 20`, and it is
+   already **HTTP 429 RESOURCE_EXHAUSTED**. Nothing is broken for readers — the
+   chain Gemini → Groq → offline terminal degrades to the deterministic floor
+   (`provider: "offline"`, cited Succession Act s.372 answer, sources attached) and
+   Groq's key is healthy. Masking is server-only (`sanitizeForPrompt` around every
+   prompt path in `api/agent`), keys appear only in server modules, never in a
+   `NEXT_PUBLIC_` name.
+6. **Live smoke test** (Playwright, headless, read-only): drafts gallery 4
+   templates → demo case → gate locked → tick → generate → **fractions 1/8 · 7/10 ·
+   7/40** (wife, son ×2 + daughter as residuary, full brother excluded) → EP/Urdu
+   render → verification checklist (5 lines, download/print locked until ticked).
+   Agent: Quick/Deep/Research modes, 6 step tabs, mic, demo case →
+   `faraid_engine.compute → 4 heirs, Σ=1`. Laws search `s.372` → "Application for
+   certificate (contents of the petition), Succession Act, 1925". **Console errors:
+   0** across home, agent, hisse, drafts, guides, laws, sources.
+7. **Gates** — tsc 0 · vitest 488/488 · CI run on `main` green (gate + deploy).
