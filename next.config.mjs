@@ -9,13 +9,15 @@ const nextConfig = {
   // framework so it works on /calculator/ and /calculator?x=1 alike.
   redirects: async () => {
     return [
-      { source: '/calculator', destination: '/hisse', permanent: true },
-      { source: '/calculator/:path*', destination: '/hisse', permanent: true },
-      { source: '/hisse-calculator', destination: '/hisse', permanent: true },
-      { source: '/hisse-calculator/:path*', destination: '/hisse', permanent: true },
-      // The Phase-5 rename: /flow is the old guided flow, now the calculator.
-      { source: '/flow', destination: '/hisse', permanent: true },
-      { source: '/flow/:path*', destination: '/hisse', permanent: true }
+      // Phase-5 renamed the calculator to /hisse. `permanent: true` in Next maps
+      // to 308; the Phase-6.5A acceptance criterion is a literal 301, so set the
+      // status code explicitly on every legacy slug.
+      { source: '/calculator', destination: '/hisse', statusCode: 301 },
+      { source: '/calculator/:path*', destination: '/hisse', statusCode: 301 },
+      { source: '/hisse-calculator', destination: '/hisse', statusCode: 301 },
+      { source: '/hisse-calculator/:path*', destination: '/hisse', statusCode: 301 },
+      { source: '/flow', destination: '/hisse', statusCode: 301 },
+      { source: '/flow/:path*', destination: '/hisse', statusCode: 301 }
     ];
   },
   headers: async () => [
