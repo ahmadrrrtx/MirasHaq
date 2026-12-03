@@ -162,13 +162,21 @@ export function explainShare(graph: HeirGraph, share: ShareResult, report: Repor
     return { heirId: share.heirId, code: 'radd_return', citation: CITE.mughni, blocked: false };
   }
 
-  if (rel === 'wife') {
-    return inheritingDescendant(graph, report)
-      ? { heirId: share.heirId, code: 'wife_child', citation: CITE.q412, blocked: false }
-      : { heirId: share.heirId, code: 'wife_no_child', citation: CITE.q412, blocked: false };
-  }
-  if (rel === 'husband') {
-    return inheritingDescendant(graph, report)
+  if (rel === 'wife' || rel === 'husband') {
+    const child = inheritingDescendant(graph, report);
+    const fard = rel === 'wife' ? (child ? 1 / 8 : 1 / 4) : child ? 1 / 4 : 1 / 2;
+    const actual = share.fraction ? share.fraction.n / share.fraction.d : fard;
+    // Under radd the printed number is no longer the raw fard (e.g. sole wife
+    // takes the whole estate) — never claim a fard she does not hold.
+    if (radd && Math.abs(actual - fard) > 1e-9) {
+      return { heirId: share.heirId, code: 'radd_return', citation: CITE.mughni, blocked: false };
+    }
+    if (rel === 'wife') {
+      return child
+        ? { heirId: share.heirId, code: 'wife_child', citation: CITE.q412, blocked: false }
+        : { heirId: share.heirId, code: 'wife_no_child', citation: CITE.q412, blocked: false };
+    }
+    return child
       ? { heirId: share.heirId, code: 'husband_child', citation: CITE.q412, blocked: false }
       : { heirId: share.heirId, code: 'husband_no_child', citation: CITE.q412, blocked: false };
   }
