@@ -80,6 +80,13 @@ jobs:
             https://api.vercel.com/v2/user \
             | python3 -c "import json,sys; print(json.load(sys.stdin).get('user',{}).get('limited'))")
           echo "limited=$limited" >> "$GITHUB_OUTPUT"
+          # The git-integration path is structurally unusable for this repo: the
+          # committed SHA-256 object graph cannot be cloned by Vercel's cloner
+          # ("Cloning failed", every git-source production deploy ERROR). The CLI
+          # upload path below needs --archive=tgz for exactly that reason.
+          echo "::group::Repository object format"
+          echo "object-format: $(git rev-parse --show-object-format)"
+          echo "::endgroup::"
           if [ "$limited" = "True" ]; then
             echo "::warning::VERCEL_TOKEN is limited (no team/project read access). Production deploy skipped — re-issue the token with project read access to restore it. Page content is unaffected; the last good production build stays live."
           fi
@@ -99,7 +106,14 @@ jobs:
           VERCEL_ORG_ID: team_xb9ef6KgX922GaTKCNOSkMtC
           VERCEL_PROJECT_ID: prj_P459qUooq0sbYLTeR88C8JuWyXuJ
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx -y vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+        # --archive=tgz ships a pre-packed tarball instead of letting Vercel clone
+        # the git repo. Without it every deploy dies with "Cloning failed", which
+        # is what left production on a 17:10 build while main moved on.
+        run: npx -y vercel@latest deploy --prod --yes --archive=tgz --token "$VERCEL_TOKEN"
+
+  # NOTE (phase 6.5A): a deployment is also refused when Vercel cannot match the
+  # commit author to a Vercel account (COMMIT_AUTHOR_REQUIRED). Commits pushed to
+  # main must carry an author whose email belongs to a team member.
 
   # NOTE: PR preview deploys were attempted here (phase-5 brief) but the
   # scoped VERCEL_TOKEN can only POST deployments — every project/team read
