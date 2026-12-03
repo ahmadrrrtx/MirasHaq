@@ -18,6 +18,7 @@ import { detectApplication, detectLegalAid, buildFallbackDraft, type Draft, type
 import { createAgentStreamParser } from '@/lib/llm/stream-format';
 import sourcesPkg from '@k/sources.json';
 import { DICT, type Lang } from '@/lib/i18n';
+import { SLOT_IDS } from '@/lib/case-facts';
 
 const rateLimit = createRateLimit(10, 60_000);
 
@@ -35,6 +36,8 @@ function sanitizeForPrompt(text: string, ctx: string): string {
 
 type ClientMsg = { role: 'user' | 'agent'; text: string };
 type Source = { id: string; publisher: string; title: string; url: string; fetchedAt: string };
+/** Phase-3 tool record (plan §3): name = real action id, detail = real result numbers (R4). */
+type ToolCall = { name: string; detail: string; ok?: boolean };
 const SOURCES = (sourcesPkg as { sources: Source[] }).sources;
 const sourceById = (id: string) => SOURCES.find((s) => s.id === id);
 
@@ -180,7 +183,7 @@ async function streamQaCall(
   locale: Lang | 'roman',
   mode: ThinkMode,
   emit: (obj: Record<string, unknown>) => void,
-  extra: { fileRead?: 'none' | 'ok' | 'failed'; extracted?: string } = {},
+  extra: { fileRead?: 'none' | 'ok' | 'failed'; extracted?: string; tools?: ToolCall[] } = {},
   fallback: { followUps: string[]; sources: Source[] } = { followUps: [], sources: [] }
 ): Promise<'gemini' | 'groq' | 'offline'> {
   const cfg = MODE_CONFIG[mode];
@@ -456,7 +459,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'rate_limited', retryInSec: 60 }, { status: 429 });
   }
 
-  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown };
+  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -510,7 +513,29 @@ export async function POST(req: Request) {
   const hits = searchStatutes(convo, cfg.k);
   const appKind = detectApplication(convo);
   const aidBlock = detectLegalAid(convo) ? '\n\n' + buildLegalAidContext(locale === 'ur' ? 'ur' : 'en') : '';
-  const ctxBlock = buildContext(locale, mode, flow, anatomy, hits) + aidBlock;
+  let ctxBlock = buildContext(locale, mode, flow, anatomy, hits) + aidBlock;
+
+  // Phase-3 slot intake (plan §5): client sends real known/missing counts —
+  // the agent must ask ONLY for missing facts, never re-ask known ones.
+  // R2: missing[] is whitelist-only (slot ids) — never raw client text.
+  const slotsIn = body.slots && typeof body.slots === 'object' ? body.slots as { known?: unknown; missing?: unknown } : null;
+  if (slotsIn && typeof slotsIn.known === 'number' && Array.isArray(slotsIn.missing)) {
+    const missing = slotsIn.missing
+      .filter((m): m is string => typeof m === 'string' && (SLOT_IDS as readonly string[]).includes(m))
+      .slice(0, 9);
+    ctxBlock += `\n\n[CASE SLOTS] ${Math.max(0, Math.min(9, Math.round(slotsIn.known)))}/9 facts known. Missing: ${missing.join(', ') || 'none'}. Ask ONLY about the missing facts — one question at a time; never re-ask what is already known.`;
+  }
+
+  // Real tool records (R4 — every entry derives from an actual call):
+  // law_check ← searchStatutes hits; faraid_engine.compute ← computeShares;
+  // draft_renderer ← detectApplication kindId.
+  const lawTools: ToolCall[] = hits.length > 0
+    ? [{
+        name: 'law_check',
+        detail: `${hits[0].act} · ss.${[...new Set(hits.map((h) => h.section))].slice(0, 4).join(',')} [S${SOURCES.findIndex((s) => s.id === 'src-dataset-paklaw') + 1}] · ${hits.length} hit${hits.length > 1 ? 's' : ''}`,
+        ok: true
+      }]
+    : [];
 
   // priority: rights flow / anatomy answers beat fact-parsing
   const factsLikely = looksLikeFacts(convo) && !anatomy && !flow;
@@ -568,7 +593,11 @@ export async function POST(req: Request) {
               followUps: draftFollowUps(locale),
               citations: draftCitations,
               sources: resolveSources(draftCitations),
-              provider: provider ?? 'offline', fileRead, extracted
+              provider: provider ?? 'offline', fileRead, extracted,
+              tools: [
+                ...lawTools,
+                { name: 'draft_renderer', detail: appKind.id, ok: true }
+              ]
             });
             return;
           }
@@ -581,16 +610,20 @@ export async function POST(req: Request) {
               if (safe.success && safe.data.heirs.filter((h) => h.alive).length > 0) graph = safe.data;
             }
             if (graph) {
-              emit({ type: 'done', kind: 'graph', graph, provider: parsed.provider, fileRead, extracted });
+              const g = graph as { heirs: unknown[] };
+              emit({
+                type: 'done', kind: 'graph', graph, provider: parsed.provider, fileRead, extracted,
+                tools: [{ name: 'parse_graph', detail: `${g.heirs.length} heirs · zod ok`, ok: true }, ...lawTools]
+              });
             } else {
               // fall back to a grounded reply
               emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-              await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
+              await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback);
             }
             return;
           }
           emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-          await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted }, fallback);
+          await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback);
         } catch {
           emit({ type: 'error', code: 'internal' });
         } finally {
@@ -610,7 +643,8 @@ export async function POST(req: Request) {
       kind: 'draft', draft,
       followUps: draftFollowUps(locale),
       sources: resolveSources(draftCitations),
-      provider: provider ?? 'offline', fileRead, extracted
+      provider: provider ?? 'offline', fileRead, extracted,
+      tools: [...lawTools, { name: 'draft_renderer', detail: appKind.id, ok: true }]
     });
   }
 
@@ -622,7 +656,10 @@ export async function POST(req: Request) {
       if (safe.success) {
         const alive = safe.data.heirs.filter((h) => h.alive);
         if (alive.length > 0) {
-          return NextResponse.json({ kind: 'graph', graph: safe.data, provider: parsed.provider, fileRead, extracted });
+          return NextResponse.json({
+            kind: 'graph', graph: safe.data, provider: parsed.provider, fileRead, extracted,
+            tools: [{ name: 'parse_graph', detail: `${safe.data.heirs.length} heirs · zod ok`, ok: true }, ...lawTools]
+          });
         }
       }
     }
@@ -634,7 +671,7 @@ export async function POST(req: Request) {
       kind: 'reply', reply: qa.reply,
       followUps: qa.followUps.length ? qa.followUps : fallback.followUps,
       sources: qa.citations.length ? resolveSources(qa.citations) : fallback.sources,
-      provider: qa.provider, fileRead, extracted
+      provider: qa.provider, fileRead, extracted, tools: lawTools
     });
   }
   const off = offlineReply(locale, flow, hits, anatomy);
@@ -642,6 +679,6 @@ export async function POST(req: Request) {
     kind: 'reply', reply: off.reply,
     followUps: off.followUps.length ? off.followUps : fallback.followUps,
     sources: off.citations.length ? resolveSources(off.citations) : fallback.sources,
-    provider: 'offline', fileRead, extracted
+    provider: 'offline', fileRead, extracted, tools: lawTools
   });
 }
