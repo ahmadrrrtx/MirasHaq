@@ -31,7 +31,7 @@
 | 3 | Legacy slugs return a **literal 301** to `/hisse`. Next maps `permanent: true` to **308**, so `statusCode: 301` is now explicit | `next.config.mjs` |
 | 4 | **Stale content root cause:** the seeder had been stamped `mirashaq-phase6`, which the deployed `firestore.rules` reject (`seededBy` must be `mirashaq-phase1`) — every write was `PERMISSION_DENIED`, so `/api/content/*` had been serving the **Phase-1** seed (32 sources, pre-fix Supreme Court text). Stamp reverted and re-seeded | `scripts/seed-firestore.ts` |
 | 5 | Read-only live smoke harness + screenshots | `scripts/smoke-prod.mjs`, `scripts/smoke-prod-2.mjs`, `docs/screenshots/phase6.5a-*.png` |
-| 6 | Ledger entry | `LEDGER.md` Entry 022 |
+| 6 | Ledger entry | `docs/archive/LEDGER.md` Entry 022 |
 
 **Routing (task 3):** the route inventory was taken from `src/app/**/page.tsx`. Every
 app route is a real Next route, so direct visits and hard refreshes already work —

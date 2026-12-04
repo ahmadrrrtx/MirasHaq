@@ -72,7 +72,7 @@ A guided interview that ends in a **document**, not chat:
 
 ## 3. Team board
 
-| Role | Owner (agent.md) | Tasks this sprint |
+| Role | Owner (archive/agent.md) | Tasks this sprint |
 |---|---|---|
 | Research Lead | @research | ✅ done — R1–R7 (this doc) |
 | Legal Content | @legal-editor | flows +2, applications +2, sources +8, detect triggers, LC self-check (numbers only with sourceIds, 498 ban) |

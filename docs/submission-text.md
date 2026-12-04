@@ -11,10 +11,11 @@ MirasHaq walks a Pakistani family through inheritance end to end: voice-first en
 "Best Local Solution — built around Pakistan's own statutes and machinery: NADRA Act 2020, Punjab Land Revenue (intiqal), provincial ombudsperson acts, and the Supreme Court's 15 Nov 2026 succession-delay orders — processes no global product exports."
 
 **Links:**
-- Repo: https://github.com/ahmadrrrtx/MirasHaq  (**must be PUBLIC before Fri 4 Dec per checklist — client decision, ADR notes private was chosen during build**)
-- Deploy: _pending Vercel (DO)_
-- Video: _pending (≤60s +15s offline clip)_
-- Credits proof: _pending screenshots (Cloud Run + Credits drawdown + budget)_
+- Repo (public): https://github.com/ahmadrrrtx/MirasHaq
+- Deploy: https://mirashaq-pied.vercel.app
+- Demo video (56 s): https://drive.google.com/file/d/1t0V6vbLymhFvy_4nbCVdeNsJ9fHSIVa1/view
+- Full walkthrough (2:50): https://drive.google.com/file/d/13qFyqV8xKTbh9cAJ1iLGrvVJKKYdFPAG/view
+- Credits proof: https://drive.google.com/file/d/1-3C_igj47bxdZzoa_8ak-H8GBkrj9Ere/view · [docs/credits-proof.md](credits-proof.md)
 
 **Discord:** [discord.gg/8W7rdYmkh](https://discord.gg/8W7rdYmkh)
 

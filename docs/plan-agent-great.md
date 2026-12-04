@@ -15,7 +15,7 @@
 
 ---
 
-## 1. Team assembly (agent.md §3 roster → sprint tasks)
+## 1. Team assembly (archive/agent.md §3 roster → sprint tasks)
 
 | Code | Sprint assignment (2–4 Dec) | Deliverable by |
 |---|---|---|
@@ -52,7 +52,7 @@ Rule unchanged: task touching a skill domain runs that skill’s checklist befor
 - **[pakistancode.gov.pk](https://www.pakistancode.gov.pk)** — 943+ federal laws 1839–2026, EN + UR (official codex).
 - **[ombudsperson.punjab.gov.pk](https://ombudsperson.punjab.gov.pk/overview)** — **Act X of 2021 PDF** + harassment Act 2010, official process.
 - **supremecourt.gov.pk** judgments search (2000→) · **pakistancaselaw.com** (free archive 1970→).
-- Our existing `knowledge/*.json` (14 dated sources) stays the **ship-gate** source of truth (agent.md §2).
+- Our existing `knowledge/*.json` (14 dated sources) stays the **ship-gate** source of truth (archive/agent.md §2).
 
 ### 2.3 Rejected / deferred
 - data.gov.pk, NADRA succession pages — dead links (memory) → do not retry.

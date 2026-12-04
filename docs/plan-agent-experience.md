@@ -13,7 +13,7 @@ and extends §4. Written 2026-12-02. Freeze 4 Dec noon · submit 9:00 PM PKT 4 D
 6. A **Laws section in Urdu, Roman Urdu, and English**.
 7. Team works the tasks; gates stay green; no invented law.
 
-## 1. Team task board (agent.md roster → this sprint)
+## 1. Team task board (archive/agent.md roster → this sprint)
 
 | Role | Task | Acceptance |
 |---|---|---|
