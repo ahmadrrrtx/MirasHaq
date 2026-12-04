@@ -158,9 +158,17 @@ Gates after both edits: `tsc` clean · `vitest` 503 passed / 2 skipped · `next 
 
 ## 9. Demo video
 
-`mirashaq-demo-6.5c.mp4` — 2:51, 1920×1080, ~19 MB. Narration over a real screen recording of the production
-build, cut against annotated slides built from real screenshots of that same build (nothing on the slides is
-redrawn by hand). Burned captions from the narration script, timed to the actual speech. The "before" half of
-the fixed-complaint slide is marked *replayed*, because the pre-fix build is not online.
+`mirashaq-demo-6.5c.mp4` — 2:50, 1920×1080, 30 fps, 20.5 MB.
+Drive: https://drive.google.com/file/d/13qFyqV8xKTbh9cAJ1iLGrvVJKKYdFPAG/view
+
+Shot mix, as asked for: a **real screen recording** of this production build (her paste typed character by
+character, the answer arriving, the guidance scrolling by) cut against **slides that carry actual screenshots**
+of the same build — annotated, not redrawn. Narration is one voice, and the burned captions are generated from
+the narration script and timed to the measured speech, so what you read is what is said. No number on screen
+comes from anywhere but this build: 503 tests / 47 sources / wife 1/8, son 7/12, daughter 7/24, uncle 0/1, Σ=1.
+
+Honesty notes kept inside the video:
+- the "before" half of the fixed-complaint slide is labelled *replayed*, because the pre-fix build is not online;
+- the last two beats are the three unfinished things, on screen, not in a footnote.
 
 GO?
