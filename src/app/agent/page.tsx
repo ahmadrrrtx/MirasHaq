@@ -782,7 +782,7 @@ export default function AgentPage() {
               // (F2) the answer the server composed comes WITH the graph — the reply is
               // a normal reply bubble (so sources, chips and ONE next step attach to it).
               // The graph itself is shown by the case panel, not instead of the answer.
-              setNotice(t.agent.summaryHead);
+              // (no toast here — the answer bubble already carries the facts line)
               finalMsg = {
                 role: 'agent',
                 kind: 'reply',
