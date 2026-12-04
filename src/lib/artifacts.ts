@@ -8,6 +8,10 @@ export type Artifact = {
   kind: 'draft' | 'action-doc';
   body: string;
   ts: number;
+  /** F1: artifacts belong to the case they were produced for. */
+  caseId?: string;
+  /** F1/F3: an artifact built from the demo case is always labelled DEMO. */
+  demo?: boolean;
 };
 
 const KEY = 'mirashaq:artifacts';

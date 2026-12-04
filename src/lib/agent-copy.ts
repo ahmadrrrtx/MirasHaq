@@ -98,6 +98,27 @@ export const AGENT_UI = {
   nextPapers: { en: 'Next: prepare papers', ur: 'اگلا: کاغذات تیار کریں', roman: 'Agla: kaghazat tayyar karein' } as Tri,
   nextShares: { en: 'Next: see the shares', ur: 'اگلا: حصے دیکھیں', roman: 'Agla: hisse dekhein' } as Tri,
   nextDraft: { en: 'Next: open drafts', ur: 'اگلا: ڈرافٹ کھولیں', roman: 'Agla: drafts kholein' } as Tri,
+
+  // Phase 6.5C — F1 case isolation, F8 slot progress, F5 provisional banner
+  newCaseStarted: {
+    en: 'New case started — the example case is closed and nothing from it carries over.',
+    ur: 'نیا کیس شروع — مثال کا کیس بند، اس سے کچھ منتقل نہیں ہوا۔',
+    roman: 'Naya case shuru — misaal ka case band, us se kuch muntaqil nahi hua.'
+  } as Tri,
+  conflictAsk: {
+    en: 'This looks like a different situation from the case on screen. Start a new case, or add it to the current one?',
+    ur: 'یہ اسکرین پر موجود کیس سے مختلف معلوم ہوتا ہے۔ نیا کیس شروع کریں یا موجودہ میں شامل کریں؟',
+    roman: 'Yeh screen par mojood case se mukhtalif maloom hota hai. Naya case shuru karein ya mojooda mein shamil karein?'
+  } as Tri,
+  conflictNew: { en: 'Start a new case', ur: 'نیا کیس شروع کریں', roman: 'Naya case shuru karein' } as Tri,
+  conflictAdd: { en: 'Add to this case', ur: 'اسی کیس میں شامل کریں', roman: 'Isi case mein shamil karein' } as Tri,
+  demoBadge: { en: 'DEMO', ur: 'مثال', roman: 'DEMO' } as Tri,
+  provisional: {
+    en: 'Provisional — some heirs are still unknown',
+    ur: 'عارضی — کچھ وارث ابھی معلوم نہیں',
+    roman: 'Arzi — kuch waris abhi maloom nahi'
+  } as Tri,
+  askThis: { en: 'Answer this and I will refine the answer:', ur: 'یہ بتائیں تو جواب مزید درست ہو جائے گا:', roman: 'Yeh batayein to jawab mazeed durust ho jaye ga:' } as Tri,
   gateTitle: {
     en: 'Check these facts before we prepare your papers',
     ur: 'کاغذات تیار کرنے سے پہلے یہ حقائق جانچ لیں',

@@ -11,11 +11,13 @@ export type StoredCase = {
   facts: CaseFacts;
   graph: HeirGraph | null;
   ts: number;
+  /** F1: a demo case must never be mistaken for the user's own case. */
+  demo?: boolean;
 };
 
-export function saveCase(facts: CaseFacts, graph: HeirGraph | null): void {
+export function saveCase(facts: CaseFacts, graph: HeirGraph | null, demo = false): void {
   try {
-    const payload: StoredCase = { facts, graph, ts: Date.now() };
+    const payload: StoredCase = { facts, graph, ts: Date.now(), demo };
     localStorage.setItem(KEY, JSON.stringify(payload));
   } catch { /* quota */ }
 }
