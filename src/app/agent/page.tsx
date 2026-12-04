@@ -656,6 +656,11 @@ export default function AgentPage() {
     setInput('');
     setPending([]);
     setNotice('');
+    // F1: the case panel must never show the PREVIOUS case's graph while this turn runs
+    // (or after it, when this turn is a question and not a new graph).
+    setLastGraph(null);
+    setSharesOut(null);
+    setEngineTool(null);
     // the toast about leaving the demo case must survive the per-turn notice reset
     if (iso === 'ok-new') setNotice(cA(AGENT_UI.newCaseStarted));
     setBusy(true);

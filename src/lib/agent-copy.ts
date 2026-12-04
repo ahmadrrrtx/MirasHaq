@@ -139,6 +139,8 @@ export const AGENT_UI = {
     compute: { en: 'Calculated shares', ur: 'حصے نکالے', roman: 'Hisse nikale' } as Tri,
     law: { en: 'Checked the law', ur: 'قانون دیکھا', roman: 'Qanoon dekha' } as Tri,
     draft: { en: 'Prepared a draft', ur: 'ڈرافٹ تیار کیا', roman: 'Draft tayyar kiya' } as Tri,
+    parse: { en: 'Read the family details', ur: 'خاندانی تفصیل پڑھی', roman: 'Khandani tafseel parhi' } as Tri,
+    other: { en: 'Ran a check', ur: 'جانچ کی', roman: 'Jaanch ki' } as Tri,
     detail: { en: 'Details', ur: 'تفصیل', roman: 'Tafseel' } as Tri
   }
 };

@@ -25,7 +25,19 @@ export function ToolCard({ tool }: { tool: ToolCall }) {
 
   const isCompute = /faraid|compute|engine/.test(tool.name);
   const isLaw = /law|statute/.test(tool.name);
-  const human = isCompute ? AGENT_UI.toolHuman.compute[L] : isLaw ? AGENT_UI.toolHuman.law[L] : AGENT_UI.toolHuman.draft[L];
+  const isDraft = /draft|render/.test(tool.name);
+  const isParse = /parse|graph/.test(tool.name);
+  // R4: the human line must name what actually ran. Only a draft_renderer call may
+  // ever say "Prepared a draft" — a graph parse is not a draft.
+  const human = isCompute
+    ? AGENT_UI.toolHuman.compute[L]
+    : isLaw
+      ? AGENT_UI.toolHuman.law[L]
+      : isDraft
+        ? AGENT_UI.toolHuman.draft[L]
+        : isParse
+          ? AGENT_UI.toolHuman.parse[L]
+          : AGENT_UI.toolHuman.other[L];
   // "Calculated shares" + the real count, e.g. "for 4 heirs, Σ=1"
   const suffix = isCompute && /(\d+)\s*heirs/.test(tool.detail) ? tool.detail.replace(/^(\d+)\s*heirs.*$/, '$1') : null;
   const forHeirs = suffix
