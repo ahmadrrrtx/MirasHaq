@@ -406,7 +406,9 @@ async function streamQaCall(
           }
         }
         const fin = parser.finish();
-        if (fin.reply) {
+        // An empty/garbled stream must NOT win over a deterministic answer (F2):
+        // treat "no reply text" as a provider failure and fall through.
+        if (fin.reply && fin.reply.trim().length > 0) {
           // if streaming missed part of reply, top it up as one delta
           if (!fin.streamedReply || !fin.reply.startsWith(fin.streamedReply.slice(0, 60))) {
             const missing = fin.reply.startsWith(fin.streamedReply) ? fin.reply.slice(fin.streamedReply.length) : fin.reply;
@@ -458,7 +460,12 @@ async function streamQaCall(
 
   // 3) Offline deterministic template (still streamed in small chunks)
   emit({ type: 'status', phase: 'thinking' });
-  const off = offlineReply(locale, detectFlow(userText), searchStatutes(userText, MODE_CONFIG[mode].k), detectAnatomy(userText));
+  // 6.5C: when the provider floor is reached, the composed deterministic answer is
+  // still an ANSWER (contract a/b/c) — it must not be replaced by a bare law echo.
+  const deterministic = composed
+    ? { reply: composed.reply, followUps: composed.followUps, citations: composed.citations }
+    : null;
+  const off = deterministic ?? offlineReply(locale, detectFlow(userText), searchStatutes(userText, MODE_CONFIG[mode].k), detectAnatomy(userText));
   emit({ type: 'thinking', delta: locale === 'ur' ? 'آن لائن ٹیمپلیٹ — باقاعدہ جواب کے لیے انٹرنیٹ چیک کریں۔' : 'Offline template — connect for the full grounded answer.' });
   const chunks = off.reply.match(/.{1,90}(\s|$)/g) ?? [off.reply];
   for (const c of chunks) {
@@ -471,6 +478,7 @@ async function streamQaCall(
   const fuOff = mergedOff.followUps.length ? mergedOff.followUps : fallback.followUps;
   emit({
     type: 'done', kind: 'reply',
+    reply: off.reply.slice(0, 2500),
     followUps: fuOff,
     citations: mergedOff.citations,
     sources: mergedOff.citations.length ? resolveSources(mergedOff.citations) : fallback.sources,
@@ -890,9 +898,17 @@ export async function POST(req: Request) {
                 tools: [{ name: 'parse_graph', detail: `${g.heirs.length} heirs · zod ok`, ok: true }, ...lawTools]
               });
             } else {
-              // fall back to a grounded reply
+              // No graph from the model chain → still answer from the deterministic layer
+              // (F2): the turn must never end on a law-hit echo with no reply.
               emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-              await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback);
+              const composedFlat = composeAnswer({ text: convo, analysis });
+              await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback, {
+                reply: composedFlat.reply,
+                followUps: composedFlat.followUps,
+                citations: composedFlat.sources,
+                analysis: publicAnalysis(analysis),
+                nextStep: { id: composedFlat.nextStep.id, label: composedFlat.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composedFlat.nextStep.id] }
+              });
             }
             return;
           }
@@ -988,7 +1004,13 @@ export async function POST(req: Request) {
       provider: qa.provider, fileRead, extracted, tools: lawTools, ...tailMeta
     });
   }
-  const off = offlineReply(locale, flow, hits, anatomy);
+  // F2: when the provider floor is reached the composed deterministic answer IS the
+  // answer — a bare statute echo is what produced the production complaint.
+  const off = {
+    reply: composedTail.reply,
+    followUps: composedTail.followUps,
+    citations: composedTail.sources
+  };
   const mergedOff = mergeComposed({ followUps: off.followUps, citations: off.citations }, composedTailAsCitations(composedTail));
   return NextResponse.json({
     kind: 'reply', reply: off.reply,

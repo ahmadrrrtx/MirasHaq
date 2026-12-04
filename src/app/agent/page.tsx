@@ -473,12 +473,11 @@ export default function AgentPage() {
    *  · a real case exists and this message is a different situation (other district / other
    *    respondent) → ask: start a new case, or add to the current one
    */
-  function isolateTurn(text: string): 'ok' | 'asked-new' {
+  function isolateTurn(text: string): 'ok' | 'ok-new' | 'asked-new' {
     const a = analyseTurn(text);
     if (demoLoaded) {
       freshCase(`c${Date.now().toString(36)}`);
-      setNotice(cA(AGENT_UI.newCaseStarted));
-      return 'ok';
+      return 'ok-new';
     }
     const cur = factsState.deceased.province ?? lastGraph?.jurisdiction ?? null;
     const curPlace = (factsState.deceased as { place?: string }).place ?? null;
@@ -635,7 +634,8 @@ export default function AgentPage() {
   async function send(custom?: string) {
     const text = (custom ?? input).trim();
     // F1: never let an answer land on somebody else's case (demo or a different dispute).
-    if (text && isolateTurn(text) === 'asked-new') return;
+    const iso = text ? isolateTurn(text) : 'ok';
+    if (iso === 'asked-new') return;
     if (!firstUserRef.current && text) firstUserRef.current = text.slice(0, 60);
     const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
     const files = pending.filter((p) => p.mime !== 'text/inlined');
@@ -656,6 +656,8 @@ export default function AgentPage() {
     setInput('');
     setPending([]);
     setNotice('');
+    // the toast about leaving the demo case must survive the per-turn notice reset
+    if (iso === 'ok-new') setNotice(cA(AGENT_UI.newCaseStarted));
     setBusy(true);
     setDraftDoc(false);
     setServerStep(null);
@@ -772,11 +774,13 @@ export default function AgentPage() {
             if (kind === 'graph' && ev.graph) {
               const g = ev.graph as HeirGraph;
               setLastGraph(g);
-              // (F2) the answer text the server composed comes with the graph — it is
-              // never just a facts echo; the summary card is extra, not a substitute.
+              // (F2) the answer the server composed comes WITH the graph — the reply is
+              // a normal reply bubble (so sources, chips and ONE next step attach to it).
+              // The graph itself is shown by the case panel, not instead of the answer.
+              setNotice(t.agent.summaryHead);
               finalMsg = {
                 role: 'agent',
-                kind: 'summary',
+                kind: 'reply',
                 text: (streamedAnswer.trim() || (ev.reply as string) || summaryFor(g)),
                 tools,
                 sources: ev.sources as Msg['sources'],

@@ -129,15 +129,16 @@ const PROVINCE_NAMES: { re: RegExp; id: 'PUNJAB' | 'SINDH' | 'KPK' | 'ICT' }[] =
   { re: /\bislamabad|اسلام آباد|ict\b/i, id: 'ICT' }
 ];
 
+// Word-bounded on EVERY alternative — "faisalabad" must never read as "aba" (father).
 const RESPONDENTS: { re: RegExp; rel: Analysis['respondentRel']; ur: string }[] = [
-  { re: /\buncle|chacha|chacha|taya|mamu|mama|phupha|khaloo|ماموں|چچا|تایا\b/i, rel: 'uncle', ur: 'uncle' },
-  { re: /\bbrother|bhai|بھائی\b/i, rel: 'brother', ur: 'brother' },
-  { re: /\bcousin|chachera|tayara|کزن\b/i, rel: 'cousin', ur: 'cousin' },
-  { re: /\bhusband|shohar|khawand|شوہر\b/i, rel: 'other', ur: 'husband' },
-  { re: /\bwife|biwi|begum|بیوی\b/i, rel: 'other', ur: 'wife' },
-  { re: /\bstepbrother|sautela\b/i, rel: 'other', ur: 'step-brother' },
-  { re: /\bfather|walid|aba|abba|والد\b/i, rel: 'father', ur: 'father' },
-  { re: /\bmother|walida|ammi|والدہ\b/i, rel: 'mother', ur: 'mother' }
+  { re: /\b(?:uncle|chacha|taya|mamu|mama|phupha|khaloo)\b|ماموں|چچا|تایا/i, rel: 'uncle', ur: 'uncle' },
+  { re: /\b(?:brother|bhai)\b|بھائی/i, rel: 'brother', ur: 'brother' },
+  { re: /\b(?:cousin|chachera|tayara)\b|کزن/i, rel: 'cousin', ur: 'cousin' },
+  { re: /\b(?:husband|shohar|khawand)\b|شوہر/i, rel: 'other', ur: 'husband' },
+  { re: /\b(?:wife|biwi|begum)\b|بیوی/i, rel: 'other', ur: 'wife' },
+  { re: /\b(?:stepbrother|sautela)\b/i, rel: 'other', ur: 'step-brother' },
+  { re: /\b(?:father|walid|aba|abba)\b|والد/i, rel: 'father', ur: 'father' },
+  { re: /\b(?:mother|walida|ammi)\b|والدہ/i, rel: 'mother', ur: 'mother' }
 ];
 
 const ASSET_RES: { re: RegExp; kind: string }[] = [
@@ -480,6 +481,19 @@ export function composeAnswer(opts: {
     bits.push(g.provisional ? provText : finalText);
   }
 
+  // A request for papers still gets an answer here; the papers themselves are prepared
+  // only in Full case mode after the fact gate (F3) — say so instead of going silent.
+  if (a.wantsDraft) {
+    bits.push('');
+    bits.push(
+      L({
+        en: 'Papers are prepared in Full case mode, after you tick the facts on the case panel — nothing is drafted from a half-known case. The route below is what those papers are for.',
+        ur: 'کاغذات مکمل کیس موڈ میں تیار ہوتے ہیں، جب آپ کیس پینل میں حقائق کی تصدیق کریں — ادھورے کیس پر کوئی ڈرافٹ نہیں بنتا۔ نیچے دیا راستہ انہی کاغذات کے لیے ہے۔',
+        roman: 'Kaghazat mukammal case mode mein tayyar hote hain, jab aap case panel mein haqaiq ki tasdeeq karein — adhoore case par koi draft nahi banta. Neeche diya raasta inhi kaghazat ke liye hai.'
+      })
+    );
+  }
+
   const flow = flowForIntent(a.intent);
   const sources: { ref: string; sourceId: string }[] = [];
 
@@ -545,7 +559,7 @@ export function composeAnswer(opts: {
     bits.push(a.missingQuestion.text);
   }
 
-  const nextStep = opts.graphSummary || a.wantsNumbers ? NEXT.shares : flow ? NEXT.process : NEXT.answer;
+  const nextStep = opts.graphSummary || a.wantsNumbers ? NEXT.shares : flow ? NEXT.process : a.wantsDraft ? NEXT.papers : NEXT.answer;
 
   const seen = new Set<string>();
   const uniqSources = sources.filter((s) => (seen.has(s.sourceId) ? false : (seen.add(s.sourceId), true)));
