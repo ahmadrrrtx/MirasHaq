@@ -456,7 +456,7 @@ export function composeAnswer(opts: {
   if (a.place) facts.push(`${a.place.replace(/\b\w/g, (m) => m.toUpperCase())}`);
   if (a.deaths === 'both_parents') facts.push(L({ en: 'both parents deceased', ur: 'دونوں والدین کا انتقال', roman: 'dono walidain ka inteqal' }));
   else if (a.deaths === 'many') facts.push(L({ en: 'more than one death', ur: 'ایک سے زیادہ انتقال', roman: 'aik se zyada inteqal' }));
-  if (a.respondent) facts.push(L({ en: `the ${a.respondent} is holding it`, ur: `${a.respondent} کے پاس ہے`, roman: `${a.respondent} ke paas hai` }));
+  if (a.respondent && (a.intent === 'held_by_relative' || a.intent === 'sold_or_gifted')) facts.push(L({ en: `the ${a.respondent} is holding it`, ur: `${a.respondent} کے پاس ہے`, roman: `${a.respondent} ke paas hai` }));
   if (a.assetNote) facts.push(`${a.assetNote}${a.assetKinds.includes('land') ? L({ en: ' of land', ur: ' زمین', roman: ' zameen' }) : ''}`);
   else if (a.assetKinds.length) facts.push(a.assetKinds.join(', '));
 

@@ -140,7 +140,9 @@ function CaseTab({ graph, setGraph, facts, setFacts, onDemo, caseTitle, slots, e
           <IconEngine width={13} height={13} />
           {ws.demoBtn}
         </button>
-        <p className="mt-1.5 text-[10px] leading-4 text-[color:var(--ink-3)]">{ws.demoNote}</p>
+        {/* The example's own facts only make sense while no real case is loaded —
+            otherwise they read as this case's facts (found in the 6.5C video review). */}
+        {!graph && slots.known === 0 && <p className="mt-1.5 text-[10px] leading-4 text-[color:var(--ink-3)]">{ws.demoNote}</p>}
       </div>
 
       <table className="w-full rounded-xl border border-[color:var(--line)] text-[11px]">
