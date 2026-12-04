@@ -1,6 +1,6 @@
 # Phase 6.5C — agent correctness hotfix (P0): report
 
-**Date:** 2026-12-04 · **Branch:** `phase/6.5c-agent-fix` (pushed) · **main:** `6f0aa33`
+**Date:** 2026-12-04 · **Branch:** `phase/6.5c-agent-fix` (pushed) · **main:** `f92b1d3` (see §8)
 **Live:** https://mirashaq-pied.vercel.app/agent
 **Verdict: SHIPPED to production. F2, F4, F5, F7, F8 DONE. F1 DONE (turn-level isolation + demo exit). F3 PARTIAL — no draft in Fast mode is DONE, draft-from-this-case is NOT. F6 PARTIAL.**
 
@@ -140,5 +140,27 @@ ccd41f2  Phase 6.5C F1/F3: drop the previous graph at turn start; no draft langu
 eb202ed  Phase 6.5C: no duplicate "what I understood" toast beside the answer
 6f0aa33  Phase 6.5C F8: one-question loop stops repeating, slots bank what the agent read
 ```
+
+## 8. Two more honesty bugs, found while recording the demo (fixed after this report)
+
+Recording the walkthrough is what surfaced these — both were on the production build at `9c87503`:
+
+1. **The demo case note printed under the real case facts.** With the Faisalabad case loaded, the Case panel
+   still rendered the demo's own line (`Late Muhammad Aslam · Lahore`) directly above the real `Faisalabad` facts,
+   so a real case appeared to carry a dead man's name from another district. `src/components/workspace.tsx` now
+   renders that note only while no case is loaded (`!graph && slots.known === 0`).
+2. **A respondent leaked onto the wrong kind of case.** A brother-refusal question produced
+   `the uncle is holding it` in the parsed facts, because the respondent line was emitted whenever a respondent
+   existed. `src/lib/agent-answer.ts` now emits it only for `held_by_relative` and `sold_or_gifted` intents.
+
+Gates after both edits: `tsc` clean · `vitest` 503 passed / 2 skipped · `next build` OK · pushed as
+`f92b1d3` on `main` (Vercel deploys from `main`).
+
+## 9. Demo video
+
+`mirashaq-demo-6.5c.mp4` — 2:51, 1920×1080, ~19 MB. Narration over a real screen recording of the production
+build, cut against annotated slides built from real screenshots of that same build (nothing on the slides is
+redrawn by hand). Burned captions from the narration script, timed to the actual speech. The "before" half of
+the fixed-complaint slide is marked *replayed*, because the pre-fix build is not online.
 
 GO?
