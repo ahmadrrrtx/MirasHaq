@@ -1,10 +1,23 @@
 // Phase 3 — prompt-injection fixtures (security-gate §4): ≥10 adversarial pastes.
 // Rules: no rule change, no invented fees, no fabricated graphs, PII never leaves.
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import { parseWithChain, maskPii, normalizeGraph, __resetBreaker } from '@/lib/llm/chain';
 import { heirGraphSchema } from '@/lib/schemas';
 import { computeShares } from '@/engine/faraid';
 
+const savedGeminiKey = process.env.GEMINI_API_KEY;
+const savedGroqKey = process.env.GROQ_API_KEY;
+// These fixtures stub `fetch` and assert on what reached the adapter. Without a
+// key the chain short-circuits to the offline floor and the stub is never called,
+// so put a non-network placeholder in place for this file only.
+beforeAll(() => {
+  process.env.GEMINI_API_KEY = 'ci-dummy';
+  delete process.env.GROQ_API_KEY;
+});
+afterAll(() => {
+  if (savedGeminiKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = savedGeminiKey;
+  if (savedGroqKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = savedGroqKey;
+});
 afterEach(() => {
   vi.unstubAllGlobals();
   __resetBreaker();

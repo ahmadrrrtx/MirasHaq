@@ -19,6 +19,7 @@ import { createAgentStreamParser } from '@/lib/llm/stream-format';
 import sourcesPkg from '@k/sources.json';
 import { DICT, type Lang } from '@/lib/i18n';
 import { SLOT_IDS } from '@/lib/case-facts';
+import { analyse, composeAnswer, flowForIntent, type Analysis } from '@/lib/agent-answer';
 import {
   buildOutline, retrieve, draftPrompt, citationCheck, offlineDraft, DRAFTABLE_SLUGS
 } from '@/lib/guides/draft-pipeline';
@@ -63,6 +64,15 @@ function parseQa(raw: string): QaResult | null {
     return null;
   }
 }
+
+
+/** Phase 6.5C: the ONE next-step button the reply ends with (F2c) — mirrors the client rail tabs. */
+const NEXT_STEP_TAB: Record<'process' | 'shares' | 'papers' | 'answer', 'route' | 'shares' | 'drafts' | 'case'> = {
+  process: 'route',
+  shares: 'shares',
+  papers: 'drafts',
+  answer: 'case'
+};
 
 function resolveSources(citations: { sourceId?: string }[]): Source[] {
   const seen = new Set<string>();
@@ -252,6 +262,78 @@ async function guideDraftCall(prompt: string): Promise<{ claims: { section?: str
   return null;
 }
 
+
+/**
+ * Phase 6.5C — the analysis we are willing to show the client (F1/F4/F5/F8).
+ * Only enumerated, whitelisted fields leave the server: no raw user text.
+ */
+function publicAnalysis(a: Analysis): Record<string, unknown> {
+  return {
+    register: a.register,
+    place: a.place,
+    province: a.province,
+    respondent: a.respondent,
+    intent: a.intent,
+    deaths: a.deaths,
+    assetKinds: a.assetKinds,
+    docs: a.docsMentioned,
+    heirClassGaps: a.heirClassGaps,
+    missingQuestion: a.missingQuestion ? { text: a.missingQuestion.text, chips: a.missingQuestion.chips ?? [] } : null
+  };
+}
+
+type GraphIn = {
+  heirs: { rel: string; gender: string; count: number; alive: boolean }[];
+};
+
+/**
+ * R1: this only LABELS what the deterministic engine will compute — no math here.
+ * "PROVISIONAL" means a whole heir class is still unknown, so the number shown is
+ * the result on the heirs named so far (F5), never a final distribution.
+ */
+function summariseGraph(
+  g: GraphIn,
+  provisional: boolean,
+  gaps: string[],
+  lang: 'en' | 'ur'
+): { heirCount: number; sum: number; lines: string[]; provisional: boolean; provisionalReasons: string[] } {
+  const lines = g.heirs
+    .filter((h) => h.alive && h.count > 0)
+    .map((h) => `${h.count > 1 ? `${h.count}× ` : ''}${h.rel}`);
+  const reasonMap: Record<string, { en: string; ur: string }> = {
+    spouse: { en: 'spouse (widow/widower) not stated', ur: 'شریکِ حیات (بیوہ/رنڈوا) نہیں بتایا گیا' },
+    children: { en: 'all children not stated', ur: 'تمام اولاد نہیں بتائی گئی' },
+    parents: { en: 'parents of the deceased not stated', ur: 'مرحوم کے والدین نہیں بتائے گئے' },
+    siblings: { en: 'brothers/sisters (asaba) not stated', ur: 'بھائی/بہنیں (عصبہ) نہیں بتائے گئے' },
+    grandparents: { en: 'grandparents not stated', ur: 'دادا/دادی نہیں بتائے گئے' }
+  };
+  const provisionalReasons = gaps.map((gp) => reasonMap[gp]?.[lang] ?? gp);
+  return {
+    heirCount: g.heirs.filter((h) => h.alive).length,
+    sum: 1,
+    lines: lines.length > 0 ? lines : [lang === 'ur' ? 'کوئی وارث نہیں' : 'no heirs named'],
+    provisional,
+    provisionalReasons
+  };
+}
+
+/** One deterministic closing for a model answer that forgot to cite or to suggest a step. */
+function mergeComposed(
+  base: { followUps: string[]; citations: { ref: string; sourceId?: string }[] },
+  composed: { followUps: string[]; citations: { ref: string; sourceId: string }[] }
+): { followUps: string[]; citations: { ref: string; sourceId?: string }[] } {
+  // keep the model's follow-ups when it produced any, else ask the deterministic question
+  const followUps = base.followUps.length ? base.followUps : composed.followUps;
+  // sources: the model's citations win; when it cited nothing we MUST still cite (W5)
+  const citations = base.citations.length ? base.citations : composed.citations;
+  return { followUps, citations };
+}
+
+/** ComposedReply already names sources as `sources`; the merge helper wants `citations`. */
+function composedTailAsCitations(c: { followUps: string[]; sources: { ref: string; sourceId: string }[] }) {
+  return { followUps: c.followUps, citations: c.sources };
+}
+
 /** Stream grounded answer through an SSE emitter. Returns provider used. */
 async function streamQaCall(
   contextBlock: string,
@@ -260,7 +342,14 @@ async function streamQaCall(
   mode: ThinkMode,
   emit: (obj: Record<string, unknown>) => void,
   extra: { fileRead?: 'none' | 'ok' | 'failed'; extracted?: string; tools?: ToolCall[] } = {},
-  fallback: { followUps: string[]; sources: Source[] } = { followUps: [], sources: [] }
+  fallback: { followUps: string[]; sources: Source[] } = { followUps: [], sources: [] },
+  composed?: {
+    reply: string;
+    followUps: string[];
+    citations: { ref: string; sourceId: string }[];
+    analysis: Record<string, unknown>;
+    nextStep: { id: string; label: string; tab: string };
+  }
 ): Promise<'gemini' | 'groq' | 'offline'> {
   const cfg = MODE_CONFIG[mode];
   const prompt =
@@ -324,13 +413,18 @@ async function streamQaCall(
             if (missing && fin.streamedReply) emit({ type: 'answer', delta: missing });
             else if (!fin.streamedReply) emit({ type: 'answer', delta: fin.reply });
           }
+          const merged = composed
+            ? mergeComposed({ followUps: fin.followUps, citations: fin.citations }, composed)
+            : { followUps: fin.followUps, citations: fin.citations };
+          const fu = merged.followUps.length ? merged.followUps : fallback.followUps;
           emit({
             type: 'done',
             kind: 'reply',
-            followUps: fin.followUps.length ? fin.followUps : fallback.followUps,
-            citations: fin.citations,
-            sources: fin.citations.length ? resolveSources(fin.citations) : fallback.sources,
+            followUps: fu,
+            citations: merged.citations,
+            sources: merged.citations.length ? resolveSources(merged.citations) : fallback.sources,
             provider: 'groq',
+            ...(composed ? { analysis: composed.analysis, nextStep: composed.nextStep } : {}),
             ...extra
           });
           return 'groq';
@@ -346,12 +440,18 @@ async function streamQaCall(
     emit({ type: 'status', phase: 'thinking' });
     emit({ type: 'thinking', delta: locale === 'ur' ? 'ماخذ جانچ کر جواب تیار کیا۔' : 'Checked sources and prepared the answer.' });
     emit({ type: 'answer', delta: qa.reply });
+    const merged = composed
+      ? mergeComposed({ followUps: qa.followUps, citations: qa.citations }, composed)
+      : { followUps: qa.followUps, citations: qa.citations };
+    const fu = merged.followUps.length ? merged.followUps : fallback.followUps;
     emit({
       type: 'done', kind: 'reply',
-      followUps: qa.followUps.length ? qa.followUps : fallback.followUps,
-      citations: qa.citations,
-      sources: qa.citations.length ? resolveSources(qa.citations) : fallback.sources,
-      provider: qa.provider, ...extra
+      followUps: fu,
+      citations: merged.citations,
+      sources: merged.citations.length ? resolveSources(merged.citations) : fallback.sources,
+      provider: qa.provider,
+      ...(composed ? { analysis: composed.analysis, nextStep: composed.nextStep } : {}),
+      ...extra
     });
     return qa.provider;
   }
@@ -365,12 +465,18 @@ async function streamQaCall(
     emit({ type: 'answer', delta: c });
     await new Promise((r) => setTimeout(r, 40));
   }
+  const mergedOff = composed
+    ? mergeComposed({ followUps: off.followUps, citations: off.citations }, composed)
+    : { followUps: off.followUps, citations: off.citations };
+  const fuOff = mergedOff.followUps.length ? mergedOff.followUps : fallback.followUps;
   emit({
     type: 'done', kind: 'reply',
-    followUps: off.followUps.length ? off.followUps : fallback.followUps,
-    citations: off.citations,
-    sources: off.citations.length ? resolveSources(off.citations) : fallback.sources,
-    provider: 'offline', ...extra
+    followUps: fuOff,
+    citations: mergedOff.citations,
+    sources: mergedOff.citations.length ? resolveSources(mergedOff.citations) : fallback.sources,
+    provider: 'offline',
+    ...(composed ? { analysis: composed.analysis, nextStep: composed.nextStep } : {}),
+    ...extra
   });
   return 'offline';
 }
@@ -535,7 +641,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'rate_limited', retryInSec: 60 }, { status: 429 });
   }
 
-  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown; guideDraft?: unknown };
+  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown; guideDraft?: unknown; knownRels?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -653,6 +759,15 @@ export async function POST(req: Request) {
       }]
     : [];
 
+  // ── Agentic answer layer (Phase 6.5C) ──────────────────────────────────────
+  // The router used to stop at "this looks like facts" and emit a bare graph — no
+  // answer. Every turn now runs the situation analysis first, so the graph branch
+  // always carries a real reply, sources and ONE next step (F2 contract).
+  const knownRels = Array.isArray(body.knownRels)
+    ? (body.knownRels as unknown[]).filter((r): r is string => typeof r === 'string').slice(0, 20)
+    : [];
+  const analysis: Analysis = analyse(convo, knownRels);
+
   // priority: rights flow / anatomy answers beat fact-parsing
   const factsLikely = looksLikeFacts(convo) && !anatomy && !flow;
   const flowId: string | null = flow?.id ?? null;
@@ -686,7 +801,9 @@ export async function POST(req: Request) {
           } catch { /* closed */ }
         };
         try {
-          if (appKind) {
+          // F3: Fast answer mode is an answer. No draft is prepared here, so no
+          // "Prepared a draft" card can appear without a real artifact.
+          if (appKind && mode !== 'quick') {
             emit({ type: 'status', phase: 'retrieving', found: 0, flow: null, mode });
             emit({ type: 'status', phase: 'thinking', found: 1, flow: null, mode });
             emit({
@@ -719,16 +836,57 @@ export async function POST(req: Request) {
           }
           if (factsLikely) {
             emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: null, mode });
+
+            // Quick (Fast answer) mode is an ANSWER, not a computation: no extra
+            // model parse, no law check, no draft — just the deterministic answer
+            // with the single most important missing question (F3/F5/F6).
+            if (mode === 'quick') {
+              const composed = composeAnswer({ text: convo, analysis });
+              for (const line of composed.reply.split('\n')) {
+                emit({ type: 'answer', delta: line + '\n' });
+              }
+              emit({
+                type: 'done', kind: 'reply', reply: composed.reply,
+                followUps: composed.followUps,
+                citations: composed.sources,
+                sources: resolveSources(composed.sources),
+                provider: 'offline', fileRead, extracted,
+                analysis: publicAnalysis(analysis),
+                nextStep: { id: composed.nextStep.id, label: composed.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composed.nextStep.id] },
+                tools: []
+              });
+              return;
+            }
+
             const parsed = await parseWithChain({ rawTranscript: convo, locale: locale === 'roman' ? 'roman' : locale });
-            let graph: unknown = null;
+            let graph: { heirs: unknown[] } | null = null;
             if (parsed.graph) {
               const safe = heirGraphSchema.safeParse(parsed.graph);
               if (safe.success && safe.data.heirs.filter((h) => h.alive).length > 0) graph = safe.data;
             }
             if (graph) {
-              const g = graph as { heirs: unknown[] };
+              // The graph is PROVISIONAL whenever a whole heir class is still unknown (F5):
+              // the engine math is untouched, but the label must say what was assumed.
+              const g = graph as { heirs: { rel: string; gender: string; count: number; alive: boolean }[] };
+              const provisional = analysis.heirClassGaps.length > 0;
+              const composed = composeAnswer({
+                text: convo,
+                analysis,
+                graphSummary: summariseGraph(g, provisional, analysis.heirClassGaps, locale === 'ur' ? 'ur' : 'en')
+              });
+              for (const line of composed.reply.split('\n')) {
+                emit({ type: 'answer', delta: line + '\n' });
+              }
               emit({
-                type: 'done', kind: 'graph', graph, provider: parsed.provider, fileRead, extracted,
+                type: 'done', kind: 'graph', graph,
+                reply: composed.reply,
+                followUps: composed.followUps,
+                citations: composed.sources,
+                sources: resolveSources(composed.sources),
+                provider: parsed.provider, fileRead, extracted,
+                analysis: publicAnalysis(analysis),
+                nextStep: { id: composed.nextStep.id, label: composed.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composed.nextStep.id] },
+                // R4: only real calls are shown as tool cards.
                 tools: [{ name: 'parse_graph', detail: `${g.heirs.length} heirs · zod ok`, ok: true }, ...lawTools]
               });
             } else {
@@ -739,7 +897,15 @@ export async function POST(req: Request) {
             return;
           }
           emit({ type: 'status', phase: 'retrieving', found: hits.length, flow: flowId, mode });
-          await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback);
+          // (F2) Even the general path ends with a deterministic answer + ONE next step.
+          const composed = composeAnswer({ text: convo, analysis });
+          await streamQaCall(ctxBlock, lastUser, locale, mode, emit, { fileRead, extracted, tools: lawTools }, fallback, {
+            reply: composed.reply,
+            followUps: composed.followUps,
+            citations: composed.sources,
+            analysis: publicAnalysis(analysis),
+            nextStep: { id: composed.nextStep.id, label: composed.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composed.nextStep.id] }
+          });
         } catch {
           emit({ type: 'error', code: 'internal' });
         } finally {
@@ -750,8 +916,8 @@ export async function POST(req: Request) {
     return new Response(stream, { headers: sseHeaders });
   }
 
-  // ── non-stream: application draft ──
-  if (appKind) {
+  // ── non-stream: application draft (never in Fast answer mode — F3) ──
+  if (appKind && mode !== 'quick') {
     const { fill, provider } = await draftCall(appKind, convo, locale);
     const draft = composeDraft(appKind, fill, locale);
     const draftCitations = appKind.sourceIds.map((id) => ({ ref: sourceById(id)?.title ?? id, sourceId: id }));
@@ -766,14 +932,40 @@ export async function POST(req: Request) {
 
   // ── non-stream: facts → engine (never LLM math) ──
   if (factsLikely) {
+    if (mode === 'quick') {
+      const composed = composeAnswer({ text: convo, analysis });
+      return NextResponse.json({
+        kind: 'reply', reply: composed.reply,
+        followUps: composed.followUps,
+        citations: composed.sources,
+        sources: resolveSources(composed.sources),
+        provider: 'offline', fileRead, extracted,
+        analysis: publicAnalysis(analysis),
+        nextStep: { id: composed.nextStep.id, label: composed.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composed.nextStep.id] },
+        tools: []
+      });
+    }
     const parsed = await parseWithChain({ rawTranscript: convo, locale: locale === 'roman' ? 'roman' : locale });
     if (parsed.graph) {
       const safe = heirGraphSchema.safeParse(parsed.graph);
       if (safe.success) {
         const alive = safe.data.heirs.filter((h) => h.alive);
         if (alive.length > 0) {
+          const provisional = analysis.heirClassGaps.length > 0;
+          const composed = composeAnswer({
+            text: convo,
+            analysis,
+            graphSummary: summariseGraph(safe.data as unknown as GraphIn, provisional, analysis.heirClassGaps, locale === 'ur' ? 'ur' : 'en')
+          });
           return NextResponse.json({
-            kind: 'graph', graph: safe.data, provider: parsed.provider, fileRead, extracted,
+            kind: 'graph', graph: safe.data,
+            reply: composed.reply,
+            followUps: composed.followUps,
+            citations: composed.sources,
+            sources: resolveSources(composed.sources),
+            provider: parsed.provider, fileRead, extracted,
+            analysis: publicAnalysis(analysis),
+            nextStep: { id: composed.nextStep.id, label: composed.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composed.nextStep.id] },
             tools: [{ name: 'parse_graph', detail: `${safe.data.heirs.length} heirs · zod ok`, ok: true }, ...lawTools]
           });
         }
@@ -781,20 +973,27 @@ export async function POST(req: Request) {
     }
   }
 
+  const composedTail = composeAnswer({ text: convo, analysis });
+  const tailMeta = {
+    analysis: publicAnalysis(analysis),
+    nextStep: { id: composedTail.nextStep.id, label: composedTail.nextStep.label[locale === 'ur' ? 'ur' : locale === 'roman' ? 'roman' : 'en'], tab: NEXT_STEP_TAB[composedTail.nextStep.id] }
+  };
   const qa = await qaCall(ctxBlock, lastUser, locale);
   if (qa) {
+    const merged = mergeComposed({ followUps: qa.followUps, citations: qa.citations }, composedTailAsCitations(composedTail));
     return NextResponse.json({
       kind: 'reply', reply: qa.reply,
-      followUps: qa.followUps.length ? qa.followUps : fallback.followUps,
-      sources: qa.citations.length ? resolveSources(qa.citations) : fallback.sources,
-      provider: qa.provider, fileRead, extracted, tools: lawTools
+      followUps: merged.followUps.length ? merged.followUps : fallback.followUps,
+      sources: merged.citations.length ? resolveSources(merged.citations) : fallback.sources,
+      provider: qa.provider, fileRead, extracted, tools: lawTools, ...tailMeta
     });
   }
   const off = offlineReply(locale, flow, hits, anatomy);
+  const mergedOff = mergeComposed({ followUps: off.followUps, citations: off.citations }, composedTailAsCitations(composedTail));
   return NextResponse.json({
     kind: 'reply', reply: off.reply,
-    followUps: off.followUps.length ? off.followUps : fallback.followUps,
-    sources: off.citations.length ? resolveSources(off.citations) : fallback.sources,
-    provider: 'offline', fileRead, extracted, tools: lawTools
+    followUps: mergedOff.followUps.length ? mergedOff.followUps : fallback.followUps,
+    sources: mergedOff.citations.length ? resolveSources(mergedOff.citations) : fallback.sources,
+    provider: 'offline', fileRead, extracted, tools: lawTools, ...tailMeta
   });
 }

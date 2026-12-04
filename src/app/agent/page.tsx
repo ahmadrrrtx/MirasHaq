@@ -46,9 +46,49 @@ type Msg = {
 type PendingFile = { name: string; mime: string; b64: string };
 type ThinkMode = 'quick' | 'deep' | 'research';
 type Live = { phase: string; found: number; flow: string | null; thinking: string; answer: string };
+/** What /api/agent actually read from this turn — whitelisted fields only (F1/F4/F5/F8). */
+type AgentAnalysis = {
+  register?: 'en' | 'ur' | 'roman';
+  place?: string | null;
+  province?: string | null;
+  respondent?: string | null;
+  intent?: string;
+  deaths?: string;
+  assetKinds?: string[];
+  docs?: string[];
+  heirClassGaps?: string[];
+  missingQuestion?: { text: string; chips: string[] } | null;
+};
 
 const CHAT_KEY = 'mirashaq:agent-chat';
 const MODE_KEY = 'mirashaq:think-mode';
+
+
+/**
+ * Client-side pre-read of the user's turn (F1 only). The server does the real
+ * analysis; this is used to decide whether the message belongs to the case on
+ * screen — never to compute anything. Grammar: district + who is holding it.
+ */
+const PLACE_WORDS = [
+  'faisalabad', 'fsd', 'lahore', 'multan', 'gujranwala', 'sialkot', 'rawalpindi', 'islamabad',
+  'peshawar', 'karachi', 'hyderabad', 'quetta', 'bahawalpur', 'sargodha', 'jhang', 'khanewal',
+  'okara', 'sahiwal', 'sheikhupura', 'kasur', 'jhelum', 'gujrat', 'mardan', 'swat', 'abbottabad',
+  'sukkur', 'larkana', 'nawabshah', 'dera ghazi khan', 'dg khan', 'chakwal', 'attock', 'vehari',
+  'toba tek singh', 'chiniot', 'mianwali', 'bhakkar', 'layyah', 'muzaffargarh', 'rahim yar khan'
+];
+const REL_WORDS: [RegExp, string][] = [
+  [/\b(uncle|chacha|taya|mamu|phupha|khaloo)\b/i, 'uncle'],
+  [/\b(brother|bhai)\b/i, 'brother'],
+  [/\b(cousin|chachera|tayara)\b/i, 'cousin'],
+  [/\bhusband|shohar\b/i, 'husband'],
+  [/\bwife|biwi\b/i, 'wife']
+];
+function analyseTurn(text: string): AgentAnalysis {
+  const t = text.toLowerCase();
+  const place = PLACE_WORDS.find((p) => new RegExp(`\\b${p}\\b`).test(t)) ?? null;
+  const respondent = REL_WORDS.find(([re]) => re.test(t))?.[1] ?? null;
+  return { place, respondent };
+}
 
 function relName(rel: string, ur: boolean): string {
   const l = REL_LABELS[rel as keyof typeof REL_LABELS];
@@ -115,7 +155,7 @@ export default function AgentPage() {
   // Phase-4: the case travels to /drafts through localStorage (on-device only).
   // Skip the empty initial state so opening /agent never wipes an existing case.
   useEffect(() => {
-    if (factsState.heirs.length > 0 || lastGraph) saveCase(factsState, lastGraph);
+    if (factsState.heirs.length > 0 || lastGraph) saveCase(factsState, lastGraph, demoLoaded);
   }, [factsState, lastGraph]);
   // Phase-5: hydrate the case handed over by /hisse (Send to Agent). Runs once
   // on mount AFTER the guarded save above, so an empty open never wipes a case.
@@ -140,6 +180,13 @@ export default function AgentPage() {
   const [engineTool, setEngineTool] = useState<ToolCall | null>(null);
   const [highlightSourceId, setHighlightSourceId] = useState<string | null>(null);
   const [demoLoaded, setDemoLoaded] = useState(false);
+  // Phase 6.5C (F1): every case carries its own id; a demo case is marked as such and
+  // is never written over a real case without the user saying so.
+  const [caseId, setCaseId] = useState<string>('c0');
+  const [lastAnalysis, setLastAnalysis] = useState<AgentAnalysis | null>(null);
+  const [serverStep, setServerStep] = useState<{ label: string; tab: WsTab; id: string } | null>(null);
+  // F1: a turn that belongs to another situation — the user decides, we do not guess.
+  const [conflict, setConflict] = useState<{ text: string; analysis: AgentAnalysis } | null>(null);
   const [draftSeen, setDraftSeen] = useState(false);
   const [lawSeen, setLawSeen] = useState(false);
   const [verifySeen, setVerifySeen] = useState(false);
@@ -388,8 +435,63 @@ export default function AgentPage() {
   }), [factsState, lastGraph]);
   const slots = useMemo(() => computeSlots(facts), [facts]);
   const caseTitle = demoLoaded
-    ? DEMO_TITLE[lang === 'ur' ? 'ur' : lang === 'roman' ? 'roman' : 'en']
-    : facts.deceased.name || t.ws.caseNew;
+    ? `${cA(AGENT_UI.demoBadge)} · ${DEMO_TITLE[lang === 'ur' ? 'ur' : lang === 'roman' ? 'roman' : 'en']}`
+    : facts.deceased.name || titleFromAnalysis(lastAnalysis) || t.ws.caseNew;
+
+  /** F1: a fresh case object — everything case-scoped starts empty, never inherited. */
+  function freshCase(id: string) {
+    setCaseId(id);
+    setLastGraph(null);
+    setSharesOut(null);
+    setEngineTool(null);
+    setFactsState(EMPTY_FACTS);
+    setConfirmed(false);
+    setDraftSeen(false);
+    setLawSeen(false);
+    setVerifySeen(false);
+    setRouteSeen(false);
+    setDraftDoc(false);
+    setLastAnalysis(null);
+    setServerStep(null);
+    setRailCurrent(undefined);
+    setDemoLoaded(false);
+  }
+
+  /** Case title from what the user actually said (place + relation), else the neutral label. */
+  function titleFromAnalysis(a: AgentAnalysis | null): string {
+    if (!a) return '';
+    const place = a.place ? a.place.replace(/\b\w/g, (m) => m.toUpperCase()) : '';
+    const rel = a.respondent ?? '';
+    if (place && rel) return `${place} — ${rel}`;
+    if (place) return place;
+    return '';
+  }
+
+  /**
+   * F1 — case isolation on every turn.
+   *  · demo case loaded → a real message starts a NEW case, the demo is dropped, toast shown
+   *  · a real case exists and this message is a different situation (other district / other
+   *    respondent) → ask: start a new case, or add to the current one
+   */
+  function isolateTurn(text: string): 'ok' | 'asked-new' {
+    const a = analyseTurn(text);
+    if (demoLoaded) {
+      freshCase(`c${Date.now().toString(36)}`);
+      setNotice(cA(AGENT_UI.newCaseStarted));
+      return 'ok';
+    }
+    const cur = factsState.deceased.province ?? lastGraph?.jurisdiction ?? null;
+    const curPlace = (factsState.deceased as { place?: string }).place ?? null;
+    const curRel = (factsState.dispute ?? null) as string | null;
+    const different =
+      (!!a.place && !!curPlace && a.place !== curPlace) ||
+      (!!a.respondent && !!curRel && a.respondent !== curRel);
+    if (different && (lastGraph || factsState.heirs.length > 0)) {
+      setConflict({ text, analysis: a });
+      return 'asked-new';
+    }
+    return 'ok';
+  }
 
   /** "Load demo case" — instant, fully offline (R5). */
   function loadDemo() {
@@ -532,6 +634,8 @@ export default function AgentPage() {
   /* ————— send (streaming) ————— */
   async function send(custom?: string) {
     const text = (custom ?? input).trim();
+    // F1: never let an answer land on somebody else's case (demo or a different dispute).
+    if (text && isolateTurn(text) === 'asked-new') return;
     if (!firstUserRef.current && text) firstUserRef.current = text.slice(0, 60);
     const inlined = pending.filter((p) => p.mime === 'text/inlined').map((p) => p.b64).join('\n---\n');
     const files = pending.filter((p) => p.mime !== 'text/inlined');
@@ -554,6 +658,7 @@ export default function AgentPage() {
     setNotice('');
     setBusy(true);
     setDraftDoc(false);
+    setServerStep(null);
     setLive({ phase: 'retrieving', found: 0, flow: null, thinking: '', answer: '' });
 
     const history = [...msgs, { role: 'user' as const, text: display }]
@@ -591,7 +696,9 @@ export default function AgentPage() {
         // slot intake: real known/missing counts so the agent asks only for gaps (§5)
         body: JSON.stringify({
           messages: history, locale: lang, mode, files: payload, stream: true,
-          slots: { known: slots.known, missing: slots.missing }
+          slots: { known: slots.known, missing: slots.missing },
+          // F8: relatives we already know, so the agent asks only for what is new
+          knownRels: factsState.heirs.map((h) => h.rel)
         }),
         signal: ctrl.signal
       });
@@ -650,10 +757,31 @@ export default function AgentPage() {
             if (fileRead === 'failed') addMsg({ role: 'agent', kind: 'error', text: t.agent.fileFail });
             else if (fileRead === 'ok' && extracted) addMsg({ role: 'agent', text: `${t.agent.fileOk}\n\n${extracted.slice(0, 600)}` });
 
+            // F2/F6: the server's single next step + its analysis drive the rail and the button.
+            const evAnalysis = (ev.analysis as AgentAnalysis | undefined) ?? null;
+            if (evAnalysis) {
+              setLastAnalysis(evAnalysis);
+              if (evAnalysis.place && !factsState.deceased.name) {
+                const title = titleFromAnalysis(evAnalysis);
+                if (title) setFactsState((prev) => ({ ...prev, deceased: { ...prev.deceased, name: title } }));
+              }
+            }
+            const evStep = ev.nextStep as { id: string; label: string; tab: WsTab } | undefined;
+            setServerStep(evStep ? { id: evStep.id, label: evStep.label, tab: evStep.tab } : null);
+
             if (kind === 'graph' && ev.graph) {
               const g = ev.graph as HeirGraph;
               setLastGraph(g);
-              finalMsg = { role: 'agent', kind: 'summary', text: summaryFor(g), tools, sources: ev.sources as Msg['sources'] };
+              // (F2) the answer text the server composed comes with the graph — it is
+              // never just a facts echo; the summary card is extra, not a substitute.
+              finalMsg = {
+                role: 'agent',
+                kind: 'summary',
+                text: (streamedAnswer.trim() || (ev.reply as string) || summaryFor(g)),
+                tools,
+                sources: ev.sources as Msg['sources'],
+                followUps: ev.followUps as string[] | undefined
+              };
             } else if (kind === 'draft' && ev.draft) {
               const d = ev.draft as DraftMeta;
               setDraftSeen(true);
@@ -685,7 +813,7 @@ export default function AgentPage() {
       if (finalMsg) {
         addMsg(finalMsg);
         if (finalMsg.kind === 'draft' && finalMsg.draft) {
-          setArtifacts((prev) => addArtifact(prev, { title: finalMsg!.draft!.title, kind: 'draft', body: finalMsg!.text }));
+          setArtifacts((prev) => addArtifact(prev, { title: finalMsg!.draft!.title, kind: 'draft', body: finalMsg!.text, caseId, demo: demoLoaded }));
           setNotice(t.agent.artifactSaved);
         }
       }
@@ -733,6 +861,9 @@ export default function AgentPage() {
 
   /** The single next step offered under an agent reply (G3). */
   function nextStep(): { label: string; tab: WsTab; testId: string } | null {
+    // The server answered this turn with one step derived from its own analysis of the
+    // user's words (F2c) — use it instead of guessing from the rail.
+    if (serverStep) return { label: serverStep.label, tab: serverStep.tab, testId: `next-${serverStep.id}` };
     if (!lastGraph) return { label: cA(AGENT_UI.choiceGuided), tab: 'case', testId: 'next-guided' };
     if (!railDone.shares) return { label: cA(AGENT_UI.nextShares), tab: 'shares', testId: 'next-shares' };
     if (!railDone.process) return { label: cA(AGENT_UI.nextProcess), tab: 'route', testId: 'next-process' };
@@ -1115,6 +1246,29 @@ export default function AgentPage() {
                         </div>
                       )}
 
+                      {/* F8: the single most important missing fact, with tap chips. */}
+                      {m.role === 'agent' && i === msgs.length - 1 && !busy && !live
+                        && lastAnalysis?.missingQuestion?.chips?.length ? (
+                        <div className="mt-2.5" data-testid="missing-chips">
+                          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[#0f766e]">
+                            {cA(AGENT_UI.askThis)}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {lastAnalysis.missingQuestion.chips.map((chip) => (
+                              <button
+                                key={chip}
+                                type="button"
+                                data-testid="missing-chip"
+                                onClick={() => send(chip)}
+                                className="rounded-full border border-[#0f4c46]/40 bg-white px-2.5 py-1 text-[11px] font-medium text-[#0f4c46] transition hover:bg-[#e6f2f1]"
+                              >
+                                {chip}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
                       {/* G3: every agent reply ends with exactly ONE suggested next step.
                           It walks the rail: facts → shares → process → papers. */}
                       {m.role === 'agent' && i === msgs.length - 1 && !busy && !live && nextStep() && (
@@ -1209,6 +1363,44 @@ export default function AgentPage() {
           </button>
         )}
 
+        {/* F1 — the user decides whether this is a new case; we never silently merge. */}
+        {conflict && (
+          <div
+            data-testid="case-conflict"
+            className="mx-4 mb-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 sm:mx-6"
+          >
+            <p className="mb-2 font-semibold">{cA(AGENT_UI.conflictAsk)}</p>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-testid="conflict-new"
+                onClick={() => {
+                  const t0 = conflict.text;
+                  freshCase(`c${Date.now().toString(36)}`);
+                  setConflict(null);
+                  setNotice(cA(AGENT_UI.newCaseStarted));
+                  void send(t0);
+                }}
+                className="rounded-lg bg-[#0f4c46] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#0b3b36]"
+              >
+                {cA(AGENT_UI.conflictNew)}
+              </button>
+              <button
+                type="button"
+                data-testid="conflict-add"
+                onClick={() => {
+                  const t0 = conflict.text;
+                  setConflict(null);
+                  void send(t0);
+                }}
+                className="rounded-lg border border-amber-400 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+              >
+                {cA(AGENT_UI.conflictAdd)}
+              </button>
+            </div>
+          </div>
+        )}
+
         {notice && (
           <div className="mx-4 mb-1.5 rounded-lg border border-[color:var(--line)] bg-[color:var(--brand-paper)] px-3 py-1.5 text-xs text-[color:var(--ink-2)] sm:mx-6">
             {notice}
@@ -1220,6 +1412,14 @@ export default function AgentPage() {
         {mode === 'research' && (
           <div className="border-t border-[color:var(--line)] bg-[color:var(--brand-paper)]/60 px-4 pt-3 sm:px-6">
             <GuideDraftPanel />
+          </div>
+        )}
+
+        {/* F8/F5: what the agent still needs, and whether the shares shown are provisional. */}
+        {lastAnalysis && (lastAnalysis.heirClassGaps?.length ?? 0) > 0 && (
+          <div className="border-t border-[color:var(--line)] bg-amber-50/70 px-4 py-1.5 text-[11px] text-amber-900 sm:px-6">
+            <span className="font-semibold">{cA(AGENT_UI.provisional)}</span>
+            {lastAnalysis.place ? <span className="ms-1 text-amber-800">· {lastAnalysis.place}</span> : null}
           </div>
         )}
 
