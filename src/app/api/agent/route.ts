@@ -649,7 +649,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'rate_limited', retryInSec: 60 }, { status: 429 });
   }
 
-  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown; guideDraft?: unknown; knownRels?: unknown };
+  let body: { messages?: unknown; locale?: unknown; files?: unknown; mode?: unknown; stream?: unknown; slots?: unknown; guideDraft?: unknown; knownRels?: unknown; answeredQuestions?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -774,7 +774,12 @@ export async function POST(req: Request) {
   const knownRels = Array.isArray(body.knownRels)
     ? (body.knownRels as unknown[]).filter((r): r is string => typeof r === 'string').slice(0, 20)
     : [];
-  const analysis: Analysis = analyse(convo, knownRels);
+  // F8: the client echoes back the questions it has already shown the user, so the
+  // agent asks the NEXT missing fact instead of repeating itself every turn.
+  const answeredQuestions = Array.isArray(body.answeredQuestions)
+    ? (body.answeredQuestions as unknown[]).filter((q): q is string => typeof q === 'string').slice(-8)
+    : [];
+  const analysis: Analysis = analyse(convo, knownRels, answeredQuestions);
 
   // priority: rights flow / anatomy answers beat fact-parsing
   const factsLikely = looksLikeFacts(convo) && !anatomy && !flow;

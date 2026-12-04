@@ -187,6 +187,8 @@ export default function AgentPage() {
   const [serverStep, setServerStep] = useState<{ label: string; tab: WsTab; id: string } | null>(null);
   // F1: a turn that belongs to another situation — the user decides, we do not guess.
   const [conflict, setConflict] = useState<{ text: string; analysis: AgentAnalysis } | null>(null);
+  // F8: every missing-question we have shown, so the next turn asks a different one.
+  const askedRef = useRef<string[]>([]);
   const [draftSeen, setDraftSeen] = useState(false);
   const [lawSeen, setLawSeen] = useState(false);
   const [verifySeen, setVerifySeen] = useState(false);
@@ -437,6 +439,26 @@ export default function AgentPage() {
   const caseTitle = demoLoaded
     ? `${cA(AGENT_UI.demoBadge)} · ${DEMO_TITLE[lang === 'ur' ? 'ur' : lang === 'roman' ? 'roman' : 'en']}`
     : facts.deceased.name || titleFromAnalysis(lastAnalysis) || t.ws.caseNew;
+
+  /** F8: fold the server's whitelisted analysis into the case slots (fill-only). */
+  const applyAnalysisToFacts = useCallback((a: AgentAnalysis) => {
+    setFactsState((prev) => {
+      const next: CaseFacts = { ...prev, deceased: { ...prev.deceased } };
+      if (a.place && !next.deceased.name) next.deceased.name = titleFromAnalysis(a) || next.deceased.name;
+      if (a.province && !next.deceased.province) next.deceased.province = a.province;
+      if (a.respondent && !next.dispute) {
+        next.dispute = `${a.respondent} holding the property`;
+      }
+      if ((a.assetKinds?.length ?? 0) > 0 && next.assets.length === 0) {
+        next.assets = (a.assetKinds ?? []).slice(0, 4).map((type) => ({ type }));
+      }
+      if ((a.docs?.length ?? 0) > 0 && (next.documents_held?.length ?? 0) === 0) {
+        next.documents_held = (a.docs ?? []).filter((d) => d !== 'unspecified_proof').slice(0, 4);
+      }
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** F1: a fresh case object — everything case-scoped starts empty, never inherited. */
   function freshCase(id: string) {
@@ -705,7 +727,9 @@ export default function AgentPage() {
           messages: history, locale: lang, mode, files: payload, stream: true,
           slots: { known: slots.known, missing: slots.missing },
           // F8: relatives we already know, so the agent asks only for what is new
-          knownRels: factsState.heirs.map((h) => h.rel)
+          knownRels: factsState.heirs.map((h) => h.rel),
+          // F8: questions already asked — the agent must move to the next missing fact
+          answeredQuestions: askedRef.current.slice(-8)
         }),
         signal: ctrl.signal
       });
@@ -768,10 +792,11 @@ export default function AgentPage() {
             const evAnalysis = (ev.analysis as AgentAnalysis | undefined) ?? null;
             if (evAnalysis) {
               setLastAnalysis(evAnalysis);
-              if (evAnalysis.place && !factsState.deceased.name) {
-                const title = titleFromAnalysis(evAnalysis);
-                if (title) setFactsState((prev) => ({ ...prev, deceased: { ...prev.deceased, name: title } }));
-              }
+              const q = evAnalysis.missingQuestion?.text;
+              if (q && !askedRef.current.includes(q)) askedRef.current = [...askedRef.current, q].slice(-8);
+              // F8: bank the slots the agent actually read this turn (never overwrite
+              // something the user typed, never invent a value that is not in the text).
+              applyAnalysisToFacts(evAnalysis);
             }
             const evStep = ev.nextStep as { id: string; label: string; tab: WsTab } | undefined;
             setServerStep(evStep ? { id: evStep.id, label: evStep.label, tab: evStep.tab } : null);

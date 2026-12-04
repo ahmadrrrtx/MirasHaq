@@ -167,7 +167,7 @@ const DOC_RES: { re: RegExp; doc: string }[] = [
  * which heir classes are still unknown. Deterministic — no model involved, so the
  * same sentence always analyses the same way (and the tests can pin it).
  */
-export function analyse(text: string, knownHeirRels: string[] = []): Analysis {
+export function analyse(text: string, knownHeirRels: string[] = [], answeredQuestions: string[] = []): Analysis {
   const t = text.toLowerCase();
   const register = detectRegister(text);
 
@@ -246,7 +246,7 @@ export function analyse(text: string, knownHeirRels: string[] = []): Analysis {
   if (!saidParents && !has(['father', 'mother'])) gaps.push('parents');
   if (!saidSiblings && !has(['full_brother', 'full_sister', 'paternal_brother', 'maternal_brother'])) gaps.push('siblings');
 
-  const missingQuestion = buildMissingQuestion(gaps, { intent, deaths, respondent, respondentRel, place, docsMentioned, assetKinds }, register);
+  const missingQuestion = buildMissingQuestion(gaps, { intent, deaths, respondent, respondentRel, place, docsMentioned, assetKinds }, register, answeredQuestions);
 
   return {
     register, intent, place, province, respondent,
@@ -261,113 +261,118 @@ export function analyse(text: string, knownHeirRels: string[] = []): Analysis {
 function buildMissingQuestion(
   gaps: HeirClassGap[],
   ctx: { intent: Intent; deaths: Analysis['deaths']; respondent: string | null; respondentRel: Analysis['respondentRel']; place: string | null; docsMentioned: string[]; assetKinds: string[] },
-  reg: Reg
+  reg: Reg,
+  answeredQuestions: string[] = []
 ): Analysis['missingQuestion'] {
   const pick = <T>(r: Record<Reg, T>): T => r[reg] ?? r.en;
+  const Q = (text: Record<Reg, string>, chips: Record<Reg, string>[]) => ({
+    text: pick(text),
+    chips: chips.map((c) => pick(c))
+  });
+  // F8: never ask twice. Each candidate is compared with the questions the client says
+  // it already answered; the first un-answered one is this turn's single question.
+  const done = new Set(answeredQuestions.map((q) => q.trim()));
 
-  // Order of deaths comes first when two people died — it changes devolution (F4).
+  const candidates: { text: string; chips?: string[] }[] = [];
+
+  // 1. Order of deaths — two people died, and it changes devolution (F4).
   if (ctx.deaths === 'both_parents' || ctx.deaths === 'many') {
-    return {
-      text: pick({
-        en: 'Which parent died first — your father or your mother? The order changes who inherits from whom.',
-        ur: 'پہلے کون انتقال کر گیا — والد یا والدہ؟ ترتیب سے وراثت بدل جاتی ہے۔',
-        roman: 'Pehle kaun inteqal kar gaya — walid ya walida? Tarteeb se wirasat badal jati hai.'
-      }),
-      chips: [pick({ en: 'Father died first', ur: 'والد پہلے', roman: 'Walid pehle' }),
-              pick({ en: 'Mother died first', ur: 'والدہ پہلے', roman: 'Walida pehle' }),
-              pick({ en: 'Same time / not sure', ur: 'ایک ساتھ / معلوم نہیں', roman: 'Saath / maloom nahi' })]
-    };
+    candidates.push(Q({
+      en: 'Which parent died first — your father or your mother? The order changes who inherits from whom.',
+      ur: 'پہلے کون انتقال کر گیا — والد یا والدہ؟ ترتیب سے وراثت بدل جاتی ہے۔',
+      roman: 'Pehle kaun inteqal kar gaya — walid ya walida? Tarteeb se wirasat badal jati hai.'
+    }, [
+      { en: 'Father died first', ur: 'والد پہلے', roman: 'Walid pehle' },
+      { en: 'Mother died first', ur: 'والدہ پہلے', roman: 'Walida pehle' },
+      { en: 'Same time / not sure', ur: 'ایک ساتھ / معلوم نہیں', roman: 'Saath / maloom nahi' }
+    ]));
   }
-  // asaba / uncle question only when the holder is a collateral, not a spouse
+
+  // 2. Is the holder a co-heir (asaba)? Collaterals only — never a spouse.
   if (gaps.includes('siblings') && ctx.respondent && (ctx.respondentRel === 'uncle' || ctx.respondentRel === 'cousin' || ctx.respondentRel === 'brother')) {
-    return {
-      text: pick({
-        en: `Is the ${ctx.respondent} your late parent's brother (so also a legal heir of the estate), and is he alive?`,
-        ur: `کیا ${ctx.respondent} مرحوم کے بھائی ہیں (یعنی وراثت میں قانونی وارث بھی)، اور کیا وہ حیات ہیں؟`,
-        roman: `Kya ${ctx.respondent} marhum ke bhai hain (yani wirasat mein qanooni waris bhi), aur kya wo hayat hain?`
-      }),
-      chips: [pick({ en: 'Yes — parent’s brother, alive', ur: 'جی ہاں — والد کا بھائی، حیات', roman: 'Ji haan — walid ka bhai, hayat' }),
-              pick({ en: 'Yes, but he has died', ur: 'ہاں، مگر وہ فوت ہو گئے', roman: 'Haan, magar wo foot ho gaye' }),
-              pick({ en: 'No — only holding the land', ur: 'نہیں — صرف زمین رکھے ہوئے ہیں', roman: 'Nahi — sirf zameen rakhay huay' })]
-    };
+    candidates.push(Q({
+      en: `Is the ${ctx.respondent} your late parent's brother (so also a legal heir of the estate), and is he alive?`,
+      ur: `کیا ${ctx.respondent} مرحوم کے بھائی ہیں (یعنی وراثت میں قانونی وارث بھی)، اور کیا وہ حیات ہیں؟`,
+      roman: `Kya ${ctx.respondent} marhum ke bhai hain (yani wirasat mein qanooni waris bhi), aur kya wo hayat hain?`
+    }, [
+      { en: 'Yes — parent’s brother, alive', ur: 'جی ہاں — والد کا بھائی، حیات', roman: 'Ji haan — walid ka bhai, hayat' },
+      { en: 'Yes, but he has died', ur: 'ہاں، مگر وہ فوت ہو گئے', roman: 'Haan, magar wo foot ho gaye' },
+      { en: 'No — only holding the land', ur: 'نہیں — صرف زمین رکھے ہوئے ہیں', roman: 'Nahi — sirf zameen rakhay huay' }
+    ]));
   }
+
+  // 3. Spouse
   if (gaps.includes('spouse')) {
-    return {
-      text: pick({
-        en: 'Was the deceased married at the time of death — is the spouse (wife or husband) still alive?',
-        ur: 'انتقال کے وقت شادی شدہ تھے؟ شریکِ حیات (بیوی یا شوہر) حیات ہیں؟',
-        roman: 'Inteqal ke waqt shaadi shuda thay? Shareek-e-hayat (biwi ya shohar) hayat hain?'
-      }),
-      chips: [pick({ en: 'Yes, alive', ur: 'جی ہاں، حیات', roman: 'Ji haan, hayat' }),
-              pick({ en: 'No spouse', ur: 'شریکِ حیات نہیں', roman: 'Koi shareek-e-hayat nahi' }),
-              pick({ en: 'Not sure', ur: 'معلوم نہیں', roman: 'Maloom nahi' })]
-    };
+    candidates.push(Q({
+      en: 'Was the deceased married at the time of death — is the spouse (wife or husband) still alive?',
+      ur: 'انتقال کے وقت شادی شدہ تھے؟ شریکِ حیات (بیوی یا شوہر) حیات ہیں؟',
+      roman: 'Inteqal ke waqt shaadi shuda thay? Shareek-e-hayat (biwi ya shohar) hayat hain?'
+    }, [
+      { en: 'Yes, alive', ur: 'جی ہاں، حیات', roman: 'Ji haan, hayat' },
+      { en: 'No spouse', ur: 'شریکِ حیات نہیں', roman: 'Koi shareek-e-hayat nahi' },
+      { en: 'Not sure', ur: 'معلوم نہیں', roman: 'Maloom nahi' }
+    ]));
   }
+
+  // 4. Children
   if (gaps.includes('children')) {
-    return {
-      text: pick({
-        en: 'Who are the children of the deceased — sons and daughters, and how many of each?',
-        ur: 'مرحوم کی اولاد کون کون ہے — بیٹے اور بیٹیاں، کتنے؟',
-        roman: 'Marhum ki aulaad kaun kaun hai — bete aur betiyan, kitne?'
-      }),
-      chips: [pick({ en: 'Only daughters', ur: 'صرف بیٹیاں', roman: 'Sirf betiyan' }),
-              pick({ en: 'Sons and daughters', ur: 'بیٹے اور بیٹیاں', roman: 'Bete aur betiyan' }),
-              pick({ en: 'Only sons', ur: 'صرف بیٹے', roman: 'Sirf bete' })]
-    };
+    candidates.push(Q({
+      en: 'Who are the children of the deceased — sons and daughters, and how many of each?',
+      ur: 'مرحوم کی اولاد کون کون ہے — بیٹے اور بیٹیاں، کتنے؟',
+      roman: 'Marhum ki aulaad kaun kaun hai — bete aur betiyan, kitne?'
+    }, [
+      { en: 'Only daughters', ur: 'صرف بیٹیاں', roman: 'Sirf betiyan' },
+      { en: 'Sons and daughters', ur: 'بیٹے اور بیٹیاں', roman: 'Bete aur betiyan' },
+      { en: 'Only sons', ur: 'صرف بیٹے', roman: 'Sirf bete' }
+    ]));
   }
+
+  // 5. The deceased's own parents
   if (gaps.includes('parents')) {
-    return {
-      text: pick({
-        en: 'Are the deceased’s own parents alive — father, mother, both, or neither?',
-        ur: 'مرحوم کے والدین حیات ہیں — والد، والدہ، دونوں یا کوئی نہیں؟',
-        roman: 'Marhum ke walidain hayat hain — walid, walida, dono ya koi nahi?'
-      }),
-      chips: [pick({ en: 'Both alive', ur: 'دونوں حیات', roman: 'Dono hayat' }),
-              pick({ en: 'Mother only', ur: 'صرف والدہ', roman: 'Sirf walida' }),
-              pick({ en: 'Neither alive', ur: 'کوئی نہیں', roman: 'Koi nahi' })]
-    };
+    candidates.push(Q({
+      en: 'Are the deceased’s own parents alive — father, mother, both, or neither?',
+      ur: 'مرحوم کے والدین حیات ہیں — والد، والدہ، دونوں یا کوئی نہیں؟',
+      roman: 'Marhum ke walidain hayat hain — walid, walida, dono ya koi nahi?'
+    }, [
+      { en: 'Both alive', ur: 'دونوں حیات', roman: 'Dono hayat' },
+      { en: 'Mother only', ur: 'صرف والدہ', roman: 'Sirf walida' },
+      { en: 'Neither alive', ur: 'کوئی نہیں', roman: 'Koi nahi' }
+    ]));
   }
-  if (false && ctx.docsMentioned.includes('unspecified_proof')) {
-    return {
-      text: pick({
-        en: 'For proof of parentage, which document do you already have — the Family Registration Certificate (FRC), a birth certificate, or a B-form? If none, the FRC from NADRA is the first one to get.',
-        ur: 'رشتے کے ثبوت کے لیے کون سی دستاویز ہے — ایف آر سی، برتھ سرٹیفکیٹ، یا بی فارم؟ نہ ہو تو NADRA سے ایف آر سی پہلے لیں۔',
-        roman: 'Rishtay ke saboot ke liye kaun si dastaveez hai — FRC, birth certificate, ya B-form? Na ho to NADRA se FRC pehle lein.'
-      }),
-      chips: [pick({ en: 'I have the FRC', ur: 'ایف آر سی ہے', roman: 'FRC hai' }),
-              pick({ en: 'Birth certificate / B-form', ur: 'برتھ سرٹیفکیٹ / بی فارم', roman: 'Birth certificate / B-form' }),
-              pick({ en: 'Nothing yet', ur: 'کچھ نہیں', roman: 'Kuch nahi' })]
-    };
-  }
+
+  // 6. District — decides the court and the revenue office.
   if (!ctx.place) {
-    return {
-      text: pick({
-        en: 'Which district is the property in? That decides which court and which revenue office you go to.',
-        ur: 'جائیداد کس ضلع میں ہے؟ اسی سے عدالت اور ریونیو دفتر طے ہوتا ہے۔',
-        roman: 'Jaidad kis zile mein hai? Isi se adalat aur revenue daftar tay hota hai.'
-      }),
-      chips: [pick({ en: 'Faisalabad', ur: 'فیصل آباد', roman: 'Faisalabad' }),
-              pick({ en: 'Lahore', ur: 'لاہور', roman: 'Lahore' }),
-              pick({ en: 'Other district', ur: 'دوسرا ضلع', roman: 'Doosra zila' })]
-    };
+    candidates.push(Q({
+      en: 'Which district is the property in? That decides which court and which revenue office you go to.',
+      ur: 'جائیداد کس ضلع میں ہے؟ اسی سے عدالت اور ریونیو دفتر طے ہوتا ہے۔',
+      roman: 'Jaidad kis zile mein hai? Isi se adalat aur revenue daftar tay hota hai.'
+    }, [
+      { en: 'Faisalabad', ur: 'فیصل آباد', roman: 'Faisalabad' },
+      { en: 'Lahore', ur: 'لاہور', roman: 'Lahore' },
+      { en: 'Other district', ur: 'دوسرا ضلع', roman: 'Doosra zila' }
+    ]));
   }
-  return null;
+
+  return candidates.find((c) => !done.has(c.text)) ?? null;
 }
 
-/* ————————————————— 3. the answer (F2) ————————————————— */
 
-type FlowStep = { en: string; ur?: string; roman?: string; sourceId: string };
+/* ————————————————— flow packs (knowledge/agent-flows.json) ————————————————— */
+
+type FlowStep = { en: string; ur: string; sourceId: string };
 type FlowShape = {
   id: string;
-  title: Record<string, string>;
+  title: { en: string; ur: string };
   steps: FlowStep[];
-  followups: Record<string, string[]>;
+  followups: { en: string[]; ur: string[] };
 };
 
-const FLOWS = (flowsPkg as { flows: FlowShape[] }).flows;
+const FLOWS: FlowShape[] = ((flowsPkg as { flows?: FlowShape[] }).flows ?? []).filter(
+  (f) => f && typeof f.id === 'string' && Array.isArray(f.steps)
+);
+
 const byId = (id: string): FlowShape | null => FLOWS.find((f) => f.id === id) ?? null;
 
-/** Which pack entry answers this intent. Real ids only — a miss returns null. */
 export function flowForIntent(intent: Intent): FlowShape | null {
   if (intent === 'held_by_relative' || intent === 'sold_or_gifted') {
     // Main track: record → notice → suit → injunction (works in every province).
